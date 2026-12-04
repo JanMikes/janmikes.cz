@@ -935,9 +935,12 @@ main > .sec:first-child{padding-top:clamp(2rem,5vh,3.5rem)}
     states = [0, 1].map((e) => { setVars(e); place(); return labelState(); });
     const G = spread(), cs = (e) => getComputedStyle(stack).transform;
     setVars(0); const st0 = cs(); setVars(1); const st1 = cs();
-    // the folded stack is small: slide it down to the bottom of the box while it folds, so no empty band is left below it
-    const bb = box.getBoundingClientRect(), low = Math.max(...layers.map((l) => l.getBoundingClientRect().bottom));
-    const dy = Math.max(0, Math.round(bb.bottom - low - 8));
+    // the folded stack is much smaller than the spread one: glide it up while it folds and pull the text below
+    // up with it (the box gives back that height), so no empty band is left around the folded stack
+    const bb = box.getBoundingClientRect();
+    const pins1 = layers.flatMap((l) => [...l.querySelectorAll('.pin')].map((p) => p.getBoundingClientRect()));
+    const top1 = Math.min(...pins1.map((q) => q.top)), bot1 = Math.max(...pins1.map((q) => q.bottom));
+    const up = Math.max(0, Math.round(top1 - bb.top - 28)), give = up + Math.max(0, Math.round(bb.bottom - bot1 - 16));
     setVars(0); box.classList.add('is-live');
     applyLabels(states[0]); box.style.setProperty('--lo', '1');
     const tl = new ViewTimeline({ subject: box });
@@ -954,7 +957,10 @@ main > .sec:first-child{padding-top:clamp(2rem,5vh,3.5rem)}
       if (!l.classList.contains('lab--product')) go(l, [{ opacity: 1, offset: 0 }, { opacity: 1, offset: 0.45 }, { opacity: 0, offset: 0.8 }, { opacity: 0, offset: 1 }]);
     });
     go(box, [{ opacity: 0.25 }, { opacity: 1 }], { pseudoElement: '::before' });
-    [box.querySelector('.layers__scene'), box.querySelector('.layers__labels')].forEach((el) => go(el, [{ translate: '0 0' }, { translate: `0 ${dy}px` }]));
+    [box.querySelector('.layers__scene'), box.querySelector('.layers__labels')].forEach((el) => go(el, [{ translate: '0 0' }, { translate: `0 ${-up}px` }]));
+    go(box, [{ translate: '0 0' }, { translate: `0 ${-up}px` }], { pseudoElement: '::before' });
+    go(box, [{ marginBottom: '0px' }, { marginBottom: `${-give}px` }]);
+    document.documentElement.style.overflowAnchor = 'none'; // the page gets shorter while scrolling: don't let the browser compensate
   };
   const join = (want) => {
     if (want === joined) return;
