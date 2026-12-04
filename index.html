@@ -163,7 +163,9 @@ html:not(.js) .horizon figure{position:static}
 /* About + habits */
 .about{display:grid; gap:2.5rem; margin-top:2.5rem}
 .about figure{max-width:18rem}
-.about img{border-radius:16px; border:1px solid var(--line); filter:grayscale(1) contrast(1.05); aspect-ratio:4/5; object-fit:cover; width:100%}
+.about picture{display:block; border-radius:16px; overflow:hidden; border:1px solid var(--line); background:linear-gradient(160deg,#8fb4ff 0%,#3550d8 45%,#0a1540 100%); isolation:isolate}
+/* Blue duotone: the photo gives the light and shade, the gradient gives the colour. */
+.about img{display:block; filter:grayscale(1) contrast(1.15) brightness(1.08); mix-blend-mode:luminosity; aspect-ratio:4/5; object-fit:cover; width:100%}
 .about figcaption{margin-top:.75rem; color:var(--ink-3); font-size:.875rem}
 .habits{display:grid; gap:0; border-top:1px solid var(--line)}
 .habits li{display:grid; gap:.25rem; padding-block:1.1rem; border-bottom:1px solid var(--line)}
