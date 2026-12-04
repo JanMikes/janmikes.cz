@@ -1,236 +1,300 @@
 ---
 name: Jan Mikeš
-description: The annual report of a one-person holding. Paper, ink, hairline rules and one ultramarine field.
+description: A tech founder's site at category-standard craft. Navy-black ground, near-white ink, hairline panels, and one violet-to-cyan light that only shines where real data or action sits.
 colors:
-  field: "#1d3bd1"
-  on-field: "#ffffff"
-  on-field-2: "#cdd5ff"
-  hacek: "#bcc8ff"
-  paper: "#f3f3ef"
-  ink: "#121212"
-  ink-2: "#55554f"
-  rule: "#cfcfc8"
+  violet: "#7c5cff"
+  cyan: "#22d3ee"
+  violet-ink: "#b3a6ff"
+  cyan-ink: "#7ee6f6"
+  ground: "#05060f"
+  ink: "#f4f5fb"
+  ink-soft: "#cdd1e0"
+  ink-2: "#a3a8bd"
+  ink-3: "#7d8399"
+  line: "rgba(255,255,255,.08)"
+  line-2: "rgba(255,255,255,.16)"
+  white: "#ffffff"
 typography:
   display:
     fontFamily: "Hanken Grotesk, ui-sans-serif, system-ui, sans-serif"
-    fontSize: "clamp(3.25rem, 12.5vw, 8.75rem)"
+    fontSize: "clamp(2.6rem, 7.4vw, 5.75rem)"
     fontWeight: 700
-    lineHeight: 0.92
+    lineHeight: 1.02
+    letterSpacing: "-0.045em"
+  closing:
+    fontFamily: "Hanken Grotesk, ui-sans-serif, system-ui, sans-serif"
+    fontSize: "clamp(3rem, 9vw, 6.5rem)"
+    fontWeight: 700
+    lineHeight: 1
+    letterSpacing: "-0.05em"
+  headline:
+    fontFamily: "Hanken Grotesk, ui-sans-serif, system-ui, sans-serif"
+    fontSize: "clamp(2rem, 4.6vw, 3.25rem)"
+    fontWeight: 700
+    lineHeight: 1.05
     letterSpacing: "-0.04em"
   figure:
     fontFamily: "Hanken Grotesk, ui-sans-serif, system-ui, sans-serif"
-    fontSize: "clamp(2.5rem, 6vw, 4.25rem)"
+    fontSize: "clamp(2.25rem, 5vw, 3.5rem)"
     fontWeight: 700
     lineHeight: 1
     letterSpacing: "-0.045em"
-    fontFeature: "\"tnum\", \"lnum\""
-  headline:
-    fontFamily: "Hanken Grotesk, ui-sans-serif, system-ui, sans-serif"
-    fontSize: "clamp(2rem, 5vw, 3.5rem)"
-    fontWeight: 700
-    lineHeight: 1
-    letterSpacing: "-0.035em"
+    fontFeature: "\"tnum\""
   title:
     fontFamily: "Hanken Grotesk, ui-sans-serif, system-ui, sans-serif"
-    fontSize: "clamp(1.25rem, 2.2vw, 1.5rem)"
+    fontSize: "1.3rem"
     fontWeight: 700
-    lineHeight: 1.15
+    lineHeight: 1.2
     letterSpacing: "-0.02em"
+  lead:
+    fontFamily: "Hanken Grotesk, ui-sans-serif, system-ui, sans-serif"
+    fontSize: "clamp(1.05rem, 1.7vw, 1.25rem)"
+    fontWeight: 400
+    lineHeight: 1.5
   body:
     fontFamily: "Hanken Grotesk, ui-sans-serif, system-ui, sans-serif"
     fontSize: "1.0625rem"
     fontWeight: 400
-    lineHeight: 1.55
-    fontFeature: "\"tnum\", \"lnum\""
-  spec:
-    fontFamily: "Hanken Grotesk, ui-sans-serif, system-ui, sans-serif"
-    fontSize: "0.9375rem"
-    fontWeight: 400
-    lineHeight: 1.55
+    lineHeight: 1.6
+    fontFeature: "\"tnum\""
   label:
     fontFamily: "Hanken Grotesk, ui-sans-serif, system-ui, sans-serif"
-    fontSize: "0.875rem"
-    fontWeight: 700
-    lineHeight: 1.55
+    fontSize: "0.8125rem"
+    fontWeight: 600
 rounded:
-  pill: "999px"
-  focus: "2px"
+  focus: "6px"
+  sm: "8px"
+  md: "12px"
+  lg: "16px"
+  full: "999px"
 spacing:
-  gutter: "clamp(1.25rem, 5vw, 4rem)"
-  step: "clamp(3rem, 8vw, 7rem)"
-  measure: "38rem"
-  row: "1.25rem"
-  container: "78rem"
+  gutter: "clamp(1.25rem, 5vw, 3rem)"
+  container: "72rem"
+  measure: "36rem"
+  section: "clamp(5rem, 12vw, 9rem)"
+  head-to-content: "2.5rem"
+  grid-gap: "1rem"
 components:
-  button-on-field:
-    backgroundColor: "{colors.on-field}"
-    textColor: "{colors.field}"
-    rounded: "{rounded.pill}"
-    padding: "0.7rem 1.4rem"
-    height: "3rem"
-  button-on-field-hover:
-    backgroundColor: "{colors.ink}"
-    textColor: "{colors.on-field}"
-  button-on-paper:
-    backgroundColor: "{colors.field}"
-    textColor: "{colors.on-field}"
-    rounded: "{rounded.pill}"
-    padding: "0.7rem 1.4rem"
-    height: "3rem"
-  button-on-paper-hover:
-    backgroundColor: "{colors.ink}"
-    textColor: "{colors.on-field}"
-  button-line-on-field:
-    textColor: "{colors.on-field}"
-    rounded: "{rounded.pill}"
-    padding: "0.7rem 1.4rem"
-    height: "3rem"
-  button-line-on-field-hover:
-    backgroundColor: "{colors.on-field}"
-    textColor: "{colors.field}"
-  table-row:
+  button-primary:
+    backgroundColor: "{colors.white}"
+    textColor: "{colors.ground}"
+    typography: "{typography.label}"
+    rounded: "{rounded.full}"
+    padding: ".65rem 1.35rem"
+    height: "2.875rem"
+  button-primary-hover:
+    backgroundColor: "#e6e3ff"
+  button-ghost:
+    backgroundColor: "rgba(255,255,255,.03)"
     textColor: "{colors.ink}"
-    padding: "1.25rem 0"
-  contents-link:
-    textColor: "{colors.on-field}"
-    typography: "{typography.title}"
-    height: "3rem"
-  channel:
-    textColor: "{colors.on-field}"
-    padding: "0.9rem 1rem 0.9rem 0"
-    height: "4.5rem"
+    rounded: "{rounded.full}"
+    padding: ".65rem 1.35rem"
+    height: "2.875rem"
+  button-ghost-hover:
+    backgroundColor: "rgba(255,255,255,.07)"
+  pill:
+    backgroundColor: "rgba(255,255,255,.04)"
+    textColor: "{colors.ink-2}"
+    rounded: "{rounded.full}"
+    padding: ".4rem .9rem"
+  role-founder:
+    backgroundColor: "rgba(124,92,255,.14)"
+    textColor: "{colors.violet-ink}"
+    typography: "{typography.label}"
+    rounded: "{rounded.full}"
+    padding: ".25rem .7rem"
+  role-architect:
+    backgroundColor: "rgba(34,211,238,.1)"
+    textColor: "{colors.cyan-ink}"
+    typography: "{typography.label}"
+    rounded: "{rounded.full}"
+    padding: ".25rem .7rem"
+  role-lead:
+    backgroundColor: "rgba(255,255,255,.06)"
+    textColor: "#e4e6f0"
+    typography: "{typography.label}"
+    rounded: "{rounded.full}"
+    padding: ".25rem .7rem"
+  panel:
+    backgroundColor: "rgba(255,255,255,.045)"
+    textColor: "{colors.ink-soft}"
+    rounded: "{rounded.lg}"
+    padding: "1.75rem 1.5rem 1.5rem"
+  row-featured:
+    backgroundColor: "rgba(124,92,255,.12)"
+    rounded: "{rounded.lg}"
+    padding: "1.5rem 1.25rem"
+  channel-tile:
+    backgroundColor: "rgba(255,255,255,.03)"
+    textColor: "{colors.ink}"
+    rounded: "{rounded.md}"
+    padding: ".85rem 1.1rem"
+    height: "4.25rem"
 ---
 
 # Design System: Jan Mikeš
 
 ## Overview
 
-**Creative North Star: "The Annual Report"**
+**Creative North Star: "The Lit Horizon"**
 
-The site reads as the printed annual report of a one-person holding: a cover, a letter from the founder, the ventures with Jan's role in each, the year in figures, and a back cover to get in touch. Two materials carry everything. Uncoated cool-white report stock with near-black ink holds the body; one committed ultramarine field is the cover and the back cover. Nothing in between is a card, a box, a glass panel or a glow.
+A serious tech founder's site at the craft level of Linear, Vercel, Stripe and Raycast. The page is a deep navy-black night (#05060f) with near-white type set tight and large, and exactly one source of light: a violet-to-cyan glow. That light is spent where something real lives. The hero horizon is drawn from Jan's last 365 days of GitHub activity, the role badges say what he does in each venture, the featured row marks the biggest project, and the cyan focus ring marks where the keyboard is. Everything else is ink on dark with hairline borders.
 
-Hierarchy comes from three things only: type scale (one grotesk in two weights, set very large and tight for display, plain for reading), ruled lines (a 2px ink rule under every section head, 1px hairlines between rows), and the colour field. Density is that of a well-set report: generous section steps, tight rows, numbers set tabular so columns of figures line up.
+Density is calm and generous: centred hero, then left-aligned sections with one heading, one plain-language lead and one structured block each (three panels, a ruled venture list, a habits list, a figure grid, a talks list), closing on a large centred "Let's talk." under a second, softer glow. The visual language is technical at a glance, but the words stay plain for non-technical visitors.
 
-The system is light-only (`color-scheme: light`). Motion is limited to one data reveal and colour transitions on controls; the page works without JavaScript. Known gap: the talk write-up pages under `slides/` still use `assets/site.css`, the earlier dark/light glass system, and have not moved into this world yet.
+Rejected and not to return: the light "annual report" print world, departure-board and film-poster metaphors, and code-as-interface looks (terminals, monospace UI, syntax decoration as chrome).
+
+Scope: this system is shipped on the home page (`index.html`, styles inline, horizon in `assets/horizon.js`). The talk pages under `/slides/` still use the older `assets/site.css` look and have not been migrated yet; they are a known gap, not a second system to copy from.
 
 **Key Characteristics:**
-- Two surfaces: paper sections between two full-bleed ultramarine covers.
-- One family, Hanken Grotesk, at 400 and 700 only; tabular lining figures everywhere.
-- Rules, never enclosures: 2px ink under section heads, 1px hairlines between rows.
-- Every repeated item (offer, venture, talk, channel) shares one row anatomy: plain outcome first, muted specification line after.
-- The brightest element on any field is the contact action.
+- Dark only (`color-scheme: dark`): navy-black ground, near-white ink, three greys for hierarchy.
+- One gradient light, violet (#7c5cff) to cyan (#22d3ee), always tied to data, role or focus.
+- One family, Hanken Grotesk 400-700, with negative tracking that tightens as size grows.
+- Hairline white borders at 8-16% opacity; panels with a faint top light, no glass, no blur.
+- Fully rounded controls and badges; 16px rounded containers.
+- A canvas hero that is real data, with a working no-JS and reduced-motion version.
 
 ## Colors
 
-A two-material palette: paper and ink for reading, one saturated ultramarine for the covers, the actions and live data.
+A night palette: one dark ground, a ramp of cool near-white inks, and a single two-stop light.
 
 ### Primary
-- **Report Ultramarine** (field): the full-bleed cover and back cover, the solid action button on paper, the highlighted figure inside a venture row, the active bar of the activity band, the focus ring and the text selection on paper. Never a tint or gradient; it is used flat or not at all.
+- **Signal Violet** (`violet`): the warm end of the light. Horizon column tips and atmosphere, panel top-light, featured-row border and wash, founder badge tint, the hero and contact radial glows, the no-JS bar chart, text selection. Never used as body text colour on the ground.
+- **Rim Cyan** (`cyan`): the cool end. Horizon rim light and column bases, the focus ring, the caret, the news-pill dot, the architect badge tint.
 
 ### Secondary
-- **Háček Periwinkle** (hacek): only the háček on the "š" of the display name, echoing the favicon. Not a general accent.
+- **Violet Ink** (`violet-ink`): violet lifted for legibility as text: founder badge label and the háček in the wordmark.
+- **Cyan Ink** (`cyan-ink`): cyan lifted for text: architect badge label.
 
 ### Neutral
-- **Report Stock** (paper): page background of every paper section; also the scrollbar track.
-- **Press Ink** (ink): body text, display headings, the 2px section rule and table-head rule, activity bars at rest, and the hover state of every pill button.
-- **Grey Ink** (ink-2): specification lines, section-head standfirsts, captions, axis labels, column heads.
-- **Hairline** (rule): 1px dividers between rows and figures, the border on talk thumbnails, empty days in the activity band.
-- **White on field** (on-field) and **Pale Field Ink** (on-field-2): primary and secondary text on the ultramarine field. Hairlines on the field are white mixed to 22%, 28% or 45% transparency, never a separate grey.
+- **Night Ground** (`ground`): page background, browser theme colour, figure-cell fill, white-button text.
+- **Bright Ink** (`ink`): headings, primary text, readouts.
+- **Soft Ink** (`ink-soft`): long body copy inside panels and venture descriptions, a step down from Bright Ink for reading comfort.
+- **Mist Grey** (`ink-2`): leads under headings, sublines, captions, nav links, figure labels.
+- **Dim Grey** (`ink-3`): metadata: dates, URLs, panel footnotes, footer (5.4:1 on ground, the floor for text).
+- **Hairline** (`line`) and **Hairline Strong** (`line-2`): dividers, panel and tile borders; Strong for ghost buttons, pills and hover.
+- **Pure White** (`white`): the primary button fill, selection text, the selected horizon column and hovered venture-row links.
 
 ### Named Rules
-**The One Field Rule.** Ultramarine appears as a surface exactly twice per page: the cover and the back cover. Between them it appears only as an action, a live figure, or focus. Its rarity is the point.
+**The Earned Light Rule.** Violet and cyan appear only where there is data (horizon, no-JS chart), a role (badges), emphasis of a real fact (featured row, panel top-light, the Silicon Valley block, the news pill), identity (the wordmark háček) or interaction (focus, caret, selection). The only ambient light is the page's two bookends: the hero sky glowing from the top and the contact block glowing from below. No other gradient blobs, no gradient text.
 
-**The Brightest Action Rule.** On the field, the white contact button is the brightest thing on screen. Do not place any other white-filled element on the field.
+**The Two Stops Rule.** The light always runs violet to cyan (or cyan to violet along a column). No third hue enters the system.
+
+**The Lifted Ink Rule.** When violet or cyan carries text, use the `-ink` variant, never the raw signal colour on the ground.
 
 ## Typography
 
-**Display Font:** Hanken Grotesk (self-hosted woff2, latin + latin-ext, with ui-sans-serif, system-ui fallback)
-**Body Font:** Hanken Grotesk
-**Label/Mono Font:** none; labels use the same family at 700.
+**Display Font:** Hanken Grotesk (with ui-sans-serif, system-ui, sans-serif), self-hosted woff2, variable weight 400-700, latin and latin-ext subsets preloaded.
+**Body Font:** the same family.
 
-**Character:** One honest grotesk does every job. Display is set huge, bold and tight (negative tracking, sub-1 line-height); reading text is regular weight at a comfortable 1.55 leading. The contrast between the two sizes is the hierarchy.
+**Character:** a single neutral grotesk carrying everything; hierarchy comes from size, weight and how tight the tracking is, not from a second face.
 
 ### Hierarchy
-- **Display** (700, clamp 3.25rem–8.75rem, 0.92): the name on the cover; the back-cover headline uses the same treatment at clamp 3rem–7.5rem. Optically pulled left by its own tracking.
-- **Key figure** (700, clamp 5rem–11rem, 0.78, -0.05em): the one headline number on the cover ("20+"), paired with a short bold caption bottom-aligned beside it.
-- **Figure** (700, clamp 2.5rem–4.25rem, 1, -0.045em): the year-in-figures numbers; the caption sits under the number in grey ink.
-- **Headline** (700, clamp 2rem–3.5rem, 1, -0.035em): section heads on paper.
-- **Title** (700, 1.25rem–1.65rem, 1.15, about -0.02em): row titles: offers, venture names, contents links, talk titles (1.125rem).
-- **Body** (400, 1.0625rem, 1.55): reading text, held to a 38rem measure. The letter body steps up to 1.125rem.
-- **Spec** (400, 0.9375rem, grey ink): the specification line in every row, figure captions, dates, venues.
-- **Label** (700, 0.8125rem–0.875rem, sentence case): the cover running header, the "Contents" heading, table column heads. No uppercase, no letterspacing.
+- **Display** (700, clamp 2.6-5.75rem, 1.02, -0.045em): the hero h1 only, centred, balanced.
+- **Closing** (700, clamp 3-6.5rem, 1, -0.05em): the contact "Let's talk." headline, the largest type on the page.
+- **Headline** (700, clamp 2-3.25rem, 1.05, -0.04em): section h2s.
+- **Figure** (700, clamp 2.25-3.5rem, 1, -0.045em, tabular): big numbers in the figure grid.
+- **Title** (700, 1.3rem, 1.2, -0.02em): panel h3s; venture names at 1.25rem (1.6rem in the featured row); the Silicon Valley statement at clamp 1.4-2rem.
+- **Lead** (400, clamp 1.05-1.25rem, 1.5): the hero subline (max 40rem); section leads at 1.125rem in Mist Grey (max 36rem).
+- **Body** (400, 1.0625rem, 1.6, tabular numerals site-wide): running text, max 36rem measure.
+- **Label** (600, 0.8125-0.9375rem): badges, buttons (600, 1rem), tile labels, metadata.
 
 ### Named Rules
-**The Two Weights Rule.** Only 400 and 700. Emphasis inside a muted line is done by switching to 700 in full ink, never by italics or a third weight.
+**The Tighter-As-Larger Rule.** Tracking goes from 0 at body size to -0.02em for titles, -0.04em for headlines and -0.045 to -0.05em for display. Never positive tracking, never uppercase labels.
 
-**The Tabular Rule.** `font-variant-numeric: tabular-nums lining-nums` is set on the body; every number on the page aligns.
+**The One Family Rule.** Hanken Grotesk only for all interface text. No monospace in UI chrome, even for numbers: tabular figures do that job. Code samples shown as content (pre-highlighted blocks on talk pages) are the one exception.
 
 ## Layout
 
-A single centred column, `min(78rem, 100% - 2 × gutter)`, with a fluid gutter. Sections are separated by one fluid step (3rem–7rem) and no background change; only the two covers break the paper.
+Mobile first. A single centred container (72rem wide, inset by a clamp(1.25rem, 5vw, 3rem) gutter). Sections are separated by one fluid step (clamp 5-9rem) and each opens with a head block (headline plus a lead, max 44rem) followed 2.5rem later by its content.
 
-Each paper section opens with a section head: headline left, a short grey standfirst; from 900px they sit on a two-column grid with the standfirst right-aligned and bottom-aligned to the headline, closed by the 2px ink rule. Content below is a ruled table: rows with 1.25rem block padding (1rem under 600px) and a hairline under each.
-
-Responsive behaviour is mobile first with two breakpoints. Below 900px every row stacks (title and role on one line, description and spec full width), the contents list sits under the cover copy, and the cover shows paired Email and Call buttons. From 900px rows become multi-column grids (offers 5:6:4, ventures 3:2.2:5:3 with visible column heads, talks thumbnail/date/title/venue), the cover becomes copy plus a 19rem contents column, and figures run four across with hairline column dividers. Below 600px the letter portrait shrinks to a 6rem thumbnail beside the opening.
-
-All touch targets are at least 3rem tall (channels 4.5rem, colophon links 2.75rem).
+- **Hero:** full viewport height up to 60rem; centred text block up top, the horizon filling the remaining height below it (min clamp 19-30rem; 16.5rem on phones), with the activity caption and the row of venture names overlaid at its bottom.
+- **Panels:** one column, three equal columns from 860px, 1rem gap.
+- **Venture list:** ruled rows; on phones name and badge share a line with description and URL below; from 860px a four-column grid (13rem name, 11rem badge, fluid description, 12rem right-aligned URL).
+- **About:** stacked; from 860px an 18rem portrait column beside the habits list. Portrait shrinks to 9rem under 600px.
+- **Figures:** 2 columns, 4 from 860px, cells separated by 1px gaps showing the hairline colour.
+- **Talks:** thumbnail beside text on phones; from 860px a four-column row (thumbnail, date, title, venue right-aligned).
+- **Contact channels:** auto-fit tiles, min 12rem, max width 52rem.
+- **Breakpoints in use:** 600px, 640px (horizon switches to weekly columns below), 760px (full nav, Call button hidden), 860px (multi-column grids).
 
 ## Elevation & Depth
 
-Completely flat. There are no shadows, blurs, gradients or layered surfaces anywhere. Depth is replaced by the change of material between paper and field, and by rule weight: a 2px ink rule outranks a 1px hairline.
+Depth comes from light, not from stacked shadows. Surfaces are flat dark planes separated by hairlines. Containers that need to stand out get a faint tint instead of a shadow: the offer panels a top-down white wash plus a 1px violet-to-cyan line on their top edge, as if lit from above; the featured row a violet wash; the Silicon Valley block a violet radial from its corner; tiles a flat 3% white fill. The hero and the contact footer each sit in a radial glow (violet from the top of the hero; violet and cyan rising from the bottom of the contact block). The single real shadow is a soft dark drop under the white primary button so it reads as the one solid object on the page.
+
+### Shadow Vocabulary
+- **Button lift** (`box-shadow: 0 6px 20px -6px rgba(0,0,0,.7)`): primary white button only.
+- **Rim bloom** (canvas `shadowBlur: 18`, `rgba(34,211,238,.9)`): the horizon rim line only.
 
 ### Named Rules
-**The Flat Stock Rule.** Paper does not lift. If something needs emphasis, make the type bigger or bolder, or draw a rule; never add a shadow or a box.
+**The Lit From Above Rule.** A container gets depth from light (a white or violet wash, and on the offer panels the violet-cyan top hairline), never from a drop shadow or backdrop blur.
 
 ## Shapes
 
-Square by default. Rows, figures, thumbnails and the portrait have no radius. The only round form is the pill (999px) for action buttons, which makes the contact actions read as the one tactile thing on the page. The focus ring carries a 2px radius. Talk thumbnails sit at 16:9 with a 1px hairline border; the portrait is 4:5, greyscale with a slight contrast lift.
+Controls and badges are fully rounded (999px): buttons, the news pill, role badges. Containers use 16px corners: panels, the featured row, the Silicon Valley block, the figure grid, the portrait and the horizon focus outline. Contact tiles step down to 12px, talk thumbnails and nav hit areas to 8px, the focus ring to 6px. Borders are always 1px. The portrait is greyscale with a slight contrast lift (`grayscale(1) contrast(1.05)`) so it does not fight the violet light.
 
 ## Components
 
 ### Buttons
-Pill-shaped, bold, 1rem, minimum 3rem tall, colour transitions at 0.2s.
-- **Shape:** full pill (999px).
-- **On field (solid):** white fill, ultramarine text. Used for "Email Jan" on the cover and the large email address on the back cover (up to 1.6rem, 3.25rem tall).
-- **On field (line):** 1.5px white-at-70% outline, white text; "Call" on phones only. Hover fills white.
-- **On paper (solid):** ultramarine fill, white text; "Email me about a project".
-- **Hover:** every solid pill goes to ink fill with white text.
-- **Focus:** 2px ultramarine outline, 3px offset; white on the field.
+Confident and few: one solid white button per viewport, everything else outlined.
+- **Shape:** fully rounded (999px), min height 2.875rem (2.5rem in the top bar, 3.25rem in the contact block).
+- **Primary (white):** Pure White fill, Night Ground text, weight 600, button-lift shadow. Hover tints to a pale violet-white (#e6e3ff). Used for "Email Jan" and its contextual variants.
+- **Ghost:** 3% white fill, Hairline Strong border, Bright Ink text. Hover raises the border to 40% white and the fill to 7%.
+- **Focus:** the global 2px cyan outline at 3px offset.
+- **Transitions:** background, colour, border and shadow at 0.2s.
+- **Mobile:** hero buttons share the row (flex 1 1 9rem, max 14rem); a ghost "Call" button appears under 760px and the secondary "See projects" button is hidden.
 
-### Links
-Text links are underlined with a 1px line at 35% of the text colour (45% on the field), offset 0.2em; the underline goes to full colour on hover. Row titles (venture names, talk titles, contents links) are not underlined at rest and gain the underline on hover.
+### News pill
+A time-boxed talk announcement in the hero: fully rounded, Hairline Strong border, 4% white fill, Mist Grey text with the talk title in Bright Ink. The news variant has a half-violet border and a small cyan dot. It is `hidden` by default and shown by an inline script only until its `data-until` date; without JS it never shows.
 
-### Ruled table rows
-The shared anatomy for offers, ventures and talks: a bold title, a plain-language description at body size, and a grey spec line, all on one hairline-separated row. The venture table carries real table semantics with column heads visible from 900px; the role column is bold.
+### Role badges (signature)
+- **Founder:** violet tint (14%), violet border (35%), Violet Ink label.
+- **Architect:** cyan tint (10%), cyan border (32%), Cyan Ink label.
+- **Head of development:** neutral 6% white tint, Hairline Strong border, pale grey label.
+- Label weight 600 at 0.8125rem, no wrapping, fully rounded. Colour encodes the role, so the mapping must stay consistent across the site.
+
+### Panels / Containers
+- **Corner Style:** 16px.
+- **Background:** top-down white wash (4.5% to 1%), Hairline border, plus the 1px violet-cyan top light.
+- **Internal Padding:** 1.75rem 1.5rem 1.5rem.
+- **Content:** Title heading, Soft Ink paragraph, then a footnote line in Dim Grey above a hairline divider.
+
+### Venture list and featured row
+Ruled rows with hairline dividers above and below. The first, most important venture becomes the featured row: inset as a 16px card with a 40% violet border, a violet-to-cyan wash (12% to 3%) and a larger name (1.6rem). Only one row is featured.
+
+### Contact channel tiles
+12px tiles with a 3% white fill and Hairline border, a small Dim Grey label above a weight-600 value, min height 4.25rem. Hover lifts border to Hairline Strong and fill to 6%.
+
+### Figure grid
+A bordered 16px grid whose cells are Night Ground separated by 1px hairline gaps. Each cell shows the Figure number above a Mist Grey label (the label comes first in the markup for screen readers).
 
 ### Navigation
-The cover's contents list is the navigation: a small bold "Contents" label over a hairline, then bold 1.05rem–1.25rem links, each a 3rem row with a white hairline beneath. There is no sticky header and no menu.
+Wordmark "Jan Mikeš" in 700 with the háček "š" in Violet Ink. Nav links in Mist Grey at 0.9375rem with 8px rounded hit areas, hover to Bright Ink. Under 760px only "Contact" stays visible.
 
-### Figures
-A definition list of large figures with grey captions beneath, two across on phones, four across with hairline dividers from 900px.
-
-### Activity band (signature)
-A 365-bar SVG of GitHub activity, 4rem tall, regenerated daily between activity markers. Bars are ink, empty days are hairline grey, the scrubbed day turns ultramarine while the others fade to 35%. On first view the bars rise from the baseline (0.9s, cubic-bezier(.16,1,.3,1), staggered 1.6ms per bar), only when reduced motion is not requested. Above it a header line with the bold readout; below it a grey axis.
-
-### Contact channels (back cover)
-Each channel is its own full-size control in an auto-fit grid (min 13rem): a small pale label (Phone, LinkedIn, GitHub, Talks) over the bold value, 4.5rem tall, white hairlines between.
-
-### Running header
-A thin line across the top of the cover: bold name, then pale "Report 2026 · Ostrava, Czech Republic", closed by a white hairline. A dated notice link can appear at its right edge.
+### Commit Horizon (signature)
+A canvas in the lower half of the hero: a large planet (radius at least 1.15 times the width) whose rim is lit cyan with bloom, with faint violet-blue latitude and longitude lines on a dark body, an atmosphere glow above it that fades out before the top edge, and the bottom of the canvas masked to transparent from 78%. On the rim stand one luminous column per day (one per week under 640px), heights from the real GitHub contribution counts (square-root scaled against the 97th percentile so one outlier day cannot flatten the rest, with perspective falloff towards the edges). Each column runs cyan at the base to violet at the tip, drawn additively with a faint wide bloom pass and a bright point where it meets the rim.
+- **Motion:** columns rise from the centre outwards over 1.6s (quartic ease-out); a slow light sweeps left to right every 7s. Animation pauses off-screen and in hidden tabs.
+- **Interaction:** the canvas wrapper is a keyboard slider (arrows, Page Up/Down by a week, Home, End, Escape). Pointer or key selects a day or week, which turns white and is described in the caption readout.
+- **Reduced motion:** no rise, no sweep; the finished horizon is drawn once and redrawn only on selection or resize.
+- **No-JS fallback:** the generated SVG bar chart (violet bars, empty days at 12% white) shows inline above the caption and the hero collapses to its content height. With JS the SVG stays in the DOM, visually hidden, as the screen-reader version.
+- **Data contract:** the SVG between the `activity:start/end` markers is the single data source for both the canvas and the fallback.
 
 ## Do's and Don'ts
 
 ### Do:
-- **Do** keep ultramarine as a surface only for the cover and back cover; use it elsewhere only for the main action, live data and focus.
-- **Do** separate content with rules: 2px ink under a section head, 1px hairline between rows.
-- **Do** give every repeated item the same row anatomy: bold title, plain description, grey spec line.
-- **Do** set numbers in the figure style with tabular lining figures and a grey caption.
-- **Do** make every contact channel its own labelled control at least 3rem tall.
-- **Do** keep reading text to the 38rem measure and the body at 1.0625rem/1.55.
+- **Do** keep the ground #05060f and the whole page dark; declare `color-scheme: dark`.
+- **Do** tie every use of violet or cyan to data, a role, an emphasised fact or focus; ambient glow stays at the hero top and the contact bottom.
+- **Do** use the `-ink` variants (#b3a6ff, #7ee6f6) whenever violet or cyan carries text.
+- **Do** keep one solid white button per viewport; every other action is a ghost button or a link.
+- **Do** keep 1px hairline borders at 8% (rest) and 16% (strong) white.
+- **Do** give containers depth with a light wash (and the violet-cyan top hairline on offer panels), not shadows.
+- **Do** keep Dim Grey (#7d8399) as the lowest text contrast on the ground.
+- **Do** make every canvas or motion piece work without JS and under `prefers-reduced-motion`.
 
 ### Don't:
-- **Don't** put content in cards, boxes, glass panels or anything with a shadow or glow.
-- **Don't** introduce a dark theme, a second accent colour, gradients or tints of the field.
-- **Don't** use a third font weight, italics for emphasis, uppercase labels or letterspaced eyebrows.
-- **Don't** place any white-filled element on the field other than the contact action.
-- **Don't** round anything except action pills and the focus ring.
+- **Don't** bring back the light annual-report, departure-board, film-poster or code-as-interface looks; Jan rejected them.
+- **Don't** add glow, gradients or particles anywhere else on the page without data or a real fact behind them.
+- **Don't** use glass, backdrop blur or stacked drop shadows.
+- **Don't** add a second typeface or monospace UI text (code samples as content excepted).
+- **Don't** put small uppercase labels or eyebrows above headings.
+- **Don't** use stock icon sets; the page has none.
+- **Don't** use positive letter-spacing or a third accent hue.
