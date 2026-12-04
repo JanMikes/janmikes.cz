@@ -24,7 +24,7 @@ A builder who ships products end to end, from the database migration to the pric
 ## Capabilities and Constraints
 - Hand-written static HTML with no framework and no build step. Deployed to GitHub Pages by GitHub Actions on every push to `master` and once a day, behind Cloudflare.
 - No tracking, no cookies and no third-party requests. Fonts are self-hosted.
-- JavaScript is optional enhancement only (`assets/glass.js`, `assets/year.js`). The page must work without it.
+- JavaScript is optional enhancement only (`assets/horizon.js` draws the hero horizon from the activity data). The page must work without it.
 - The daily deploy regenerates the activity band between `<!-- activity:start/end -->` markers. Keep those markers.
 - Cloudflare caches `assets/site.css`, so bump `?v=N` on every page when it changes.
 - Code blocks in talk pages are pre-highlighted with Pygments (`tools/highlight.py`), with no JS.
@@ -34,6 +34,7 @@ A builder who ships products end to end, from the database migration to the pric
 - Name: Jan Mikeš. Domain janmikes.cz. Favicon: a "J" with an accent háček.
 - Voice: plain wording that a non-technical founder or investor understands, with no walls of jargon, even when the visuals are technical.
 - The portrait photo is personal and may not be reused elsewhere.
+- Visual standard (Jan's choice, 2026-12-04): a serious, tech-founder-oriented modern tech site at the craft level of Linear, Vercel, Stripe and Raycast. It must read as "tech" at a glance, have a WOW moment, and stay readable for non-technical visitors. Print or retro metaphors (annual report, departure board, film poster) and code-as-interface looks were rejected as boring or too hard to read.
 
 ## Evidence on Hand
 - Products and Jan's confirmed roles (2026-12-04):

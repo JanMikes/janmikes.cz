@@ -3,7 +3,7 @@
 Personal one-pager for [Jan Mikeš](https://janmikes.cz) — tech founder & engineer.
 
 Hand-written static HTML. No framework, no build step, no tracking, no cookies.
-One small script, assets/year.js, makes the activity band scrubbable; the page works without it. Fonts are self-hosted, so the site makes no third-party requests.
+One small script, assets/horizon.js, draws the hero horizon from the activity band data and makes it scrubbable; the page works without it. Fonts are self-hosted, so the site makes no third-party requests.
 
 ## Structure
 
@@ -14,7 +14,7 @@ assets/site.css     shared styles (tokens, light + dark)
 assets/fonts/       Hanken Grotesk + JetBrains Mono (woff2, latin + latin-ext)
 assets/             optimised portrait (WebP + JPEG) and OG image
 favicon.svg         "J" with an accent háček
-assets/year.js      scrubbing readout for the activity band
+assets/horizon.js   hero horizon drawn from the activity data
 assets/talks/       title-slide thumbnails for the talks page
 tools/activity.py   regenerates the GitHub activity band in index.html
 .github/workflows/  deploy to Pages on push and daily (refreshes the band)

@@ -1,0 +1,199 @@
+// The hero horizon: a planet edge whose skyline is the last 365 days of GitHub activity.
+// Data comes from the generated <svg class="pulse"> (data-d / data-c on each rect).
+// Progressive enhancement: without JS the SVG bar chart shows instead.
+(() => {
+  const box = document.querySelector('.horizon');
+  const canvas = box && box.querySelector('canvas');
+  const svg = box && box.querySelector('.pulse');
+  const readout = box && box.querySelector('.year__readout');
+  const caption = box && box.querySelector('figure');
+  if (!canvas || !svg || !readout || !canvas.getContext) return;
+
+  const days = [...svg.querySelectorAll('rect')].map(r => ({ d: r.dataset.d, c: Number(r.dataset.c) || 0 }));
+  if (!days.length) return;
+  svg.setAttribute('aria-hidden', 'true');
+
+  const still = matchMedia('(prefers-reduced-motion: reduce)').matches;
+  const ctx = canvas.getContext('2d');
+  const layer = document.createElement('canvas');
+  const lctx = layer.getContext('2d');
+  const max = Math.max(1, ...days.map(x => x.c));
+  const fmt = new Intl.DateTimeFormat('en-GB', { weekday: 'short', day: 'numeric', month: 'short', year: 'numeric' });
+
+  let W = 0, H = 0, dpr = 1, geo = null, rise = still ? 1 : 0, t0 = 0, active = null, visible = true, raf = 0;
+
+  // Arc geometry: a big circle whose top touches `base` at the centre.
+  const layout = () => {
+    const r = canvas.getBoundingClientRect();
+    dpr = Math.min(2, devicePixelRatio || 1);
+    W = r.width; H = r.height;
+    canvas.width = layer.width = Math.round(W * dpr);
+    canvas.height = layer.height = Math.round(H * dpr);
+    const capTop = caption.getBoundingClientRect().top - r.top;
+    const base = Math.max(H * 0.45, capTop - Math.min(28, H * 0.06));
+    const R = Math.max(W * 1.15, 900);
+    const peak = Math.min(base - 16, 420);
+    // Narrow screens: one column per week keeps the lines crisp.
+    const bins = W < 640 ? weekly() : days.map((x, i) => ({ c: x.c, from: i, to: i }));
+    const sorted = bins.map(b => b.c).sort((a, b) => a - b);
+    const bmax = Math.max(1, sorted[Math.floor(sorted.length * 0.97)]); // one outlier day must not flatten the rest
+    const pad = W * 0.03, span = W - pad * 2;
+    const cols = bins.map((b, i) => {
+      const x = pad + span * (i + 0.5) / bins.length;
+      const dx = x - W / 2;
+      const y = base + (R - Math.sqrt(Math.max(0, R * R - dx * dx)));
+      const ang = Math.asin(Math.max(-1, Math.min(1, dx / R)));
+      const fall = Math.cos(Math.min(1, Math.abs(dx) / (W / 2)) * Math.PI / 2) ** 0.8; // perspective: the far edges sink
+      const h = (b.c ? 6 + Math.sqrt(Math.min(1.08, b.c / bmax)) * (peak - 6) : 2) * (0.3 + 0.7 * fall);
+      return { x, y, ang, h, ...b };
+    });
+    geo = { base, R, cols, w: Math.max(1, (span / bins.length) * (bins.length > 100 ? 0.5 : 0.42)) };
+    paintLayer();
+    frame(performance.now());
+  };
+
+  const weekly = () => {
+    const out = [];
+    for (let i = 0; i < days.length; i += 7) {
+      const slice = days.slice(i, i + 7);
+      out.push({ c: slice.reduce((s, x) => s + x.c, 0), from: i, to: i + slice.length - 1 });
+    }
+    return out;
+  };
+
+  // Static layer: atmosphere, planet surface, grid. Painted once per resize.
+  const paintLayer = () => {
+    const c = lctx, { base, R } = geo, cx = W / 2, cy = base + R;
+    c.setTransform(dpr, 0, 0, dpr, 0, 0);
+    c.clearRect(0, 0, W, H);
+    const atm = c.createRadialGradient(cx, base, 0, cx, base, W * 0.6);
+    atm.addColorStop(0, 'rgba(124,92,255,.32)');
+    atm.addColorStop(0.45, 'rgba(34,211,238,.07)');
+    atm.addColorStop(1, 'rgba(5,6,15,0)');
+    c.fillStyle = atm; c.fillRect(0, 0, W, H);
+    // fade the glow out towards the top edge so the canvas has no seam
+    c.globalCompositeOperation = 'destination-in';
+    const fade = c.createLinearGradient(0, 0, 0, base);
+    fade.addColorStop(0, 'rgba(0,0,0,0)'); fade.addColorStop(0.55, 'rgba(0,0,0,1)');
+    c.fillStyle = fade; c.fillRect(0, 0, W, H);
+    c.globalCompositeOperation = 'source-over';
+    // planet body
+    c.save();
+    c.beginPath(); c.arc(cx, cy, R, 0, Math.PI * 2); c.clip();
+    const body = c.createLinearGradient(0, base, 0, H);
+    body.addColorStop(0, '#101634'); body.addColorStop(0.25, '#080b1d'); body.addColorStop(1, '#05060f');
+    c.fillStyle = body; c.fillRect(0, base - 2, W, H);
+    c.strokeStyle = 'rgba(120,140,255,.09)'; c.lineWidth = 1;
+    for (let k = 1; k < 7; k++) { c.beginPath(); c.arc(cx, cy, R - k * k * 7, Math.PI * 1.1, Math.PI * 1.9); c.stroke(); }
+    for (let k = -12; k <= 12; k++) { const a = -Math.PI / 2 + k * 0.035; c.beginPath(); c.moveTo(cx + Math.cos(a) * R, cy + Math.sin(a) * R); c.lineTo(cx + Math.cos(a) * (R * 0.6), cy + Math.sin(a) * (R * 0.6)); c.stroke(); }
+    c.restore();
+    // rim light
+    c.lineWidth = 2;
+    const rim = c.createLinearGradient(0, 0, W, 0);
+    rim.addColorStop(0, 'rgba(34,211,238,0)'); rim.addColorStop(0.5, 'rgba(160,240,255,.95)'); rim.addColorStop(1, 'rgba(34,211,238,0)');
+    c.strokeStyle = rim; c.shadowColor = 'rgba(34,211,238,.9)'; c.shadowBlur = 18;
+    c.beginPath(); c.arc(cx, cy, R, Math.PI * 1.05, Math.PI * 1.95); c.stroke();
+    c.shadowBlur = 0;
+  };
+
+  const ease = t => 1 - Math.pow(1 - t, 4);
+
+  const frame = (now) => {
+    if (!geo) return;
+    if (!t0) t0 = now;
+    if (!still) rise = Math.min(1, (now - t0) / 1600);
+    const c = ctx, { cols, w } = geo;
+    c.setTransform(1, 0, 0, 1, 0, 0);
+    c.clearRect(0, 0, canvas.width, canvas.height);
+    c.drawImage(layer, 0, 0);
+    c.setTransform(dpr, 0, 0, dpr, 0, 0);
+    const sweep = still ? -1 : ((now - t0) / 7000) % 1.4 - 0.2; // a slow light passing left to right
+    c.globalCompositeOperation = 'lighter';
+    c.lineCap = 'round';
+    c.lineWidth = w;
+    for (let i = 0; i < cols.length; i++) {
+      const col = cols[i];
+      const delay = Math.abs(i / cols.length - 0.5) * 0.5;
+      const k = ease(Math.max(0, Math.min(1, (rise - delay) / (1 - delay))));
+      const h = col.h * k;
+      if (h < 0.5) continue;
+      const sx = Math.sin(col.ang), sy = Math.cos(col.ang);
+      const x2 = col.x + sx * h, y2 = col.y - sy * h;
+      const near = sweep < 0 ? 0 : Math.max(0, 1 - Math.abs(col.x / W - sweep) * 9);
+      const on = active !== null && i === active;
+      const g = c.createLinearGradient(col.x, col.y, x2, y2);
+      g.addColorStop(0, on ? '#ffffff' : `rgba(34,211,238,${0.55 + near * 0.45})`);
+      g.addColorStop(1, on ? '#ffffff' : `rgba(124,92,255,${0.5 + near * 0.5})`);
+      c.strokeStyle = g;
+      // bloom: a wide faint pass under the core line (cheaper than shadowBlur every frame)
+      c.globalAlpha = 0.16; c.lineWidth = w * 4.5;
+      c.beginPath(); c.moveTo(col.x, col.y); c.lineTo(x2, y2); c.stroke();
+      c.globalAlpha = 1; c.lineWidth = w;
+      c.beginPath(); c.moveTo(col.x, col.y); c.lineTo(x2, y2); c.stroke();
+    }
+    c.globalCompositeOperation = 'source-over';
+    if ((!still && visible && !document.hidden)) raf = requestAnimationFrame(frame);
+  };
+
+  const restart = () => { cancelAnimationFrame(raf); if (geo) raf = requestAnimationFrame(frame); };
+
+  // Scrubbing: pointer or arrow keys pick a day (or week on phones).
+  const describe = (col) => {
+    if (col.from === col.to) {
+      const d = days[col.from];
+      return `${fmt.format(new Date(d.d + 'T12:00:00'))} · ${d.c || 'no'} contribution${d.c === 1 ? '' : 's'}`;
+    }
+    const a = new Date(days[col.from].d + 'T12:00:00'), b = new Date(days[col.to].d + 'T12:00:00');
+    const short = new Intl.DateTimeFormat('en-GB', { day: 'numeric', month: 'short' });
+    return `Week of ${short.format(a)} – ${short.format(b)} · ${col.c} contributions`;
+  };
+  const select = (i) => {
+    if (!geo) return;
+    i = Math.max(0, Math.min(geo.cols.length - 1, i));
+    active = i;
+    readout.textContent = describe(geo.cols[i]);
+    box.setAttribute('aria-valuenow', String(i));
+    box.setAttribute('aria-valuetext', readout.textContent);
+    if (still || !visible) frame(performance.now());
+  };
+  const reset = () => {
+    active = null;
+    readout.textContent = readout.dataset.summary;
+    box.setAttribute('aria-valuetext', readout.dataset.summary);
+    if (still) frame(performance.now());
+  };
+  const hit = (e) => {
+    const r = canvas.getBoundingClientRect();
+    const x = e.clientX - r.left, y = e.clientY - r.top;
+    if (!geo || y > geo.base + 40 || y < 0) return reset();
+    const pad = W * 0.03;
+    select(Math.floor((x - pad) / (W - pad * 2) * geo.cols.length));
+  };
+
+  box.tabIndex = 0;
+  box.setAttribute('role', 'slider');
+  box.setAttribute('aria-label', 'GitHub activity, last 365 days');
+  box.setAttribute('aria-valuemin', '0');
+  canvas.addEventListener('pointermove', hit);
+  canvas.addEventListener('pointerdown', hit);
+  canvas.addEventListener('pointerleave', () => { if (document.activeElement !== box) reset(); });
+  box.addEventListener('blur', reset);
+  box.addEventListener('keydown', (e) => {
+    if (!geo) return;
+    const n = geo.cols.length - 1;
+    const step = { ArrowLeft: -1, ArrowRight: 1, ArrowDown: -1, ArrowUp: 1, PageDown: -7, PageUp: 7 }[e.key];
+    let next = null;
+    if (step) next = (active ?? n) + step;
+    else if (e.key === 'Home') next = 0;
+    else if (e.key === 'End') next = n;
+    else if (e.key === 'Escape') return reset();
+    if (next === null) return;
+    e.preventDefault();
+    select(next);
+  });
+
+  let rt = 0;
+  new ResizeObserver(() => { clearTimeout(rt); rt = setTimeout(() => { layout(); box.setAttribute('aria-valuemax', String(geo.cols.length - 1)); }, 60); }).observe(box);
+  new IntersectionObserver(([e]) => { visible = e.isIntersecting; if (visible) restart(); }).observe(box);
+  document.addEventListener('visibilitychange', () => { if (!document.hidden) restart(); });
+})();
