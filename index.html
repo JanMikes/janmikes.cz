@@ -188,7 +188,7 @@ html:not(.js) .horizon figure{position:static}
 /* About + habits */
 .how{position:relative; isolation:isolate}
 .how::before{content:""; position:absolute; z-index:-2; right:-10vw; top:-2rem; width:min(60vw,46rem); aspect-ratio:1; background:radial-gradient(closest-side,rgba(124,92,255,.22),rgba(34,211,238,.06) 60%,transparent)}
-.how__me{position:absolute; z-index:-1; right:max(-6vw,-4rem); top:0; width:min(44vw,34rem); height:auto; filter:saturate(.8) contrast(1.05) brightness(.92); pointer-events:none; -webkit-mask-image:linear-gradient(to bottom,#000 45%,transparent 92%),linear-gradient(to right,transparent 0,#000 30%); -webkit-mask-composite:source-in; mask-image:linear-gradient(to bottom,#000 45%,transparent 92%),linear-gradient(to right,transparent 0,#000 30%); mask-composite:intersect}
+.how__me{position:absolute; z-index:-1; right:max(-6vw,-4rem); top:0; width:min(44vw,34rem); height:auto; filter:url(#brand-tone) contrast(1.08); opacity:.7; pointer-events:none; -webkit-mask-image:linear-gradient(to bottom,#000 45%,transparent 92%),linear-gradient(to right,transparent 0,#000 30%); -webkit-mask-composite:source-in; mask-image:linear-gradient(to bottom,#000 45%,transparent 92%),linear-gradient(to right,transparent 0,#000 30%); mask-composite:intersect}
 .how .head,.about{position:relative; max-width:40rem}
 .about{margin-top:2.5rem}
 .habits{display:grid; gap:0; border-top:1px solid var(--line)}
@@ -293,6 +293,7 @@ html:not(.js) .horizon figure{position:static}
   </section>
 
   <section class="sec wrap how" aria-labelledby="h-how">
+    <svg width="0" height="0" style="position:absolute" aria-hidden="true" focusable="false"><filter id="brand-tone" color-interpolation-filters="sRGB"><feColorMatrix type="saturate" values="0"/><feComponentTransfer><feFuncR type="table" tableValues="0.02 0.20 0.74"/><feFuncG type="table" tableValues="0.024 0.23 0.88"/><feFuncB type="table" tableValues="0.06 0.48 0.98"/></feComponentTransfer></filter></svg>
     <img class="how__me" src="/assets/jan-mikes-cut.webp" width="880" height="1100" alt="Jan Mikeš" loading="lazy" decoding="async">
     <div class="head"><h2 id="h-how">How I work</h2><p>Whether the project is mine or yours.</p></div>
     <div class="about">
