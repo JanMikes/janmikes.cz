@@ -206,9 +206,9 @@ html:not(.js) .horizon figure{position:static}
 .how::before{content:""; position:absolute; z-index:-2; right:-10vw; top:-2rem; width:min(60vw,46rem); aspect-ratio:1; background:radial-gradient(closest-side,rgba(124,92,255,.22),rgba(34,211,238,.06) 60%,transparent)}
 .layers{display:none}
 .js .layers{display:block; pointer-events:none}
-.layers__box{--k:.45; --g:150px; --lo:1; position:relative; width:100%; max-width:36rem; height:calc(760px * var(--k)); margin-inline:auto}
+.layers__box{--k:.45; --g:150px; --lo:1; --e:0; position:relative; width:100%; max-width:36rem; height:calc(760px * var(--k)); margin-inline:auto}
 .layers__scene{position:absolute; left:0; top:0; width:600px; height:760px; transform:scale(var(--k)); transform-origin:0 0}
-.layers__stack{position:absolute; left:40px; top:240px; width:520px; height:325px; transform-style:preserve-3d; transform:rotateX(58deg) rotateZ(-40deg)}
+.layers__stack{position:absolute; left:40px; top:240px; width:520px; height:325px; transform-style:preserve-3d; transform:rotateX(calc(58deg - 10deg * var(--e))) rotateZ(calc(-40deg + 12deg * var(--e))) scale(calc(1 + .1 * var(--e)))}
 .ly{position:absolute; inset:0; transform-style:preserve-3d; transform:translateZ(calc((var(--i) - 1.5) * var(--g) + var(--i) * 1px)); will-change:transform}
 .ly__face{position:absolute; inset:0; border-radius:14px; overflow:hidden}
 .ly--idea .ly__face{background:rgba(20,22,48,.92); border:1.5px dashed rgba(179,166,255,.55)}
@@ -217,7 +217,13 @@ html:not(.js) .horizon figure{position:static}
 .ly--product .ly__face{background:#fff; border:1.5px solid rgba(255,255,255,.6)}
 .ly--product img{display:block; width:100%; height:100%; object-fit:cover; object-position:top}
 .ly .pin{position:absolute; width:1px; height:1px}
-.layers__labels{position:absolute; inset:0; opacity:var(--lo)}
+.layers__labels{position:absolute; inset:0}
+.layers__labels .lab:not(.lab--product){opacity:var(--lo)}
+.layers__box::before{content:""; position:absolute; left:-5%; right:20%; top:30%; bottom:-5%; z-index:-1; opacity:calc(.25 + .75 * var(--e)); background:radial-gradient(closest-side,rgba(124,92,255,.45),rgba(34,211,238,.12) 55%,transparent); filter:blur(8px); pointer-events:none}
+.lab--product b::before{content:""; display:inline-block; width:.5rem; height:.5rem; margin-right:.45rem; vertical-align:.1em; border-radius:50%; background:#4ade80; opacity:0; transition:opacity .4s}
+.is-live .lab--product b::before{opacity:1; animation:live 2s ease-in-out infinite}
+@keyframes live{50%{box-shadow:0 0 0 .35rem rgba(74,222,128,0)} 0%{box-shadow:0 0 0 0 rgba(74,222,128,.55)}}
+@media (prefers-reduced-motion:reduce){ .is-live .lab--product b::before{animation:none} }
 .lab{position:absolute; left:var(--lx,100%); top:var(--ly,0); display:flex; align-items:center; translate:0 -50%; white-space:nowrap; color:var(--violet-ink); font:600 1rem/1.15 var(--sans)}
 .lab > i{position:absolute; right:calc(100% + .5rem); top:50%; width:var(--lw,0); border-top:1px dashed currentColor; opacity:.55}
 .lab small{display:block; margin-top:.15rem; color:var(--ink-3); font-weight:400; font-size:.8125rem}
@@ -770,10 +776,13 @@ html:not(.js) .horizon figure{position:static}
     const b = box.getBoundingClientRect();
     const corners = layers.map((l) => [...l.querySelectorAll('.pin')].map((p) => p.getBoundingClientRect()).reduce((a, r) => (r.left > a.left ? r : a)));
     const lx = Math.max(...corners.map((r) => r.left)) - b.left + 22;
+    // keep labels at least one label apart while the layers close in (product first, top down)
+    const ys = corners.map((r) => r.top - b.top);
+    for (let n = ys.length - 2; n >= 0; n--) ys[n] = Math.max(ys[n], ys[n + 1] + 40);
     corners.forEach((r, n) => {
       const st = labs[n].style;
       st.setProperty('--lx', lx + 'px');
-      st.setProperty('--ly', (r.top - b.top) + 'px');
+      st.setProperty('--ly', ys[n] + 'px');
       st.setProperty('--lw', Math.max(0, lx - (r.left - b.left) - 14) + 'px');
     });
   };
@@ -786,7 +795,9 @@ html:not(.js) .horizon figure{position:static}
       const start = sticky ? vh * 0.6 : vh * 0.7;
       const span = sticky ? r.height - box.offsetHeight + vh * 0.6 : vh * 0.8;
       const e = ease(Math.min(1, Math.max(0, (start - r.top) / span)));
-      box.style.setProperty('--g', (G * (1 - e)).toFixed(1) + 'px');
+      box.style.setProperty('--g', (16 + (G - 16) * (1 - e)).toFixed(1) + 'px');
+      box.style.setProperty('--e', e.toFixed(3));
+      box.classList.toggle('is-live', e > 0.92);
       box.style.setProperty('--lo', Math.max(0, 1 - Math.max(0, e - 0.15) / 0.3).toFixed(2));
     }
     place();
