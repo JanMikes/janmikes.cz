@@ -1,0 +1,308 @@
+{
+  "schemaVersion": 2,
+  "generatedAt": "2026-12-04T11:04:00.407564+00:00",
+  "title": "Design System: Jan Mikeš",
+  "extensions": {
+    "colorMeta": {
+      "field": {
+        "role": "primary",
+        "displayName": "Report Ultramarine",
+        "canonical": "#1d3bd1",
+        "tonalRamp": [
+          "#070f34",
+          "#0e1e68",
+          "#162c9d",
+          "#1d3bd1",
+          "#566cdc",
+          "#8e9de8",
+          "#bbc4f1",
+          "#e4e7f9"
+        ]
+      },
+      "hacek": {
+        "role": "secondary",
+        "displayName": "Háček Periwinkle",
+        "canonical": "#bcc8ff",
+        "tonalRamp": [
+          "#2f3240",
+          "#5e6480",
+          "#8d96bf",
+          "#bcc8ff",
+          "#cdd6ff",
+          "#dee4ff",
+          "#ebeeff",
+          "#f7f8ff"
+        ]
+      },
+      "on-field": {
+        "role": "neutral",
+        "displayName": "White on Field",
+        "canonical": "#ffffff",
+        "tonalRamp": [
+          "#404040",
+          "#808080",
+          "#bfbfbf",
+          "#ffffff",
+          "#ffffff",
+          "#ffffff",
+          "#ffffff",
+          "#ffffff"
+        ]
+      },
+      "on-field-2": {
+        "role": "neutral",
+        "displayName": "Pale Field Ink",
+        "canonical": "#cdd5ff",
+        "tonalRamp": [
+          "#333540",
+          "#666a80",
+          "#9aa0bf",
+          "#cdd5ff",
+          "#dae0ff",
+          "#e6eaff",
+          "#f0f2ff",
+          "#f9faff"
+        ]
+      },
+      "paper": {
+        "role": "neutral",
+        "displayName": "Report Stock",
+        "canonical": "#f3f3ef",
+        "tonalRamp": [
+          "#3d3d3c",
+          "#7a7a78",
+          "#b6b6b3",
+          "#f3f3ef",
+          "#f6f6f3",
+          "#f9f9f7",
+          "#fbfbfa",
+          "#fefefd"
+        ]
+      },
+      "ink": {
+        "role": "neutral",
+        "displayName": "Press Ink",
+        "canonical": "#121212",
+        "tonalRamp": [
+          "#040404",
+          "#090909",
+          "#0e0e0e",
+          "#121212",
+          "#4d4d4d",
+          "#888888",
+          "#b8b8b8",
+          "#e3e3e3"
+        ]
+      },
+      "ink-2": {
+        "role": "neutral",
+        "displayName": "Grey Ink",
+        "canonical": "#55554f",
+        "tonalRamp": [
+          "#151514",
+          "#2a2a28",
+          "#40403b",
+          "#55554f",
+          "#80807b",
+          "#aaaaa7",
+          "#ccccca",
+          "#ebebea"
+        ]
+      },
+      "rule": {
+        "role": "neutral",
+        "displayName": "Hairline",
+        "canonical": "#cfcfc8",
+        "tonalRamp": [
+          "#343432",
+          "#686864",
+          "#9b9b96",
+          "#cfcfc8",
+          "#dbdbd6",
+          "#e7e7e4",
+          "#f1f1ee",
+          "#f9f9f8"
+        ]
+      }
+    },
+    "typographyMeta": {
+      "display": {
+        "displayName": "Display",
+        "purpose": "The name on the cover and the back-cover headline."
+      },
+      "figure": {
+        "displayName": "Figure",
+        "purpose": "Year-in-figures numbers; the cover key figure is a larger variant (clamp 5rem–11rem, 0.78)."
+      },
+      "headline": {
+        "displayName": "Headline",
+        "purpose": "Section heads on paper."
+      },
+      "title": {
+        "displayName": "Title",
+        "purpose": "Row titles: offers, ventures, contents links, talks."
+      },
+      "body": {
+        "displayName": "Body",
+        "purpose": "Reading text at a 38rem measure."
+      },
+      "spec": {
+        "displayName": "Spec",
+        "purpose": "Muted specification line in every row; captions, dates, venues."
+      },
+      "label": {
+        "displayName": "Label",
+        "purpose": "Running header, Contents heading, column heads; sentence case."
+      }
+    },
+    "shadows": [],
+    "motion": [
+      {
+        "name": "control-colour",
+        "value": "background-color .2s, color .2s",
+        "purpose": "Pill button hover."
+      },
+      {
+        "name": "band-rise",
+        "value": "rise .9s cubic-bezier(.16,1,.3,1), 1.6ms stagger per bar",
+        "purpose": "Activity bars grow from the baseline on first view; only without prefers-reduced-motion."
+      },
+      {
+        "name": "scroll",
+        "value": "scroll-behavior: smooth",
+        "purpose": "Contents jumps; auto under reduced motion."
+      }
+    ],
+    "breakpoints": [
+      {
+        "name": "compact",
+        "value": "max-width: 599px"
+      },
+      {
+        "name": "wide",
+        "value": "min-width: 900px"
+      }
+    ],
+    "knownGaps": [
+      "Talk write-up pages under slides/ still use assets/site.css (the earlier dark/light glass system) and are not part of this world yet."
+    ]
+  },
+  "components": [
+    {
+      "name": "Contact Button on Field",
+      "kind": "button",
+      "refersTo": "button-on-field",
+      "description": "The brightest element on the cover and back cover: email Jan.",
+      "html": "<div class=\"ds-field\"><a class=\"ds-btn ds-btn-solid\" href=\"#\">Email Jan</a></div>",
+      "css": ":host{--paper:#f3f3ef;--ink:#121212;--ink-2:#55554f;--rule:#cfcfc8;--rule-2:#121212;--field:#1d3bd1;--on-field:#fff;--on-field-2:#cdd5ff;--hacek:#bcc8ff;--sans:\"Hanken Grotesk\",ui-sans-serif,system-ui,sans-serif;--measure:38rem} .ds-field{background:var(--field);color:var(--on-field);padding:1.5rem;font-family:var(--sans)} .ds-field :focus-visible{outline-color:#fff} .ds-btn{display:inline-flex;align-items:center;justify-content:center;min-height:3rem;padding:.7rem 1.4rem;border-radius:999px;font:700 1rem/1.2 var(--sans);text-decoration:none;transition:background-color .2s,color .2s} .ds-btn:focus-visible{outline:2px solid var(--field);outline-offset:3px} .ds-btn-solid{background:#fff;color:var(--field)} .ds-btn-solid:hover{background:var(--ink);color:#fff}"
+    },
+    {
+      "name": "Line Button on Field",
+      "kind": "button",
+      "refersTo": "button-line-on-field",
+      "description": "Secondary action on the field, e.g. Call on phones.",
+      "html": "<div class=\"ds-field\"><a class=\"ds-btn ds-btn-line\" href=\"#\">Call</a></div>",
+      "css": ":host{--paper:#f3f3ef;--ink:#121212;--ink-2:#55554f;--rule:#cfcfc8;--rule-2:#121212;--field:#1d3bd1;--on-field:#fff;--on-field-2:#cdd5ff;--hacek:#bcc8ff;--sans:\"Hanken Grotesk\",ui-sans-serif,system-ui,sans-serif;--measure:38rem} .ds-field{background:var(--field);color:var(--on-field);padding:1.5rem;font-family:var(--sans)} .ds-field :focus-visible{outline-color:#fff} .ds-btn{display:inline-flex;align-items:center;justify-content:center;min-height:3rem;padding:.7rem 1.4rem;border-radius:999px;font:700 1rem/1.2 var(--sans);text-decoration:none;transition:background-color .2s,color .2s} .ds-btn:focus-visible{outline:2px solid var(--field);outline-offset:3px} .ds-btn-line{border:1.5px solid color-mix(in srgb,#fff 70%,transparent);color:#fff} .ds-btn-line:hover{background:#fff;color:var(--field)}"
+    },
+    {
+      "name": "Action Button on Paper",
+      "kind": "button",
+      "refersTo": "button-on-paper",
+      "description": "The one ultramarine action inside a paper section.",
+      "html": "<a class=\"ds-btn ds-btn-paper\" href=\"#\">Email me about a project</a>",
+      "css": ":host{--paper:#f3f3ef;--ink:#121212;--ink-2:#55554f;--rule:#cfcfc8;--rule-2:#121212;--field:#1d3bd1;--on-field:#fff;--on-field-2:#cdd5ff;--hacek:#bcc8ff;--sans:\"Hanken Grotesk\",ui-sans-serif,system-ui,sans-serif;--measure:38rem} .ds-btn{display:inline-flex;align-items:center;justify-content:center;min-height:3rem;padding:.7rem 1.4rem;border-radius:999px;font:700 1rem/1.2 var(--sans);text-decoration:none;transition:background-color .2s,color .2s} .ds-btn:focus-visible{outline:2px solid var(--field);outline-offset:3px} .ds-btn-paper{background:var(--field);color:#fff} .ds-btn-paper:hover{background:var(--ink)}"
+    },
+    {
+      "name": "Contents Navigation",
+      "kind": "nav",
+      "refersTo": "contents-link",
+      "description": "The cover's contents list, which is the site navigation.",
+      "html": "<div class=\"ds-field\"><nav class=\"ds-contents\"><h2>Contents</h2><ol><li><a href=\"#\">Work with me</a></li><li><a href=\"#\">Ventures</a></li><li><a href=\"#\">Talks</a></li><li><a href=\"#\">Contact</a></li></ol></nav></div>",
+      "css": ":host{--paper:#f3f3ef;--ink:#121212;--ink-2:#55554f;--rule:#cfcfc8;--rule-2:#121212;--field:#1d3bd1;--on-field:#fff;--on-field-2:#cdd5ff;--hacek:#bcc8ff;--sans:\"Hanken Grotesk\",ui-sans-serif,system-ui,sans-serif;--measure:38rem} .ds-field{background:var(--field);color:var(--on-field);padding:1.5rem;font-family:var(--sans)} .ds-field :focus-visible{outline-color:#fff} .ds-contents{max-width:19rem} .ds-contents h2{margin:0;font-size:.875rem;font-weight:700;color:var(--on-field-2);padding-bottom:.6rem;border-bottom:1px solid color-mix(in srgb,#fff 45%,transparent)} .ds-contents ol{margin:0;padding:0;list-style:none} .ds-contents a{display:flex;align-items:center;min-height:3rem;border-bottom:1px solid color-mix(in srgb,#fff 22%,transparent);font-size:1.25rem;font-weight:700;color:#fff;text-decoration:none} .ds-contents a:hover{text-decoration:underline;text-underline-offset:.25em} .ds-contents a:focus-visible{outline:2px solid #fff;outline-offset:3px}"
+    },
+    {
+      "name": "Section Head",
+      "kind": "custom",
+      "description": "Headline plus grey standfirst, closed by the 2px ink rule.",
+      "html": "<div class=\"ds-sechead\"><h2>Ventures 2026</h2><p>Eight products running in parallel, and my role in each.</p></div>",
+      "css": ":host{--paper:#f3f3ef;--ink:#121212;--ink-2:#55554f;--rule:#cfcfc8;--rule-2:#121212;--field:#1d3bd1;--on-field:#fff;--on-field-2:#cdd5ff;--hacek:#bcc8ff;--sans:\"Hanken Grotesk\",ui-sans-serif,system-ui,sans-serif;--measure:38rem} .ds-sechead{display:grid;gap:.6rem;padding-bottom:1.25rem;border-bottom:2px solid var(--rule-2);background:var(--paper);color:var(--ink);font-family:var(--sans)} .ds-sechead h2{margin:0;font-size:clamp(2rem,5vw,3.5rem);line-height:1;font-weight:700;letter-spacing:-.035em} .ds-sechead p{margin:0;color:var(--ink-2);font-size:1.0625rem;max-width:var(--measure)}"
+    },
+    {
+      "name": "Ruled Table Row",
+      "kind": "card",
+      "refersTo": "table-row",
+      "description": "Shared row anatomy: bold title, plain description, grey spec line, hairline below. No enclosure.",
+      "html": "<ol class=\"ds-table\"><li><h3>Rescue a legacy codebase</h3><p>Your product works but every change is slow and risky. I make it safe to change again, without a rewrite.</p><span>Upgrades, refactoring, automated checks</span></li><li><h3>Build a product end to end</h3><p>From the first database table to the pricing page.</p><span>Architecture, backend, apps, hosting</span></li></ol>",
+      "css": ":host{--paper:#f3f3ef;--ink:#121212;--ink-2:#55554f;--rule:#cfcfc8;--rule-2:#121212;--field:#1d3bd1;--on-field:#fff;--on-field-2:#cdd5ff;--hacek:#bcc8ff;--sans:\"Hanken Grotesk\",ui-sans-serif,system-ui,sans-serif;--measure:38rem} .ds-table{margin:0;padding:0;list-style:none;background:var(--paper);color:var(--ink);font:400 1.0625rem/1.55 var(--sans)} .ds-table li{display:grid;gap:.35rem 2rem;padding-block:1.25rem;border-bottom:1px solid var(--rule)} .ds-table h3{margin:0;font-size:1.5rem;line-height:1.15;font-weight:700;letter-spacing:-.02em} .ds-table p{margin:0;max-width:var(--measure)} .ds-table span{color:var(--ink-2);font-size:.9375rem}"
+    },
+    {
+      "name": "Year Figure",
+      "kind": "custom",
+      "refersTo": "figure",
+      "description": "A large tabular figure with its grey caption beneath.",
+      "html": "<dl class=\"ds-figs\"><div><dt>public commits to MySpeedPuzzling</dt><dd>2,839</dd></div><div><dt>from a code change to production</dt><dd>2.5 min</dd></div></dl>",
+      "css": ":host{--paper:#f3f3ef;--ink:#121212;--ink-2:#55554f;--rule:#cfcfc8;--rule-2:#121212;--field:#1d3bd1;--on-field:#fff;--on-field-2:#cdd5ff;--hacek:#bcc8ff;--sans:\"Hanken Grotesk\",ui-sans-serif,system-ui,sans-serif;--measure:38rem} .ds-figs{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));margin:0;background:var(--paper);color:var(--ink);font-family:var(--sans);font-variant-numeric:tabular-nums lining-nums} .ds-figs div{display:flex;flex-direction:column-reverse;justify-content:flex-end;padding:1.5rem 1rem 1.5rem 0} .ds-figs div+div{padding-left:1.5rem;border-left:1px solid var(--rule)} .ds-figs dd{margin:0;font-size:clamp(2.5rem,6vw,4.25rem);font-weight:700;letter-spacing:-.045em;line-height:1} .ds-figs dt{margin-top:.35rem;font-size:.9375rem;color:var(--ink-2)}"
+    },
+    {
+      "name": "Contact Channel",
+      "kind": "custom",
+      "refersTo": "channel",
+      "description": "Each contact channel as its own labelled full-size control on the back cover.",
+      "html": "<div class=\"ds-field\"><div class=\"ds-channels\"><a href=\"#\"><small>Phone</small><span>+420 773 686 207</span></a><a href=\"#\"><small>GitHub</small><span>janmikes</span></a></div></div>",
+      "css": ":host{--paper:#f3f3ef;--ink:#121212;--ink-2:#55554f;--rule:#cfcfc8;--rule-2:#121212;--field:#1d3bd1;--on-field:#fff;--on-field-2:#cdd5ff;--hacek:#bcc8ff;--sans:\"Hanken Grotesk\",ui-sans-serif,system-ui,sans-serif;--measure:38rem} .ds-field{background:var(--field);color:var(--on-field);padding:1.5rem;font-family:var(--sans)} .ds-field :focus-visible{outline-color:#fff} .ds-channels{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,13rem),1fr));border-top:1px solid color-mix(in srgb,#fff 45%,transparent)} .ds-channels a{display:grid;gap:.1rem;min-height:4.5rem;align-content:center;padding:.9rem 1rem .9rem 0;border-bottom:1px solid color-mix(in srgb,#fff 22%,transparent);color:#fff;text-decoration:none} .ds-channels small{font-size:.875rem;color:var(--on-field-2)} .ds-channels span{font-size:1.125rem;font-weight:700} .ds-channels a:hover span{text-decoration:underline;text-underline-offset:.2em} .ds-channels a:focus-visible{outline:2px solid #fff;outline-offset:3px}"
+    }
+  ],
+  "narrative": {
+    "northStar": "The Annual Report",
+    "overview": "The site reads as the printed annual report of a one-person holding: a cover, a letter from the founder, the ventures with Jan's role in each, the year in figures, and a back cover to get in touch. Two materials carry everything. Uncoated cool-white report stock with near-black ink holds the body; one committed ultramarine field is the cover and the back cover. Nothing in between is a card, a box, a glass panel or a glow.\n\nHierarchy comes from three things only: type scale (one grotesk in two weights, set very large and tight for display, plain for reading), ruled lines (a 2px ink rule under every section head, 1px hairlines between rows), and the colour field. Density is that of a well-set report: generous section steps, tight rows, numbers set tabular so columns of figures line up.\n\nThe system is light-only (`color-scheme: light`). Motion is limited to one data reveal and colour transitions on controls; the page works without JavaScript. Known gap: the talk write-up pages under `slides/` still use `assets/site.css`, the earlier dark/light glass system, and have not moved into this world yet.",
+    "keyCharacteristics": [
+      "Two surfaces: paper sections between two full-bleed ultramarine covers.",
+      "One family, Hanken Grotesk, at 400 and 700 only; tabular lining figures everywhere.",
+      "Rules, never enclosures: 2px ink under section heads, 1px hairlines between rows.",
+      "Every repeated item (offer, venture, talk, channel) shares one row anatomy: plain outcome first, muted specification line after.",
+      "The brightest element on any field is the contact action."
+    ],
+    "rules": [
+      {
+        "name": "The One Field Rule",
+        "body": "Ultramarine appears as a surface exactly twice per page: the cover and the back cover. Between them it appears only as an action, a live figure, or focus. Its rarity is the point.",
+        "section": "colors"
+      },
+      {
+        "name": "The Brightest Action Rule",
+        "body": "On the field, the white contact button is the brightest thing on screen. Do not place any other white-filled element on the field.",
+        "section": "colors"
+      },
+      {
+        "name": "The Two Weights Rule",
+        "body": "Only 400 and 700. Emphasis inside a muted line is done by switching to 700 in full ink, never by italics or a third weight.",
+        "section": "typography"
+      },
+      {
+        "name": "The Tabular Rule",
+        "body": "`font-variant-numeric: tabular-nums lining-nums` is set on the body; every number on the page aligns.",
+        "section": "typography"
+      },
+      {
+        "name": "The Flat Stock Rule",
+        "body": "Paper does not lift. If something needs emphasis, make the type bigger or bolder, or draw a rule; never add a shadow or a box.",
+        "section": "elevation"
+      }
+    ],
+    "dos": [
+      "**Do** keep ultramarine as a surface only for the cover and back cover; use it elsewhere only for the main action, live data and focus.",
+      "**Do** separate content with rules: 2px ink under a section head, 1px hairline between rows.",
+      "**Do** give every repeated item the same row anatomy: bold title, plain description, grey spec line.",
+      "**Do** set numbers in the figure style with tabular lining figures and a grey caption.",
+      "**Do** make every contact channel its own labelled control at least 3rem tall.",
+      "**Do** keep reading text to the 38rem measure and the body at 1.0625rem/1.55."
+    ],
+    "donts": [
+      "**Don't** put content in cards, boxes, glass panels or anything with a shadow or glow.",
+      "**Don't** introduce a dark theme, a second accent colour, gradients or tints of the field.",
+      "**Don't** use a third font weight, italics for emphasis, uppercase labels or letterspaced eyebrows.",
+      "**Don't** place any white-filled element on the field other than the contact action.",
+      "**Don't** round anything except action pills and the focus ring."
+    ]
+  }
+}

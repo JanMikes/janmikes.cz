@@ -6,5 +6,20 @@
       "maxChars": 8000
     }
   },
-  "buildPath": "comp"
+  "buildPath": "comp",
+  "detector": {
+    "ignoreRules": [],
+    "ignoreFiles": [],
+    "ignoreValues": [
+      {
+        "rule": "cramped-padding",
+        "value": "*",
+        "files": [
+          "index.html"
+        ],
+        "createdAt": "2026-12-04T10:59:27.324Z",
+        "reason": "agent decided: every flagged row/runner has padding-block 1-1.25rem (e.g. .table > div, .holds li, .runner); rendered detect at 390x844 and 1440x900 reports no cramped-padding, so the static scanner misses the padding"
+      }
+    ]
+  }
 }
