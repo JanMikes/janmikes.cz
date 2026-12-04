@@ -95,7 +95,7 @@ h1,h2,h3{text-wrap:balance}
 .sub{margin:1.25rem auto 0; max-width:40rem; color:var(--ink-2); font-size:clamp(1.05rem,1.7vw,1.25rem); line-height:1.5}
 .cta{display:flex; flex-wrap:wrap; justify-content:center; gap:.75rem; margin-top:2rem}
 @media (max-width:759px){ .foot__sep{display:none} .foot__priv{display:block} }
-@media (max-width:759px){ .cta .btn{flex:1 1 9rem; max-width:14rem} .pill{font-size:.8125rem} .hero .horizon{min-height:26rem; margin-top:3rem} .hero .horizon figure{padding-bottom:4.5rem} .hero .hero__art{height:19rem; margin-top:-1.75rem} .hero .hero__art .stage{bottom:-5rem} .hero .hero__art .w-c{width:11rem; margin-bottom:.5rem} .hero .hero__art .w-s{width:8rem; margin-inline:-2.5rem} .ventures-row{gap:.3rem 1.1rem; font-size:.9375rem} }
+@media (max-width:759px){ .cta .btn{flex:1 1 9rem; max-width:14rem} .pill{font-size:.8125rem} .hero .horizon{min-height:26rem; margin-top:3rem} .hero .horizon figure{padding-bottom:3rem} .hero .hero__art{height:19rem; margin-top:-1.75rem} .hero .hero__art .stage{bottom:-5rem} .hero .hero__art .w-c{width:11rem; margin-bottom:.5rem} .hero .hero__art .w-s{width:8rem; margin-inline:-2.5rem} .ventures-row{gap:.3rem 1.1rem; font-size:.9375rem} }
 
 .hero__grid{position:relative; z-index:2; flex:1; display:grid; gap:1.5rem; align-items:center; padding-top:clamp(.25rem,2vh,1.5rem)}
 .hero__in{padding-top:0}
@@ -121,7 +121,7 @@ h1,h2,h3{text-wrap:balance}
 html:not(.js) .hero{min-height:0}
 html:not(.js) .horizon{flex:none; min-height:0; margin-top:clamp(2rem,6vh,4rem)}
 html:not(.js) .horizon figure{position:static}
-.horizon figure{position:relative; z-index:2; margin-top:2rem; padding-inline:var(--gutter); padding-bottom:clamp(7rem,18vh,11rem); text-align:center}
+.horizon figure{position:relative; z-index:2; margin-top:2rem; padding-inline:var(--gutter); padding-bottom:clamp(3.5rem,8vh,5rem); text-align:center}
 /* No-JS fallback: the generated bar chart. With JS the canvas draws it and the SVG stays for screen readers. */
 .pulse{display:block; width:var(--w); height:5rem; margin:0 auto 1.25rem}
 .pulse rect{fill:var(--violet)}
@@ -170,6 +170,7 @@ html:not(.js) .year__legend{display:none}
 
 /* Sections */
 .sec{padding-top:var(--step)}
+main > .sec:first-child{padding-top:clamp(2rem,5vh,3.5rem)}
 .head{max-width:44rem}
 .head h2{font-size:clamp(2rem,4.6vw,3.25rem); line-height:1.05; letter-spacing:-.04em; font-weight:700}
 .head p{margin-top:.9rem; color:var(--ink-2); font-size:1.125rem; max-width:var(--measure)}
