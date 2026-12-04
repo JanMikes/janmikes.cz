@@ -71,7 +71,7 @@
       A = Math.max(150, Math.min(270, (W / 2 - edge - 80) / (0.354 * K)));
       H = Math.round(2 * A + 2 * (off + lh(['alert', 'ship'])) + 24);
     } else {
-      A = Math.max(240, Math.min(540, W / 2 - 24 - off - labs.ship.offsetWidth));
+      A = Math.max(240, Math.min(720, W / 2 - 24 - 44 - labs.ship.offsetWidth));
       H = Math.round(0.834 * A + 2 * (off + lh(['improve', 'monitor', 'collect', 'evaluate'])) + 32);
     }
     box.style.height = H + 'px';
