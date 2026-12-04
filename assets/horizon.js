@@ -26,10 +26,6 @@
   tip.className = 'hz-tip';
   tip.setAttribute('aria-hidden', 'true');
   scrub.appendChild(tip);
-  const hint = document.createElement('span');
-  hint.className = 'year__hint';
-  hint.textContent = matchMedia('(hover: hover)').matches ? 'Point at a line to see the day' : 'Drag across to see a day';
-  readout.after(hint);
   const shortDate = new Intl.DateTimeFormat('en-GB', { day: 'numeric', month: 'short', year: 'numeric' });
   let busiest = 0, tipReady = still;
 
@@ -59,7 +55,6 @@
     const unit = W < 640 ? 'week' : 'day';
     const lead = caption.querySelector('.year__what');
     if (lead && lead.lastChild && lead.lastChild.nodeType === 3) lead.lastChild.nodeValue = lead.lastChild.nodeValue.replace(/per (day|week)/, `per ${unit}`);
-    hint.textContent = matchMedia('(hover: hover)').matches ? `Point at a line to see the ${unit}` : `Drag across to see a ${unit}`;
     const sorted = bins.map(b => b.c).sort((a, b) => a - b);
     const bmax = Math.max(1, sorted[Math.floor(sorted.length * 0.97)]); // one outlier day must not flatten the rest
     const pad = W * 0.03, span = W - pad * 2;
@@ -213,6 +208,7 @@
     i = Math.max(0, Math.min(geo.cols.length - 1, i));
     active = i;
     readout.textContent = describe(geo.cols[i]);
+    caption.classList.add('is-scrub');
     scrub.setAttribute('aria-valuenow', String(i));
     scrub.setAttribute('aria-valuetext', readout.textContent);
     placeTip(i);
@@ -221,6 +217,7 @@
   const reset = () => {
     active = null;
     readout.textContent = readout.dataset.summary;
+    caption.classList.remove('is-scrub');
     if (geo) scrub.setAttribute('aria-valuenow', String(geo.cols.length - 1));
     scrub.setAttribute('aria-valuetext', readout.dataset.summary);
     tip.classList.remove('is-on');
