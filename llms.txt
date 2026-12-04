@@ -14,7 +14,7 @@ Key facts:
 
 ## Projects and Jan's role
 
-Eight projects running in parallel: five he founded, three he is hired to architect or lead.
+Eight projects running in parallel: five he founded, two he is hired to architect or lead, and one open-source platform he wrote.
 - MySpeedPuzzling (https://myspeedpuzzling.com), founder: the largest speed puzzling community database in the world. 12,500+ users, open source.
 - SorticAI (https://sorticai.com), founder: AI regulatory oversight and readiness assessments for law firms and boards.
 - VMCorp (https://vmcorp.cz), founder: his own company. Contracts, and AI applications built for clients.
@@ -22,7 +22,7 @@ Eight projects running in parallel: five he founded, three he is hired to archit
 - Sendvery (https://sendvery.com), founder: DMARC and email authentication monitoring, so a company's email isn't spoofed or sent to spam.
 - Fontai (https://fontai.com), head of development: IT project management and automation of client work.
 - AUTiX (https://autix.eu), architect: cloud business management software for companies and e-shops.
-- Fajnesklady (https://fajnesklady.cz), architect: self-storage units with round-the-clock access. He designed and built the system, and now maintains it.
+- Agentic (https://github.com/gtfo-ai/platform, Apache-2.0), author: open-source platform where AI agents turn tickets into finished, reviewed code changes for companies and dev teams, guided by each project's knowledge base.
 
 ## What companies hire Jan for
 
