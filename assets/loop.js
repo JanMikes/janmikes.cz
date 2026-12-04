@@ -8,6 +8,7 @@
   if (!box) return;
   const cv = box.querySelector('canvas');
   const c = cv.getContext('2d');
+  const track = document.createElement('canvas'), tctx = track.getContext('2d');
   const still = matchMedia('(prefers-reduced-motion: reduce)').matches;
   const RGB = { cy: '34,211,238', vi: '124,92,255', ink: '244,245,251', ok: '74,222,128', err: '248,113,113', warn: '251,191,36' };
   const TAU = Math.PI * 2;
@@ -31,7 +32,7 @@
     ['Error', 'iPhone app: blank screen after signing out', 'Fixed in the next app update', ERR],
     ['Slow builds', 'New app versions take too long to build', 'App updates build faster and more reliably', SLOW],
   ];
-  let si = 0, prevShip = STORIES[STORIES.length - 1], mode = 'scrub';
+  let si = 0, prevShip = null, mode = 'scrub';
   // the example's path: offsets of each station from Collect, in travel order
   const KEYS = ['collect', 'monitor', 'alert', 'evaluate', 'improve', 'ship'];
   const OFF = [0, Math.PI / 2, (3 * Math.PI) / 4, Math.PI, (3 * Math.PI) / 2, (7 * Math.PI) / 4], END = OFF[5];
@@ -56,8 +57,10 @@
   };
   const step = (el, text, tone) => { $(el, '.lv__step').textContent = text; if (tone) el.dataset.tone = tone; };
   const hot = (k) => { glow[k] = 1; const e = labs[k]; e.classList.remove('is-hot'); void e.offsetWidth; e.classList.add('is-hot'); };
-  const showShipped = (st, building) => {
-    $(shipped, '.lv__ver').textContent = 'MySpeedPuzzling';
+  const showShipped = (st, building, prev) => {
+    if (!st) { shipped.classList.remove('is-on', 'is-prev'); return; }
+    shipped.classList.add('is-on'); shipped.classList.toggle('is-prev', !!prev);
+    $(shipped, '.lv__ver').textContent = prev ? 'Shipped last time' : 'MySpeedPuzzling';
     $(shipped, '.lv__msg').textContent = st[2];
     step(shipped, building ? 'Building and testing' : 'Live for every user', building ? 'cy' : 'ok');
     shipped.classList.toggle('is-live', !building);
@@ -69,8 +72,9 @@
     W = r.width; dpr = Math.min(2, devicePixelRatio || 1);
     const sec = box.parentElement, cs = getComputedStyle(sec);
     const col = sec.clientWidth - parseFloat(cs.paddingLeft) - parseFloat(cs.paddingRight), edge = Math.max(16, (W - col) / 2);
-    V = W < 900; K = V ? 1.05 : 1.25;
+    V = W < 940 && innerHeight >= 560; K = V ? 1.05 : 1.25;
     box.classList.toggle('is-v', V);
+    box.classList.toggle('is-c', !V && W < 1000);
     const off = 16;
     const lh = (ks) => Math.max(...ks.map((k) => labs[k].offsetHeight));
     if (V) {
@@ -104,6 +108,7 @@
       const ctrl = V ? [W - 30 - f * 20, qy - 20 + f * 60] : [qx - 260 + f * 60, qy + 40 - f * 60];
       streams.push([from, ctrl, [qx, qy]]);
     }
+    paintTrack();
   };
 
   // ---------- particles
@@ -128,7 +133,7 @@
     sx.stage = k;
     sx.col = k >= 3 ? RGB.cy : RGB.vi;
     if (k <= 4) setHeard(sx.st, sx.st[3][Math.min(k, 3)]); else heard.classList.remove('is-on');
-    if (k >= 4) showShipped(sx.st, k === 4); else showShipped(prevShip, false);
+    if (k >= 4) showShipped(sx.st, k === 4); else showShipped(prevShip, false, true);
   };
   const stageAt = (rel) => { let k = 0; for (let i = 0; i < 6; i++) if (rel >= OFF[i] - 1e-6) k = i; return k; };
   const tell = () => {
@@ -144,9 +149,10 @@
   const passed = (a, b, mark) => { const n = (x) => ((x % TAU) + TAU) % TAU; const d = n(mark - a); return d > 0 && d <= n(b - a); };
 
   // ---------- drawing
-  const draw = () => {
+  const paintTrack = () => {
+    const c = tctx;
+    track.width = cv.width; track.height = cv.height;
     c.setTransform(dpr, 0, 0, dpr, 0, 0);
-    c.clearRect(0, 0, W, H);
     // soft light behind the crossing, an ellipse that fits inside the canvas so it never shows an edge
     const rx = V ? W * 0.48 : A, ry = V ? A : H * 0.46;
     c.save(); c.translate(cx, cy); c.scale(1, ry / rx);
@@ -165,6 +171,11 @@
     grad.addColorStop(0, `rgba(${RGB.cy},1)`); grad.addColorStop(0.5, `rgba(${RGB.ink},1)`); grad.addColorStop(1, `rgba(${RGB.vi},1)`);
     const lane = (s, w, a) => { c.beginPath(); for (let i = 0; i <= 720; i++) { const [x, y] = pt((i / 720) * TAU, s); i ? c.lineTo(x, y) : c.moveTo(x, y); } c.closePath(); c.globalAlpha = a; c.strokeStyle = grad; c.lineWidth = w; c.stroke(); c.globalAlpha = 1; };
     lane(1, 16, 0.045); lane(1, 6, 0.08); lane(0.93, 1, 0.14); lane(1.07, 1, 0.14); lane(1, 1.4, 0.55);
+  };
+  const draw = () => {
+    c.setTransform(dpr, 0, 0, dpr, 0, 0);
+    c.clearRect(0, 0, W, H);
+    c.setTransform(1, 0, 0, 1, 0, 0); c.drawImage(track, 0, 0); c.setTransform(dpr, 0, 0, dpr, 0, 0);
     // stations
     const k8 = Math.pow(0.3, Math.min(0.05, fdt));
     for (const k in ST) {
@@ -231,8 +242,7 @@
   };
 
   const render = () => { layout(); seed(); if (still) { for (let i = 0; i < 24; i++) spawnIn(); inflow.forEach((p) => { p.d = Math.random(); }); } draw(); };
-  showShipped(prevShip, false);
-  if (still) setHeard(STORIES[0], STORIES[0][3][3]); else { tell(); }
+  if (still) { setHeard(STORIES[0], STORIES[0][3][3]); showShipped(STORIES[0], false); } else { tell(); }
   new ResizeObserver(render).observe(box);
   if (!still) new IntersectionObserver(([e]) => { on = e.isIntersecting; if (on && !raf) raf = requestAnimationFrame(frame); }).observe(box);
   document.fonts && document.fonts.ready.then(render);
