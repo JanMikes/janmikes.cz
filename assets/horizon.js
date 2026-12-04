@@ -62,14 +62,14 @@
     if (lead && lead.lastChild && lead.lastChild.nodeType === 3) lead.lastChild.nodeValue = lead.lastChild.nodeValue.replace(/per (day|week)/, `per ${unit}`);
     const sorted = bins.map(b => b.c).sort((a, b) => a - b);
     const bmax = Math.max(1, sorted[Math.floor(sorted.length * 0.97)]); // one outlier day must not flatten the rest
-    const pad = W * 0.03, span = W - pad * 2;
+    const pad = W < 640 ? 2 : W * 0.004, span = W - pad * 2; // edge to edge
     const cols = bins.map((b, i) => {
       const x = pad + span * (i + 0.5) / bins.length;
       const dx = x - W / 2;
       const y = base + (R - Math.sqrt(Math.max(0, R * R - dx * dx)));
       const ang = Math.asin(Math.max(-1, Math.min(1, dx / R)));
       const fall = Math.cos(Math.min(1, Math.abs(dx) / (W / 2)) * Math.PI / 2) ** 0.8; // perspective: the far edges sink
-      const h = (b.c ? 6 + Math.sqrt(Math.min(1.08, b.c / bmax)) * (peak - 6) : 2) * (0.3 + 0.7 * fall);
+      const h = (b.c ? 6 + Math.sqrt(Math.min(1.08, b.c / bmax)) * (peak - 6) : 2) * (0.42 + 0.58 * fall);
       return { x, y, ang, h, ...b };
     });
     busiest = cols.reduce((m, col, i) => (col.c > cols[m].c ? i : m), 0);
