@@ -199,15 +199,38 @@ html:not(.js) .horizon figure{position:static}
 .feat .v-name{font-size:1.25rem}
 .also{margin-top:1.5rem; color:var(--ink-2)}
 .loop .head{max-width:40rem}
-.ops{display:none}
-.js .ops{display:block; position:relative; width:100vw; margin-left:calc(50% - 50vw); height:46rem; margin-top:2rem; -webkit-mask-image:linear-gradient(to right,transparent,#000 2%,#000 98%,transparent); mask-image:linear-gradient(to right,transparent,#000 2%,#000 98%,transparent)}
-.ops canvas{position:absolute; inset:0; width:100%; height:100%}
-.ops__list{display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); gap:1.25rem 1.5rem; margin-top:1.5rem; padding-top:1.5rem; border-top:1px solid var(--line)}
-.ops__list h3{margin:0 0 .3rem; font-size:1rem; font-weight:600}
-.ops__list p{margin:0; color:var(--ink-2); font-size:.9375rem}
+.loopviz{position:relative; display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); gap:1rem; margin-top:2rem}
+.loopviz canvas{display:none}
+.st{padding:.85rem .95rem; border:1px solid var(--line-2); border-radius:14px; background:linear-gradient(180deg,rgba(22,24,52,.78),rgba(10,12,30,.86)); -webkit-backdrop-filter:blur(10px); backdrop-filter:blur(10px); box-shadow:0 20px 40px -20px rgba(0,0,0,.8)}
+.st h3{margin:0; font-size:.9375rem; font-weight:600}
+.st p{margin:.2rem 0 0; color:var(--ink-2); font-size:.8125rem; line-height:1.45}
+.st__viz:empty{display:none}
+.st__viz{display:grid; gap:.3rem; margin-top:.6rem}
+.st--ship{border-color:rgba(34,211,238,.35)} .st--run{border-color:rgba(34,211,238,.25)} .st--mon{border-color:rgba(124,92,255,.35)} .st--ev{border-color:rgba(124,92,255,.5)}
+.loopviz.is-on{display:block; height:30rem; margin-top:1.5rem}
+.loopviz.is-on canvas{display:block; position:absolute; inset:0; width:100%; height:100%}
+.loopviz.is-on .st{position:absolute; width:min(48.5%,15.5rem); z-index:1; transition:border-color .4s,box-shadow .4s}
+.st.is-pulse[data-tone="ok"]{border-color:rgba(74,222,128,.8); box-shadow:0 0 0 1px rgba(74,222,128,.25),0 20px 40px -20px rgba(0,0,0,.8)}
+.st.is-pulse[data-tone="err"]{border-color:rgba(248,113,113,.8)}
+.st.is-pulse[data-tone="warn"]{border-color:rgba(251,191,36,.75)}
+.st__ticks{display:flex!important; gap:3px; height:1.1rem; align-items:flex-end}
+.st__ticks i{flex:1; height:40%; border-radius:2px; background:rgba(255,255,255,.1)}
+.st__ticks i.on{height:100%; background:rgba(34,211,238,.55)}
+.st__ticks i.new{background:#4ade80}
+.st__srv{grid-template-columns:repeat(8,1fr); gap:4px!important}
+.st__srv i{aspect-ratio:1; border-radius:3px; border:1px solid rgba(34,211,238,.35); background:transparent; transition:background .6s,border-color .6s}
+.st__srv i.on{background:rgba(34,211,238,.35); border-color:rgba(34,211,238,.8)}
+.spk{display:block; width:100%; height:1.4rem; overflow:visible}
+.spk .l{fill:none; stroke-width:1.5; vector-effect:non-scaling-stroke}
+.spk--cy .l{stroke:#7ee6f6} .spk--cy .a{fill:rgba(34,211,238,.12)}
+.spk--err .l{stroke:#f87171} .spk--err .a{fill:rgba(248,113,113,.1)}
+.spk--vi .l{stroke:#b3a6ff} .spk--vi .a{fill:rgba(124,92,255,.16)}
+.st__fb{display:flex; gap:4px}
+.st__fb i{width:.7rem; height:.55rem; border-radius:3px 3px 3px 0; background:rgba(251,191,36,.15); transition:background .5s}
+.st__fb i.on{background:rgba(251,191,36,.8)}
 @media (min-width:860px){
-  .js .ops{width:min(100vw,90rem); margin-left:calc(50% - min(50vw,45rem)); height:clamp(30rem,42vw,38rem); margin-top:2.5rem}
-  .ops__list{grid-template-columns:repeat(4,minmax(0,1fr))}
+  .loopviz{grid-template-columns:repeat(4,minmax(0,1fr))}
+  .st{padding:1rem 1.1rem} .st h3{font-size:1rem} .st p{font-size:.875rem}
 }
 .valley{display:grid; gap:1rem; margin-top:2.5rem; padding:clamp(1.5rem,4vw,2.5rem); border:1px solid var(--line); border-radius:16px; background:radial-gradient(80% 120% at 0% 0%,rgba(124,92,255,.16),transparent 60%),rgba(255,255,255,.02)}
 .valley p:first-child{font-size:clamp(1.4rem,3vw,2rem); line-height:1.3; letter-spacing:-.03em; font-weight:700; max-width:40rem}
@@ -404,12 +427,12 @@ html:not(.js) .horizon figure{position:static}
 
   <section class="sec wrap loop" aria-labelledby="h-loop">
     <div class="head"><h2 id="h-loop">Launch is where the real work&nbsp;starts.</h2><p>A live product has to be watched and improved every week. Errors, logs, traces and what users tell us flow into monitoring and alerts; I evaluate what matters and ship the next change. Optimising and automating that loop is my second superpower.</p></div>
-    <div class="ops"><canvas aria-hidden="true"></canvas></div>
-    <div class="ops__list">
-      <div><h3>Ship</h3><p>CI/CD pipelines, automated tests, feature flags, instant rollbacks.</p></div>
-      <div><h3>Run and scale</h3><p>Autoscaling, caching and queues, backups, security updates.</p></div>
-      <div><h3>Monitor and alert</h3><p>Error tracking, logs, traces and spans, metrics, uptime, user feedback.</p></div>
-      <div><h3>Evaluate and iterate</h3><p>Find the cause, decide what matters, ship the fix. Analytics, A/B tests, pricing, cost.</p></div>
+    <div class="loopviz">
+      <canvas aria-hidden="true"></canvas>
+      <div class="st st--ship" data-st="ship"><h3>Ship</h3><p>CI/CD, automated tests, feature flags, rollbacks.</p><div class="st__viz" aria-hidden="true"></div></div>
+      <div class="st st--run" data-st="run"><h3>Run and scale</h3><p>Autoscaling, caching, queues, backups, security.</p><div class="st__viz" aria-hidden="true"></div></div>
+      <div class="st st--mon" data-st="mon"><h3>Monitor and alert</h3><p>Errors, logs, traces, metrics, uptime.</p><div class="st__viz" aria-hidden="true"></div></div>
+      <div class="st st--ev" data-st="ev"><h3>Evaluate</h3><p>Business and tech metrics, user feedback, A/B tests.</p><div class="st__viz" aria-hidden="true"></div></div>
     </div>
   </section>
   <section class="sec wrap" id="talks" aria-labelledby="h-talks">
@@ -818,6 +841,6 @@ html:not(.js) .horizon figure{position:static}
 })();
 </script>
 <script src="/assets/horizon.js?v=2" defer></script>
-<script src="/assets/ops.js?v=2" defer></script>
+<script src="/assets/loop.js?v=1" defer></script>
 </body>
 </html>

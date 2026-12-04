@@ -9,7 +9,7 @@ Static site, no build step. GitHub Pages deploys `master`; commit and push strai
 - Also update `slides/index.html`, `sitemap.xml` (`lastmod` = today) and `llms.txt`.
 - Never publish secrets or customer data from slides: pixelate them.
 - Cloudflare caches `assets/site.css`: when you change it, bump `?v=N` on every page.
-- The same goes for the home page scripts (`assets/horizon.js`, `assets/ops.js`): bump their `?v=N` in `index.html` when you change them.
+- The same goes for the home page scripts (`assets/horizon.js`, `assets/loop.js`): bump their `?v=N` in `index.html` when you change them.
 
 ## Code blocks: syntax highlighting
 
