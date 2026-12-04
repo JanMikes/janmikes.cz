@@ -36,7 +36,11 @@ A builder who ships products end to end, from the database migration to the pric
 - The portrait photo is personal and may not be reused elsewhere.
 
 ## Evidence on Hand
-- Products: MySpeedPuzzling (myspeedpuzzling.com, open source), SorticAI, VMCorp, AUTiX, Sendvery, wboost, Fajnesklady. It is not confirmed whether all of them may be called companies Jan founded, so don't claim that.
+- Products and Jan's confirmed roles (2026-12-04):
+  - Founder: MySpeedPuzzling (myspeedpuzzling.com, open source), SorticAI, VMCorp, Sendvery, wboost.
+  - Architect: AUTiX.
+  - Head of development: Fajnesklady (built from scratch on contract, still maintains it) and Fontai.
+- Jan works on several projects in parallel, in different roles. Don't brand the site around any single product, MySpeedPuzzling included.
 - 26 talks with write-ups, slides and thumbnails (`slides/`, `assets/talks/`).
 - Training at Salesforce and Oracle in San Francisco and at Google in Palo Alto.
 - GitHub activity data (`tools/activity.py`). Some figures shown on the home page are hard-coded and can go stale.
