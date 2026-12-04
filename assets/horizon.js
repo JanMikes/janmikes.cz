@@ -10,7 +10,10 @@
   const scrub = box && box.querySelector('.horizon__scrub');
   if (!canvas || !svg || !readout || !scrub || !canvas.getContext) return;
 
-  const days = [...svg.querySelectorAll('rect')].map(r => ({ d: r.dataset.d, c: Number(r.dataset.c) || 0 }));
+  // per day: total contributions, and commits per product (data-p); the rest is "other work"
+  const days = [...svg.querySelectorAll('rect')].map(r => ({ d: r.dataset.d, c: Number(r.dataset.c) || 0, p: r.dataset.p ? r.dataset.p.split(',').map(Number) : null }));
+  const legend = box && box.querySelector('.year__legend');
+  const COLOURS = legend && legend.dataset.colours ? legend.dataset.colours.split(',') : null;
   if (!days.length) return;
   svg.setAttribute('aria-hidden', 'true');
 
@@ -42,7 +45,8 @@
     const R = Math.max(W * 1.15, 900);
     // keep the whole caption under the curve: drop the arc by how far it falls at the caption's edges
     const what = caption.querySelector('.year__what');
-    const half = Math.min(W / 2, (what ? textWidth(what) : W * 0.5) / 2 + 24);
+    const wide = Math.max(W * 0.3, ...[...caption.querySelectorAll('.year__title,.year__what,.year__legend')].map(textWidth));
+    const half = Math.min(W / 2, wide / 2 + 32);
     const drop = R - Math.sqrt(R * R - half * half);
     // the products stand on the rim: it meets the bottom of the centre window
     const centre = box.querySelector('.w-c a');
@@ -50,10 +54,11 @@
     const base = Math.max(H * 0.3, Math.min(stand, capTop - 50 - drop));
     const peak = Math.min(base - 16, 420);
     // Narrow screens: one column per week keeps the lines crisp.
-    const bins = W < 640 ? weekly() : days.map((x, i) => ({ c: x.c, from: i, to: i }));
+    const bins = (W < 640 ? weekly() : days.map((x, i) => ({ c: x.c, from: i, to: i }))).map(b => ({ ...b, share: share(b) }));
     // say "week" when a line is a week
     const unit = W < 640 ? 'week' : 'day';
     const lead = caption.querySelector('.year__what');
+    if (lead && lead.firstChild && lead.firstChild.nodeType === 3) lead.firstChild.nodeValue = lead.firstChild.nodeValue.replace(/one (day|week)/, `one ${unit}`);
     if (lead && lead.lastChild && lead.lastChild.nodeType === 3) lead.lastChild.nodeValue = lead.lastChild.nodeValue.replace(/per (day|week)/, `per ${unit}`);
     const sorted = bins.map(b => b.c).sort((a, b) => a - b);
     const bmax = Math.max(1, sorted[Math.floor(sorted.length * 0.97)]); // one outlier day must not flatten the rest
@@ -72,6 +77,19 @@
     paintLayer();
     frame(performance.now());
     if (active !== null) placeTip(active);
+  };
+
+  // how a column splits between the products and other work, as fractions from the rim up
+  const share = (b) => {
+    if (!COLOURS) return null;
+    const n = COLOURS.length - 1, s = new Array(n + 1).fill(0);
+    for (let j = b.from; j <= b.to; j++) {
+      const d = days[j]; let known = 0;
+      if (d.p) d.p.forEach((v, q) => { if (q < n) { s[q] += v; known += v; } });
+      s[n] += Math.max(0, d.c - known);
+    }
+    const tot = s.reduce((a, v) => a + v, 0);
+    return tot ? s.map(v => v / tot) : null;
   };
 
   const weekly = () => {
@@ -158,6 +176,24 @@
       g.addColorStop(0, on ? '#ffffff' : `rgba(34,211,238,${0.55 + near * 0.45})`);
       g.addColorStop(1, on ? '#ffffff' : `rgba(124,92,255,${0.5 + near * 0.5})`);
       c.strokeStyle = g;
+      if (col.share && !on) {
+        // stacked by product, from the rim up
+        let acc = 0;
+        for (let q = 0; q < col.share.length; q++) {
+          const v = col.share[q]; if (!v) continue;
+          const a0 = acc, a1 = acc + v; acc = a1;
+          const xa = col.x + sx * h * a0, ya = col.y - sy * h * a0, xb = col.x + sx * h * a1, yb = col.y - sy * h * a1;
+          c.strokeStyle = COLOURS[q];
+          c.globalAlpha = 0.16 + near * 0.1; c.lineWidth = w * 4.5;
+          c.beginPath(); c.moveTo(xa, ya); c.lineTo(xb, yb); c.stroke();
+          c.globalAlpha = 0.85 + near * 0.15; c.lineWidth = w;
+          c.beginPath(); c.moveTo(xa, ya); c.lineTo(xb, yb); c.stroke();
+        }
+        c.globalAlpha = 1;
+        c.fillStyle = `rgba(200,250,255,${0.35 + near * 0.5})`;
+        c.beginPath(); c.arc(col.x, col.y, w * 0.7, 0, 6.283); c.fill();
+        continue;
+      }
       // bloom: a wide faint pass under the core line (cheaper than shadowBlur every frame)
       c.globalAlpha = 0.16; c.lineWidth = w * 4.5;
       c.beginPath(); c.moveTo(col.x, col.y); c.lineTo(x2, y2); c.stroke();

@@ -224,7 +224,9 @@
     if (mode === 'scrub') {
       if (!story) tell();
       const target = scrollP() * END;
-      story.rel += (target - story.rel) * Math.min(1, dt * 5);
+      // follow the scroll, but never faster than a calm glide (a fast scroll must not make it jump)
+      const d = target - story.rel, cap = 1.6 * dt;
+      story.rel += Math.max(-cap, Math.min(cap, d * Math.min(1, dt * 5)));
       if (target >= END && story.rel > END - 0.03) { finish(); mode = 'auto'; }
     } else if (story) {
       story.rel += 0.3 * dt;
@@ -244,6 +246,6 @@
   const render = () => { layout(); seed(); if (still) { for (let i = 0; i < 24; i++) spawnIn(); inflow.forEach((p) => { p.d = Math.random(); }); } draw(); };
   if (still) { setHeard(STORIES[0], STORIES[0][3][3]); showShipped(STORIES[0], false); } else { tell(); }
   new ResizeObserver(render).observe(box);
-  if (!still) new IntersectionObserver(([e]) => { on = e.isIntersecting; if (on && !raf) raf = requestAnimationFrame(frame); }).observe(box);
+  if (!still) new IntersectionObserver(([e]) => { on = e.isIntersecting; if (on && !raf) raf = requestAnimationFrame(frame); }, { rootMargin: '300px 0px' }).observe(box);
   document.fonts && document.fonts.ready.then(render);
 })();
