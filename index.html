@@ -204,7 +204,40 @@ html:not(.js) .horizon figure{position:static}
 /* About + habits */
 .how{position:relative; isolation:isolate}
 .how::before{content:""; position:absolute; z-index:-2; right:-10vw; top:-2rem; width:min(60vw,46rem); aspect-ratio:1; background:radial-gradient(closest-side,rgba(124,92,255,.22),rgba(34,211,238,.06) 60%,transparent)}
-.how__me{position:absolute; z-index:-1; right:max(-6vw,-4rem); top:0; width:min(44vw,34rem); height:auto; filter:url(#brand-tone) contrast(1.08); opacity:.5; pointer-events:none; -webkit-mask-image:linear-gradient(to bottom,#000 45%,transparent 92%),linear-gradient(to right,transparent 0,#000 30%); -webkit-mask-composite:source-in; mask-image:linear-gradient(to bottom,#000 45%,transparent 92%),linear-gradient(to right,transparent 0,#000 30%); mask-composite:intersect}
+.layers{display:none}
+.js .layers{display:block; pointer-events:none}
+.layers__box{--k:.48; --G:150px; --g:var(--G); --lo:1; position:relative; width:calc(720px * var(--k)); height:calc(700px * var(--k)); margin-inline:auto}
+.layers__scene{position:absolute; left:0; top:0; width:720px; height:700px; transform:scale(var(--k)); transform-origin:0 0}
+.layers__stack{position:absolute; left:40px; top:180px; width:520px; height:325px; transform-style:preserve-3d; transform:rotateX(58deg) rotateZ(-40deg)}
+.ly{position:absolute; inset:0; transform-style:preserve-3d; transform:translateZ(calc((var(--i) - 1.5) * var(--g) + var(--i) * 1px)); will-change:transform}
+.ly__face{position:absolute; inset:0; border-radius:14px; overflow:hidden}
+.ly--idea .ly__face{background:rgba(20,22,48,.92); border:1.5px dashed rgba(179,166,255,.55)}
+.ly--design .ly__face{background:rgba(14,16,40,.94); border:1.5px solid rgba(124,92,255,.7)}
+.ly--code .ly__face{background:rgba(8,10,28,.96); border:1.5px solid rgba(34,211,238,.55)}
+.ly--product .ly__face{background:#fff; border:1.5px solid rgba(255,255,255,.6)}
+.ly--product img{display:block; width:100%; height:100%; object-fit:cover; object-position:top}
+.ly__lab{position:absolute; left:100%; top:50%; transform-origin:0 0; transform:translate(26px,-10px) rotateZ(40deg) rotateX(-58deg); opacity:var(--lo); white-space:nowrap; display:flex; align-items:center; gap:12px; font:600 30px/1.1 var(--sans); color:var(--violet-ink)}
+.ly__lab > i{width:34px; height:2px; background:currentColor; opacity:.5}
+.ly__lab small{display:block; margin-top:6px; font-weight:400; font-size:19px; color:var(--ink-2)}
+.ly--code .ly__lab{color:var(--cyan-ink)} .ly--product .ly__lab{color:var(--ink)}
+.ly .sk{position:absolute; border:2px dashed rgba(179,166,255,.6); border-radius:10px}
+.ly .note{position:absolute; left:300px; top:40px; width:170px; padding:14px; border-radius:8px; background:rgba(124,92,255,.22); color:#ddd6ff; font:500 18px/1.3 var(--sans); rotate:-4deg}
+.ly .wf{position:absolute; background:rgba(124,92,255,.28); border-radius:5px}
+.ly .wo{position:absolute; border:2px solid rgba(124,92,255,.75); border-radius:8px}
+.ly pre{margin:0; padding:22px 24px; font:500 17px/1.6 var(--mono,ui-monospace,Menlo,monospace); color:#c8cde6}
+.ly .k{color:var(--violet-ink)} .ly .g{color:var(--cyan-ink)} .ly .ok{color:#86efac} .ly .m{color:#6b7190}
+@media (max-width:479px){ .ly__lab{font-size:40px} .ly__lab small{display:none} }
+@media (min-width:480px){ .layers__box{--k:.6} }
+@media (min-width:860px){
+  .how{display:grid; grid-template-columns:minmax(0,40rem) minmax(0,1fr); column-gap:clamp(1.5rem,4vw,4rem)}
+  .how > .head{grid-column:1; grid-row:1}
+  .how > .about{grid-column:1; grid-row:2}
+  .how > .layers{grid-column:2; grid-row:1 / span 2}
+  .how > .valley,.how > .figs{grid-column:1 / -1}
+  .layers__sticky{position:sticky; top:max(4rem,calc(50vh - 15rem))}
+  .layers__box{--k:.56}
+}
+@media (min-width:1200px){ .layers__box{--k:.66} }
 .how .head,.about{position:relative; max-width:40rem}
 .about{margin-top:2.5rem}
 .habits{display:grid; gap:0; border-top:1px solid var(--line)}
@@ -214,7 +247,7 @@ html:not(.js) .horizon figure{position:static}
 .trained{margin-top:1.5rem; color:var(--ink-3); font-size:.9375rem}
 .trained b{color:var(--ink-2); font-weight:600}
 @media (max-width:859px){
-  .how__me{position:relative; display:block; right:auto; width:min(100%,24rem); margin:0 auto -6rem; -webkit-mask-image:linear-gradient(to bottom,#000 40%,transparent 88%); mask-image:linear-gradient(to bottom,#000 40%,transparent 88%)}
+  .layers{margin-top:1.5rem}
   .how::before{right:auto; left:50%; translate:-50% 0; width:min(110vw,34rem)}
 }
 
@@ -315,8 +348,27 @@ html:not(.js) .horizon figure{position:static}
 
   <section class="sec wrap how" aria-labelledby="h-how">
     <svg width="0" height="0" style="position:absolute" aria-hidden="true" focusable="false"><filter id="brand-tone" color-interpolation-filters="sRGB"><feColorMatrix type="saturate" values="0"/><feComponentTransfer><feFuncR type="table" tableValues="0.02 0.20 0.74"/><feFuncG type="table" tableValues="0.024 0.23 0.88"/><feFuncB type="table" tableValues="0.06 0.48 0.98"/></feComponentTransfer></filter></svg>
-    <img class="how__me" src="/assets/jan-mikes-cut.webp" width="880" height="1100" alt="Jan Mikeš" loading="lazy" decoding="async">
     <div class="head"><h2 id="h-how">How I work</h2><p>Whether the project is mine or yours.</p></div>
+    <div class="layers" role="img" aria-label="How a product is made: an idea, a design, code, and the live product, MySpeedPuzzling">
+      <div class="layers__sticky"><div class="layers__box"><div class="layers__scene"><div class="layers__stack">
+        <div class="ly ly--idea" style="--i:0"><div class="ly__face">
+          <i class="sk" style="left:30px;top:30px;width:230px;height:30px"></i><i class="sk" style="left:30px;top:84px;width:200px;height:90px"></i><i class="sk" style="left:30px;top:200px;width:110px;height:36px;border-radius:20px"></i><i class="sk" style="left:300px;top:170px;width:180px;height:120px;border-radius:50%"></i>
+          <span class="note">Puzzlers want to compare solve times</span>
+        </div><span class="ly__lab"><i></i><span>Idea<small>a real need</small></span></span></div>
+        <div class="ly ly--design" style="--i:1"><div class="ly__face">
+          <i class="wf" style="left:0;top:0;right:0;height:34px;border-radius:0"></i><i class="wf" style="left:28px;top:66px;width:240px;height:26px"></i><i class="wf" style="left:28px;top:102px;width:200px;height:26px"></i><i class="wf" style="left:28px;top:146px;width:220px;height:10px;opacity:.6"></i><i class="wf" style="left:28px;top:164px;width:190px;height:10px;opacity:.6"></i><i class="wo" style="left:28px;top:200px;width:130px;height:36px;background:rgba(124,92,255,.5)"></i><i class="wo" style="left:300px;top:60px;width:190px;height:160px"></i><i class="wf" style="left:110px;top:262px;width:300px;height:40px"></i>
+        </div><span class="ly__lab"><i></i><span>Design<small>screens and flows</small></span></span></div>
+        <div class="ly ly--code" style="--i:2"><div class="ly__face"><pre><span class="k">final class</span> <span class="g">SolvingTime</span>
+{
+  <span class="k">public function</span> <span class="g">record</span>(
+    Puzzle $puzzle,
+    Player $player,
+    Duration $time,
+  ): <span class="k">void</span>
+<span class="m">$</span> git push   <span class="ok">tests passed</span></pre></div><span class="ly__lab"><i></i><span>Code<small>tested, automated</small></span></span></div>
+        <div class="ly ly--product" style="--i:3"><div class="ly__face"><img src="/assets/products/myspeedpuzzling.webp" alt="" loading="lazy" decoding="async"></div><span class="ly__lab"><i></i><span>Product<small>live, with real users</small></span></span></div>
+      </div></div></div></div>
+    </div>
     <div class="about">
       <div>
         <ul class="habits">
@@ -690,6 +742,29 @@ html:not(.js) .horizon figure{position:static}
   if (news && new Date() < new Date(news.dataset.until + 'T23:59:59')) {
     news.hidden = false;
   }
+})();
+</script>
+<script>
+(() => {
+  const box = document.querySelector('.layers__box');
+  if (!box || matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+  const col = box.closest('.layers');
+  const G = 150, ease = (t) => t * t * (3 - 2 * t);
+  let on = false, raf = 0;
+  const tick = () => {
+    raf = 0;
+    const r = col.getBoundingClientRect(), vh = innerHeight;
+    const span = Math.max(0, r.height - box.offsetHeight) + vh * 0.6;
+    const p = Math.min(1, Math.max(0, (vh * 0.6 - r.top) / span));
+    const e = ease(p);
+    box.style.setProperty('--g', (G * (1 - e)).toFixed(1) + 'px');
+    box.style.setProperty('--lo', Math.max(0, 1 - Math.max(0, e - 0.15) / 0.3).toFixed(2));
+  };
+  const req = () => { if (on && !raf) raf = requestAnimationFrame(tick); };
+  new IntersectionObserver(([en]) => { on = en.isIntersecting; req(); }).observe(col);
+  addEventListener('scroll', req, { passive: true });
+  addEventListener('resize', req);
+  tick();
 })();
 </script>
 <script src="/assets/horizon.js" defer></script>
