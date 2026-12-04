@@ -198,6 +198,23 @@ html:not(.js) .horizon figure{position:static}
 .list > .feat{margin-block:.5rem; padding-block:1.5rem; border:1px solid rgba(124,92,255,.4); border-radius:16px; background:linear-gradient(180deg,rgba(124,92,255,.12),rgba(34,211,238,.03))}
 .feat .v-name{font-size:1.25rem}
 .also{margin-top:1.5rem; color:var(--ink-2)}
+.loop .head{max-width:40rem}
+.orbit{position:relative; margin-top:2rem}
+.orbit__ring{display:none}
+.orbit__core{position:relative; width:min(100%,22rem); margin:0 auto 1.5rem; border-radius:12px; overflow:hidden; border:1px solid var(--line-2); box-shadow:0 30px 60px -20px rgba(0,0,0,.9)}
+.orbit__core img{display:block; width:100%; height:auto}
+.orbit__live{position:absolute; top:.6rem; right:.6rem; z-index:1; display:inline-flex; align-items:center; gap:.4rem; padding:.25rem .6rem; border-radius:999px; background:rgba(5,6,15,.85); color:var(--ink); font-size:.75rem; font-weight:600}
+.orbit__live::before{content:""; width:.45rem; height:.45rem; border-radius:50%; background:#4ade80; animation:live 2s ease-in-out infinite}
+.orbit__chips{display:flex; flex-wrap:wrap; justify-content:center; gap:.5rem}
+.chip{padding:.45rem .85rem; border:1px solid var(--line-2); border-radius:999px; background:rgba(12,14,32,.9); color:var(--ink); font-size:.9375rem; font-weight:500; white-space:nowrap}
+.chip--c{border-color:rgba(34,211,238,.4)} .chip--v{border-color:rgba(124,92,255,.5)}
+.orbit.is-on{height:clamp(24rem,62vw,34rem); margin-top:1rem; touch-action:pan-y; cursor:grab; user-select:none; -webkit-user-select:none}
+.orbit.is-on.is-drag{cursor:grabbing}
+.orbit.is-on::before{content:""; position:absolute; left:50%; top:55%; width:min(90%,46rem); aspect-ratio:2.4; translate:-50% -50%; background:radial-gradient(closest-side,rgba(124,92,255,.28),rgba(34,211,238,.08) 60%,transparent); pointer-events:none}
+.orbit.is-on .orbit__ring{display:block; position:absolute; inset:0; width:100%; height:100%; overflow:visible; pointer-events:none}
+.orbit.is-on .orbit__core{position:absolute; left:50%; top:50%; z-index:2; width:clamp(9.5rem,30vw,19rem); margin:0; translate:-50% -50%; transform:perspective(900px) rotateX(14deg); box-shadow:0 30px 60px -18px rgba(0,0,0,.9),0 0 0 1px rgba(255,255,255,.06)}
+.orbit.is-on .orbit__chips{position:absolute; inset:0; display:block}
+.orbit.is-on .chip{position:absolute; left:0; top:0; will-change:transform,opacity; font-size:clamp(.75rem,1.5vw,.9375rem)}
 .valley{display:grid; gap:1rem; margin-top:2.5rem; padding:clamp(1.5rem,4vw,2.5rem); border:1px solid var(--line); border-radius:16px; background:radial-gradient(80% 120% at 0% 0%,rgba(124,92,255,.16),transparent 60%),rgba(255,255,255,.02)}
 .valley p:first-child{font-size:clamp(1.4rem,3vw,2rem); line-height:1.3; letter-spacing:-.03em; font-weight:700; max-width:40rem}
 .valley p + p{color:var(--ink-2); max-width:var(--measure)}
@@ -393,6 +410,14 @@ html:not(.js) .horizon figure{position:static}
     </div>
   </section>
 
+  <section class="sec wrap loop" aria-labelledby="h-loop">
+    <div class="head"><h2 id="h-loop">Launch is where the real work&nbsp;starts.</h2><p>A live product needs watching, tuning and growing, every week. Optimising and automating that work is my second superpower, so the product keeps getting better without adding people.</p></div>
+    <div class="orbit">
+      <svg class="orbit__ring" aria-hidden="true"><defs><linearGradient id="ring-g" x1="0" x2="1"><stop offset="0" stop-color="#7c5cff" stop-opacity=".15"/><stop offset=".5" stop-color="#22d3ee" stop-opacity=".7"/><stop offset="1" stop-color="#7c5cff" stop-opacity=".15"/></linearGradient></defs><ellipse fill="none" stroke="url(#ring-g)" stroke-width="1.5"/><ellipse class="orbit__ring2" fill="none" stroke="rgba(124,92,255,.18)" stroke-width="1" stroke-dasharray="3 7"/></svg>
+      <div class="orbit__core"><span class="orbit__live">Live</span><img src="/assets/products/myspeedpuzzling.webp" alt="MySpeedPuzzling, a live product" loading="lazy" decoding="async"></div>
+      <ul class="orbit__chips" aria-label="What I keep running after launch"><li class="chip chip--c">Monitoring</li><li class="chip chip--v">Logging</li><li class="chip chip--c">Performance</li><li class="chip chip--v">CI/CD</li><li class="chip chip--c">Automation</li><li class="chip chip--v">Cost optimisation</li><li class="chip chip--c">Revenue streams</li><li class="chip chip--v">Marketing</li></ul>
+    </div>
+  </section>
   <section class="sec wrap" id="talks" aria-labelledby="h-talks">
     <div class="head"><h2 id="h-talks">Talks</h2><p>A known voice in the Czech PHP, tech and AI community, best known for work on technical debt, and lately for Claude Code. 26 talks since 2017, each with an English write-up.</p></div>
     <div class="talks">
@@ -796,6 +821,54 @@ html:not(.js) .horizon figure{position:static}
   addEventListener('scroll', req, { passive: true });
   new ResizeObserver(() => { fit(); tick(); }).observe(box);
   fit(); tick();
+})();
+</script>
+<script>
+(() => {
+  const o = document.querySelector('.orbit');
+  if (!o) return;
+  const chips = [...o.querySelectorAll('.chip')];
+  const ells = o.querySelectorAll('.orbit__ring ellipse');
+  const still = matchMedia('(prefers-reduced-motion: reduce)').matches;
+  o.classList.add('is-on');
+  let W = 0, H = 0, rx = 0, ry = 0, cx = 0, cy = 0, rot = -0.4, vel = 0, last = 0, on = false, raf = 0, drag = null, lastY = scrollY;
+  const size = () => {
+    W = o.clientWidth; H = o.clientHeight;
+    rx = Math.min(W * 0.46, 520); ry = rx * (W < 600 ? 0.7 : 0.32); cx = W / 2; cy = H * 0.5;
+    ells[0].setAttribute('cx', cx); ells[0].setAttribute('cy', cy); ells[0].setAttribute('rx', rx); ells[0].setAttribute('ry', ry);
+    ells[1].setAttribute('cx', cx); ells[1].setAttribute('cy', cy); ells[1].setAttribute('rx', rx * 0.72); ells[1].setAttribute('ry', ry * 0.72);
+  };
+  const draw = () => {
+    chips.forEach((c, i) => {
+      const a = rot + (i / chips.length) * Math.PI * 2;
+      const d = (Math.sin(a) + 1) / 2; // 0 = behind the product, 1 = in front
+      const x = cx + Math.cos(a) * rx, y = cy + Math.sin(a) * ry;
+      c.style.transform = `translate(${x.toFixed(1)}px,${y.toFixed(1)}px) translate(-50%,-50%) scale(${(0.78 + 0.3 * d).toFixed(3)})`;
+      c.style.opacity = (0.35 + 0.65 * d).toFixed(2);
+      c.style.zIndex = d > 0.5 ? 3 : 1;
+    });
+  };
+  const frame = (t) => {
+    raf = 0;
+    const dt = last ? Math.min(0.05, (t - last) / 1000) : 0; last = t;
+    if (!drag) { rot += (still ? 0 : 0.18) * dt + vel; vel *= 0.92; }
+    draw();
+    if (on && (!still || Math.abs(vel) > 0.0005 || drag)) raf = requestAnimationFrame(frame); else last = 0;
+  };
+  const go = () => { if (!raf) raf = requestAnimationFrame(frame); };
+  o.addEventListener('pointerdown', (e) => { if (e.pointerType === 'touch') return; drag = { x: e.clientX }; o.classList.add('is-drag'); o.setPointerCapture(e.pointerId); go(); });
+  o.addEventListener('pointermove', (e) => { if (!drag) return; const dx = e.clientX - drag.x; drag.x = e.clientX; rot -= dx * 0.006; vel = -dx * 0.0012; draw(); });
+  const end = () => { drag = null; o.classList.remove('is-drag'); go(); };
+  o.addEventListener('pointerup', end); o.addEventListener('pointercancel', end);
+  // swipe on touch screens spins it too, without blocking page scroll
+  let tx = null;
+  o.addEventListener('touchstart', (e) => { tx = e.touches[0].clientX; }, { passive: true });
+  o.addEventListener('touchmove', (e) => { if (tx === null) return; const x = e.touches[0].clientX; rot -= (x - tx) * 0.008; vel = -(x - tx) * 0.0015; tx = x; go(); }, { passive: true });
+  o.addEventListener('touchend', () => { tx = null; }, { passive: true });
+  addEventListener('scroll', () => { const dy = scrollY - lastY; lastY = scrollY; if (on && !still) { rot += dy * 0.0015; go(); } }, { passive: true });
+  new IntersectionObserver(([en]) => { on = en.isIntersecting; if (on) go(); }).observe(o);
+  new ResizeObserver(() => { size(); draw(); }).observe(o);
+  size(); draw();
 })();
 </script>
 <script src="/assets/horizon.js" defer></script>
