@@ -21,6 +21,18 @@
   const max = Math.max(1, ...days.map(x => x.c));
   const fmt = new Intl.DateTimeFormat('en-GB', { weekday: 'short', day: 'numeric', month: 'short', year: 'numeric' });
 
+  // A label on the chart itself, so a line visibly means a day. It rests on the busiest day.
+  const tip = document.createElement('div');
+  tip.className = 'hz-tip';
+  tip.setAttribute('aria-hidden', 'true');
+  scrub.appendChild(tip);
+  const hint = document.createElement('span');
+  hint.className = 'year__hint';
+  hint.textContent = matchMedia('(hover: hover)').matches ? 'Point at a line to see the day' : 'Drag across to see a day';
+  readout.after(hint);
+  const shortDate = new Intl.DateTimeFormat('en-GB', { day: 'numeric', month: 'short', year: 'numeric' });
+  let busiest = 0, tipReady = still;
+
   let W = 0, H = 0, dpr = 1, geo = null, rise = still ? 1 : 0, t0 = 0, active = null, visible = true, raf = 0;
 
   // Arc geometry: a big circle whose top touches `base` at the centre.
@@ -31,11 +43,20 @@
     canvas.width = layer.width = Math.round(W * dpr);
     canvas.height = layer.height = Math.round(H * dpr);
     const capTop = caption.getBoundingClientRect().top - r.top;
-    const base = Math.max(H * 0.45, capTop - Math.min(28, H * 0.06));
     const R = Math.max(W * 1.15, 900);
+    // keep the whole caption under the curve: drop the arc by how far it falls at the caption's edges
+    const what = caption.querySelector('.year__what');
+    const half = Math.min(W / 2, (what ? textWidth(what) : W * 0.5) / 2 + 24);
+    const drop = R - Math.sqrt(R * R - half * half);
+    const base = Math.max(H * 0.3, capTop - 18 - drop);
     const peak = Math.min(base - 16, 420);
     // Narrow screens: one column per week keeps the lines crisp.
     const bins = W < 640 ? weekly() : days.map((x, i) => ({ c: x.c, from: i, to: i }));
+    // say "week" when a line is a week
+    const unit = W < 640 ? 'week' : 'day';
+    const lead = caption.querySelector('.year__what');
+    if (lead && lead.firstChild && lead.firstChild.nodeType === 3) lead.firstChild.nodeValue = lead.firstChild.nodeValue.replace(/one (day|week)/, `one ${unit}`);
+    hint.textContent = matchMedia('(hover: hover)').matches ? `Point at a line to see the ${unit}` : `Drag across to see a ${unit}`;
     const sorted = bins.map(b => b.c).sort((a, b) => a - b);
     const bmax = Math.max(1, sorted[Math.floor(sorted.length * 0.97)]); // one outlier day must not flatten the rest
     const pad = W * 0.03, span = W - pad * 2;
@@ -48,9 +69,11 @@
       const h = (b.c ? 6 + Math.sqrt(Math.min(1.08, b.c / bmax)) * (peak - 6) : 2) * (0.3 + 0.7 * fall);
       return { x, y, ang, h, ...b };
     });
+    busiest = cols.reduce((m, col, i) => (col.c > cols[m].c ? i : m), 0);
     geo = { base, R, cols, w: Math.max(1, (span / bins.length) * (bins.length > 100 ? 0.5 : 0.42)) };
     paintLayer();
     frame(performance.now());
+    placeTip(active ?? busiest);
   };
 
   const weekly = () => {
@@ -104,12 +127,16 @@
     c.globalAlpha = 1;
   };
 
+  // width of the widest rendered line of text, not of its box
+  const textWidth = (el) => { const r = document.createRange(); r.selectNodeContents(el); return r.getBoundingClientRect().width; };
+
   const ease = t => 1 - Math.pow(1 - t, 4);
 
   const frame = (now) => {
     if (!geo) return;
     if (!t0) t0 = now;
     if (!still) rise = Math.min(1, (now - t0) / 1600);
+    if (!tipReady && rise >= 1) { tipReady = true; placeTip(active ?? busiest); }
     const c = ctx, { cols, w } = geo;
     c.setTransform(1, 0, 0, 1, 0, 0);
     c.clearRect(0, 0, canvas.width, canvas.height);
@@ -158,6 +185,26 @@
     const short = new Intl.DateTimeFormat('en-GB', { day: 'numeric', month: 'short' });
     return `Week of ${short.format(a)} – ${short.format(b)} · ${col.c} contributions`;
   };
+  const tipText = (i) => {
+    const col = geo.cols[i];
+    const n = col.c === 0 ? 'no contributions' : `${col.c} contribution${col.c === 1 ? '' : 's'}`;
+    if (col.from === col.to) return [i === busiest && active === null ? 'Busiest day' : '', `${shortDate.format(new Date(days[col.from].d + 'T12:00:00'))} · ${n}`];
+    return [i === busiest && active === null ? 'Busiest week' : '', `Week of ${shortDate.format(new Date(days[col.from].d + 'T12:00:00'))} · ${n}`];
+  };
+  const placeTip = (i) => {
+    if (!geo || !tipReady) return;
+    const col = geo.cols[i];
+    const x = col.x + Math.sin(col.ang) * col.h, y = col.y - Math.cos(col.ang) * col.h;
+    const [label, text] = tipText(i);
+    tip.innerHTML = '';
+    if (label) { const b = document.createElement('b'); b.textContent = label; tip.appendChild(b); }
+    tip.appendChild(document.createTextNode(text));
+    const half = tip.offsetWidth / 2 + 8;
+    tip.style.left = `${Math.max(half, Math.min(W - half, x))}px`;
+    tip.style.top = `${Math.max(tip.offsetHeight + 12, y)}px`;
+    tip.classList.add('is-on');
+  };
+
   const select = (i) => {
     if (!geo) return;
     i = Math.max(0, Math.min(geo.cols.length - 1, i));
@@ -165,6 +212,7 @@
     readout.textContent = describe(geo.cols[i]);
     scrub.setAttribute('aria-valuenow', String(i));
     scrub.setAttribute('aria-valuetext', readout.textContent);
+    placeTip(i);
     if (still || !visible) frame(performance.now());
   };
   const reset = () => {
@@ -172,6 +220,7 @@
     readout.textContent = readout.dataset.summary;
     if (geo) scrub.setAttribute('aria-valuenow', String(geo.cols.length - 1));
     scrub.setAttribute('aria-valuetext', readout.dataset.summary);
+    placeTip(busiest);
     if (still) frame(performance.now());
   };
   const hit = (e) => {
@@ -206,7 +255,8 @@
   });
 
   let rt = 0;
-  new ResizeObserver(() => { clearTimeout(rt); rt = setTimeout(() => { layout(); scrub.setAttribute('aria-valuemax', String(geo.cols.length - 1)); if (active === null) scrub.setAttribute('aria-valuenow', String(geo.cols.length - 1)); }, 60); }).observe(box);
+  const ro = new ResizeObserver(() => { clearTimeout(rt); rt = setTimeout(() => { layout(); scrub.setAttribute('aria-valuemax', String(geo.cols.length - 1)); if (active === null) scrub.setAttribute('aria-valuenow', String(geo.cols.length - 1)); }, 60); });
+  ro.observe(box); ro.observe(caption);
   new IntersectionObserver(([e]) => { visible = e.isIntersecting; if (visible) restart(); }).observe(box);
   document.addEventListener('visibilitychange', () => { if (!document.hidden) restart(); });
 })();

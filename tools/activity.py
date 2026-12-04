@@ -55,7 +55,7 @@ def render(days):
         bars.append(f'<rect class="a1" x="{x}" y="{HEIGHT - h:.1f}" width="{BAR}" height="{h:.1f}" {data}/>')
 
     return (
-        f'<figcaption class="year__head"><span>last 365 days on <a href="https://github.com/{LOGIN}">GitHub</a></span>'
+        f'<figcaption class="year__head"><span class="year__what">Each line of light is one day of my work on <a href="https://github.com/{LOGIN}">GitHub</a> this past year. Taller line, more built.</span>'
         f'<span class="year__readout" data-summary="{summary}">{summary}</span></figcaption>\n'
         f'          <svg class="pulse" viewBox="0 0 {len(counts) * STEP} {HEIGHT}" preserveAspectRatio="none" '
         f'role="img" aria-label="{total:,} GitHub contributions in the last 365 days, on {active} of them">'
