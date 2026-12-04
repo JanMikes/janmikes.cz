@@ -70,34 +70,35 @@ h1,h2,h3{text-wrap:balance}
 /* ---------- Cover and back cover: the ultramarine field ---------- */
 .field{background:var(--field); color:var(--on-field)}
 .field a{text-decoration-color:color-mix(in srgb,currentColor 45%,transparent)}
-.runner{display:flex; flex-wrap:wrap; gap:.25rem 1.5rem; justify-content:space-between; align-items:baseline; padding-block:1rem; border-bottom:1px solid color-mix(in srgb,#fff 28%,transparent); font-size:.875rem; font-weight:500; color:var(--on-field-2)}
-.runner b{color:var(--on-field); font-weight:600}
+.runner{display:flex; flex-wrap:wrap; gap:.25rem 1.5rem; justify-content:space-between; align-items:baseline; padding-block:1rem; border-bottom:1px solid color-mix(in srgb,#fff 28%,transparent); font-size:.875rem; font-weight:400; color:var(--on-field-2)}
+.runner b{color:var(--on-field); font-weight:700}
 .notice{color:var(--on-field)}
 .notice[hidden]{display:none}
 
 .cover{display:grid; gap:2.5rem; padding-block:clamp(2rem,6vw,4.5rem) clamp(2.5rem,6vw,4.5rem)}
 .cover h1{font-weight:700; font-size:clamp(3.25rem,12.5vw,8.75rem); line-height:.92; letter-spacing:-.04em; margin-left:-.04em}
 .hacek{color:var(--hacek)}
-.roles{margin-top:1.1rem; font-size:clamp(1.05rem,2.2vw,1.5rem); font-weight:600; letter-spacing:-.01em}
-.roles span{color:var(--on-field-2); font-weight:500}
+.roles{margin-top:1.1rem; font-size:clamp(1.05rem,2.2vw,1.5rem); font-weight:700; letter-spacing:-.01em}
+.roles span{color:var(--on-field-2); font-weight:400}
 .lede{margin-top:1rem; max-width:34rem; font-size:clamp(1.05rem,1.6vw,1.2rem); color:var(--on-field-2)}
-.lede strong{color:var(--on-field); font-weight:600}
+.lede strong{color:var(--on-field); font-weight:700}
 .key{display:flex; align-items:flex-end; gap:1rem; margin-top:clamp(1.75rem,4vw,3rem)}
 .key b{font-size:clamp(5rem,16vw,11rem); line-height:.78; font-weight:700; letter-spacing:-.05em}
-.key span{max-width:9rem; font-size:clamp(1.05rem,1.8vw,1.35rem); font-weight:600; line-height:1.2; padding-bottom:.2em}
+.key span{max-width:9rem; font-size:clamp(1.05rem,1.8vw,1.35rem); font-weight:700; line-height:1.2; padding-bottom:.2em}
 
-.contents h2{font-size:.875rem; font-weight:600; color:var(--on-field-2); padding-bottom:.6rem; border-bottom:1px solid color-mix(in srgb,#fff 45%,transparent)}
+.contents h2{font-size:.875rem; font-weight:700; color:var(--on-field-2); padding-bottom:.6rem; border-bottom:1px solid color-mix(in srgb,#fff 45%,transparent)}
 .contents ol{display:grid}
-.contents a{display:flex; justify-content:space-between; gap:1rem; align-items:center; min-height:3rem; border-bottom:1px solid color-mix(in srgb,#fff 22%,transparent); font-size:clamp(1.05rem,1.6vw,1.25rem); font-weight:600; text-decoration:none}
-.contents a::after{content:""; width:.55rem; height:.55rem; border-right:2px solid currentColor; border-bottom:2px solid currentColor; transform:rotate(45deg) translate(-2px,-2px); opacity:.6; transition:transform .25s cubic-bezier(.2,.7,.2,1), opacity .25s}
-.contents a:hover::after{opacity:1; transform:rotate(45deg) translate(1px,1px)}
+.contents a{display:flex; justify-content:space-between; gap:1rem; align-items:center; min-height:3rem; border-bottom:1px solid color-mix(in srgb,#fff 22%,transparent); font-size:clamp(1.05rem,1.6vw,1.25rem); font-weight:700; text-decoration:none}
+.contents a:hover{text-decoration:underline; text-underline-offset:.25em}
 .do{display:flex; flex-wrap:wrap; gap:.75rem; margin-top:1.5rem}
-.btn{display:inline-flex; align-items:center; justify-content:center; min-height:3rem; padding:.7rem 1.4rem; border-radius:999px; font-weight:600; font-size:1rem; text-decoration:none; transition:background-color .2s, color .2s}
+.btn{display:inline-flex; align-items:center; justify-content:center; min-height:3rem; padding:.7rem 1.4rem; border-radius:999px; font-weight:700; font-size:1rem; text-decoration:none; transition:background-color .2s, color .2s}
 .btn--solid{background:#fff; color:var(--field)}
 .btn--solid:hover{background:var(--ink); color:#fff}
 .btn--line{border:1.5px solid color-mix(in srgb,#fff 70%,transparent); color:#fff}
 .btn--line:hover{background:#fff; color:var(--field)}
 .call{display:none}
+.mail--cover{display:none}
+@media (min-width:900px){ .do{display:none} .mail--cover{display:inline-flex; margin-top:2.25rem; font-size:clamp(1.25rem,1.9vw,1.6rem)} }
 @media (max-width:899px){ .call{display:inline-flex} .do .btn{flex:1 1 9rem} }
 
 @media (min-width:900px){
@@ -130,10 +131,10 @@ h1,h2,h3{text-wrap:balance}
 .letter img{filter:grayscale(1) contrast(1.05); aspect-ratio:4/5; object-fit:cover; width:100%}
 .letter figcaption{margin-top:.6rem; font-size:.875rem; color:var(--ink-2)}
 .letter__body{display:grid; gap:1rem; max-width:var(--measure); font-size:1.125rem}
-.letter__body .sig{font-weight:600}
+.letter__body .sig{font-weight:700}
 .holds{margin-top:.5rem; border-top:1px solid var(--rule)}
 .holds li{display:grid; gap:.2rem; padding-block:.9rem; border-bottom:1px solid var(--rule)}
-.holds b{font-weight:600}
+.holds b{font-weight:700}
 .holds span{color:var(--ink-2); font-size:1rem}
 @media (min-width:900px){ .letter{grid-template-columns:15rem minmax(0,1fr); column-gap:clamp(3rem,8vw,7rem)} }
 
@@ -142,7 +143,7 @@ h1,h2,h3{text-wrap:balance}
 .v-name{font-size:clamp(1.25rem,2.2vw,1.5rem); font-weight:700; letter-spacing:-.02em; line-height:1.15}
 .v-name a{text-decoration:none}
 .v-name a:hover{text-decoration:underline}
-.v-role{font-weight:600; text-align:right; white-space:nowrap}
+.v-role{font-weight:700; text-align:right; white-space:nowrap}
 .v-what{grid-column:1 / -1; max-width:var(--measure)}
 .v-fig{grid-column:1 / -1; color:var(--ink-2); font-size:.9375rem}
 .v-fig b{color:var(--field); font-weight:700}
@@ -151,7 +152,7 @@ h1,h2,h3{text-wrap:balance}
   .ventures [role="row"]{grid-template-columns:minmax(0,3fr) minmax(0,2.2fr) minmax(0,5fr) minmax(0,3fr); align-items:baseline}
   .v-role{text-align:left; white-space:normal}
   .v-what,.v-fig{grid-column:auto}
-  .ventures .thead{position:static; width:auto; height:auto; overflow:visible; clip-path:none; display:grid; padding-block:.75rem; font-size:.8125rem; font-weight:600; color:var(--ink-2); border-bottom:1px solid var(--rule-2)}
+  .ventures .thead{position:static; width:auto; height:auto; overflow:visible; clip-path:none; display:grid; padding-block:.75rem; font-size:.8125rem; font-weight:700; color:var(--ink-2); border-bottom:1px solid var(--rule-2)}
 }
 
 /* Figures */
@@ -165,7 +166,7 @@ h1,h2,h3{text-wrap:balance}
 
 .band{margin-top:2rem}
 .year__head{display:flex; flex-wrap:wrap; justify-content:space-between; gap:.25rem 1rem; font-size:.9375rem; color:var(--ink-2); margin-bottom:.75rem}
-.year__readout{color:var(--ink); font-weight:600}
+.year__readout{color:var(--ink); font-weight:700}
 .pulse{display:block; width:100%; height:4rem; cursor:crosshair; touch-action:pan-y}
 .pulse rect{fill:var(--ink); transform-box:fill-box; transform-origin:50% 100%}
 .pulse .a0{fill:var(--rule)}
@@ -173,7 +174,7 @@ h1,h2,h3{text-wrap:balance}
 .pulse.is-scrubbing rect:not(.is-on){opacity:.35}
 .band__axis{display:flex; justify-content:space-between; margin-top:.5rem; font-size:.8125rem; color:var(--ink-2)}
 .trained{margin-top:1.5rem; font-size:.9375rem; color:var(--ink-2)}
-.trained b{color:var(--ink); font-weight:600}
+.trained b{color:var(--ink); font-weight:700}
 @media (prefers-reduced-motion:no-preference){
   .band.is-drawing .pulse rect{animation:rise .9s cubic-bezier(.16,1,.3,1) backwards; animation-delay:calc(var(--i,0) * 1.6ms)}
 }
@@ -189,7 +190,7 @@ h1,h2,h3{text-wrap:balance}
 @media (min-width:900px){ .talks > a{grid-template-columns:10rem 7rem minmax(0,1fr) minmax(0,16rem); align-items:center} .talks img{grid-row:auto} .talks time{grid-column:2} .talks b{grid-column:3} .talks span{grid-column:4; text-align:right} }
 .talks__foot{display:flex; flex-wrap:wrap; justify-content:space-between; align-items:center; gap:1rem 2rem; padding-top:1.5rem}
 .talks__foot p{color:var(--ink-2); max-width:var(--measure)}
-.more{display:inline-flex; align-items:center; min-height:3rem; font-weight:600}
+.more{display:inline-flex; align-items:center; min-height:3rem; font-weight:700}
 
 /* Back cover */
 .back{margin-top:var(--step)}
@@ -201,7 +202,7 @@ h1,h2,h3{text-wrap:balance}
 .channels{display:grid; grid-template-columns:repeat(auto-fit,minmax(min(100%,13rem),1fr)); margin-top:2.5rem; border-top:1px solid color-mix(in srgb,#fff 45%,transparent)}
 .channels a{display:grid; gap:.1rem; min-height:4.5rem; align-content:center; padding:.9rem 1rem .9rem 0; border-bottom:1px solid color-mix(in srgb,#fff 22%,transparent); text-decoration:none}
 .channels small{font-size:.875rem; color:var(--on-field-2)}
-.channels span{font-size:1.125rem; font-weight:600}
+.channels span{font-size:1.125rem; font-weight:700}
 .channels a:hover span{text-decoration:underline; text-underline-offset:.2em}
 .colophon{display:flex; flex-wrap:wrap; justify-content:space-between; gap:.5rem 2rem; padding-block:2.5rem 2rem; font-size:.875rem; color:var(--on-field-2)}
 .colophon a{min-height:2.75rem; display:inline-flex; align-items:center}
@@ -242,6 +243,7 @@ h1,h2,h3{text-wrap:balance}
           <li><a href="#talks">Talks</a></li>
           <li><a href="#contact">Contact</a></li>
         </ol>
+        <a class="mail mail--cover" href="mailto:j.mikes@me.com">Email Jan</a>
       </nav>
     </div>
   </div>
@@ -269,8 +271,8 @@ h1,h2,h3{text-wrap:balance}
         <p>I have built for the web for over twenty years, and I run several products at once, in different roles. What ties them together is a few habits I don&rsquo;t compromise on.</p>
         <ul class="holds">
           <li><b>Old code is where I&rsquo;m most useful.</b><span>Large systems that outgrew their first design are a puzzle I enjoy, and fixing them is a rare skill.</span></li>
-          <li><b>Releases take minutes, not days.</b><span>MySpeedPuzzling goes from a code change to production in about two and a half minutes, with every change tested.</span></li>
-          <li><b>Own the infrastructure.</b><span>Self-hosted and open source where possible. My AI chatbot answers about 100 conversations a day for around $3 a month.</span></li>
+          <li><b>Releases take minutes, not days.</b><span>Every change is tested automatically and goes live the same day, without a release weekend.</span></li>
+          <li><b>Own the infrastructure.</b><span>Self-hosted and open source where possible, so running costs stay small and nothing is locked in.</span></li>
           <li><b>Public by default.</b><span>Whatever can be open source, is, including the whole MySpeedPuzzling codebase.</span></li>
           <li><b>AI agents are on the team.</b><span>I started as a sceptic. Today they run for days on my projects, and I speak about how to make that work.</span></li>
         </ul>
@@ -282,25 +284,25 @@ h1,h2,h3{text-wrap:balance}
   <section class="sec wrap" id="ventures" aria-labelledby="h-ventures">
     <div class="sec__head"><h2 id="h-ventures">Ventures 2026</h2><p>Eight products running in parallel, and my role in each.</p></div>
     <div class="table ventures" role="table" aria-labelledby="h-ventures">
-      <div class="thead" role="row"><span role="columnheader">Venture</span><span role="columnheader">My role</span><span role="columnheader">What it does</span><span role="columnheader">In figures</span></div>
-      <div role="row"><span class="v-name" role="cell"><a href="https://myspeedpuzzling.com">MySpeedPuzzling</a></span><span class="v-role" role="cell">Founder</span><span class="v-what" role="cell">The largest speed puzzling community database in the world, built on nights and weekends.</span><span class="v-fig" role="cell"><b>12,500+</b> users · web, iOS, Android · <a href="https://github.com/MySpeedPuzzling/myspeedpuzzling.com">open source</a></span></div>
-      <div role="row"><span class="v-name" role="cell"><a href="https://sorticai.com">SorticAI</a></span><span class="v-role" role="cell">Founder</span><span class="v-what" role="cell">AI regulatory oversight and readiness assessments for law firms and boards.</span><span class="v-fig" role="cell">sorticai.com</span></div>
-      <div role="row"><span class="v-name" role="cell"><a href="https://vmcorp.cz">VMCorp</a></span><span class="v-role" role="cell">Founder</span><span class="v-what" role="cell">Production AI agent systems and cloud architecture for growing companies.</span><span class="v-fig" role="cell">vmcorp.cz</span></div>
-      <div role="row"><span class="v-name" role="cell"><a href="https://sendvery.com">Sendvery</a></span><span class="v-role" role="cell">Founder</span><span class="v-what" role="cell">Monitoring that keeps a company&rsquo;s email from being spoofed or landing in spam.</span><span class="v-fig" role="cell">sendvery.com</span></div>
-      <div role="row"><span class="v-name" role="cell"><a href="https://wboost.cz">wboost</a></span><span class="v-role" role="cell">Founder</span><span class="v-what" role="cell">Locked brand templates that designers hand over for clients to edit.</span><span class="v-fig" role="cell">wboost.cz</span></div>
-      <div role="row"><span class="v-name" role="cell"><a href="https://autix.eu">AUTiX</a></span><span class="v-role" role="cell">Architect</span><span class="v-what" role="cell">Cloud business management software for companies and e&#8209;shops.</span><span class="v-fig" role="cell">autix.eu</span></div>
-      <div role="row"><span class="v-name" role="cell"><a href="https://fajnesklady.cz">Fajnesklady</a></span><span class="v-role" role="cell">Head of development</span><span class="v-what" role="cell">Self-storage units with round-the-clock access. I built the system from scratch and run its development.</span><span class="v-fig" role="cell">fajnesklady.cz</span></div>
-      <div role="row"><span class="v-name" role="cell"><a href="https://fontai.com">Fontai</a></span><span class="v-role" role="cell">Head of development</span><span class="v-what" role="cell">IT project management and automation of client work.</span><span class="v-fig" role="cell">fontai.com</span></div>
+      <div class="thead" role="row"><span role="columnheader">Venture</span><span role="columnheader">My role</span><span role="columnheader">What it does</span><span role="columnheader">Website</span></div>
+      <div role="row"><span class="v-name" role="cell"><a href="https://myspeedpuzzling.com">MySpeedPuzzling</a></span><span class="v-role" role="cell">Founder</span><span class="v-what" role="cell">The largest speed puzzling community database in the world, built on nights and weekends.</span><span class="v-fig" role="cell"><a href="https://myspeedpuzzling.com">myspeedpuzzling.com</a> · <b>12,500+</b> users · <a href="https://github.com/MySpeedPuzzling/myspeedpuzzling.com">open source</a></span></div>
+      <div role="row"><span class="v-name" role="cell"><a href="https://sorticai.com">SorticAI</a></span><span class="v-role" role="cell">Founder</span><span class="v-what" role="cell">AI regulatory oversight and readiness assessments for law firms and boards.</span><span class="v-fig" role="cell"><a href="https://sorticai.com">sorticai.com</a></span></div>
+      <div role="row"><span class="v-name" role="cell"><a href="https://vmcorp.cz">VMCorp</a></span><span class="v-role" role="cell">Founder</span><span class="v-what" role="cell">Production AI agent systems and cloud architecture for growing companies.</span><span class="v-fig" role="cell"><a href="https://vmcorp.cz">vmcorp.cz</a></span></div>
+      <div role="row"><span class="v-name" role="cell"><a href="https://sendvery.com">Sendvery</a></span><span class="v-role" role="cell">Founder</span><span class="v-what" role="cell">Monitoring that keeps a company&rsquo;s email from being spoofed or landing in spam.</span><span class="v-fig" role="cell"><a href="https://sendvery.com">sendvery.com</a></span></div>
+      <div role="row"><span class="v-name" role="cell"><a href="https://wboost.cz">wboost</a></span><span class="v-role" role="cell">Founder</span><span class="v-what" role="cell">Locked brand templates that designers hand over for clients to edit.</span><span class="v-fig" role="cell"><a href="https://wboost.cz">wboost.cz</a></span></div>
+      <div role="row"><span class="v-name" role="cell"><a href="https://autix.eu">AUTiX</a></span><span class="v-role" role="cell">Architect</span><span class="v-what" role="cell">Cloud business management software for companies and e&#8209;shops.</span><span class="v-fig" role="cell"><a href="https://autix.eu">autix.eu</a></span></div>
+      <div role="row"><span class="v-name" role="cell"><a href="https://fajnesklady.cz">Fajnesklady</a></span><span class="v-role" role="cell">Head of development</span><span class="v-what" role="cell">Self-storage units with round-the-clock access. I built the system from scratch and run its development.</span><span class="v-fig" role="cell"><a href="https://fajnesklady.cz">fajnesklady.cz</a></span></div>
+      <div role="row"><span class="v-name" role="cell"><a href="https://fontai.com">Fontai</a></span><span class="v-role" role="cell">Head of development</span><span class="v-what" role="cell">IT project management and automation of client work.</span><span class="v-fig" role="cell"><a href="https://fontai.com">fontai.com</a></span></div>
     </div>
   </section>
 
   <section class="sec wrap" aria-labelledby="h-figures">
     <div class="sec__head"><h2 id="h-figures">The year in figures</h2><p>Numbers anyone can check.</p></div>
     <dl class="figures">
-      <div><dt>years building for the web</dt><dd>20+</dd></div>
-      <div><dt>people using MySpeedPuzzling</dt><dd>12,500+</dd></div>
-      <div><dt>talks given since 2017</dt><dd>26</dd></div>
-      <div><dt>products I work on in parallel</dt><dd>8</dd></div>
+      <div><dt>public commits to MySpeedPuzzling</dt><dd>2,839</dd></div>
+      <div><dt>from a code change to production, every change tested</dt><dd>2.5 min</dd></div>
+      <div><dt>a month to run an AI chatbot that answers about 100 conversations a day</dt><dd>$3</dd></div>
+      <div><dt>apps, web, iOS and Android, from one codebase</dt><dd>3</dd></div>
     </dl>
     <figure class="band">
       <!-- activity:start -->
@@ -319,7 +321,7 @@ h1,h2,h3{text-wrap:balance}
       <a href="/slides/clean-context/"><img src="/assets/talks/techmeetup-43-1.webp" alt="" loading="lazy" decoding="async" width="640" height="360"><time datetime="2026-09-09">Sep 2026</time><b>Clean context: running Claude Code for days</b><span>Tech Meetup #43</span></a>
       <a href="/slides/devs-will-have-nothing-to-eat/"><img src="/assets/talks/techmeetup-43-2.webp" alt="" loading="lazy" decoding="async" width="640" height="360"><time datetime="2026-09-09">Sep 2026</time><b lang="cs">A vývojáři nebudou mít co žrát</b><span>Tech Meetup #43 · in Czech</span></a>
     </div>
-    <div class="talks__foot"><p>Available for meetups and conferences, in English or Czech. <a href="#contact">Invite me to speak</a>.</p><a class="more" href="/slides/">All 26 talks →</a></div>
+    <div class="talks__foot"><p>Available for meetups and conferences, in English or Czech. <a href="#contact">Invite me to speak</a>.</p><a class="more" href="/slides/">See all 26 talks</a></div>
   </section>
 </main>
 
@@ -334,7 +336,7 @@ h1,h2,h3{text-wrap:balance}
       <a href="https://github.com/janmikes" rel="me"><small>GitHub</small><span>janmikes</span></a>
       <a href="/slides/"><small>Talks</small><span>All 26 write-ups</span></a>
     </div>
-    <div class="colophon"><span>Jan Mikeš · Ostrava, Czech Republic · No cookies, no tracking.</span><a href="#main">Back to top ↑</a></div>
+    <div class="colophon"><span>Jan Mikeš · Ostrava, Czech Republic · No cookies, no tracking.</span><a href="#main">Back to top</a></div>
   </div>
 </footer>
 
