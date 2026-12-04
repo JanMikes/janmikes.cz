@@ -208,7 +208,6 @@
     i = Math.max(0, Math.min(geo.cols.length - 1, i));
     active = i;
     readout.textContent = describe(geo.cols[i]);
-    caption.classList.add('is-scrub');
     scrub.setAttribute('aria-valuenow', String(i));
     scrub.setAttribute('aria-valuetext', readout.textContent);
     placeTip(i);
@@ -217,7 +216,6 @@
   const reset = () => {
     active = null;
     readout.textContent = readout.dataset.summary;
-    caption.classList.remove('is-scrub');
     if (geo) scrub.setAttribute('aria-valuenow', String(geo.cols.length - 1));
     scrub.setAttribute('aria-valuetext', readout.dataset.summary);
     tip.classList.remove('is-on');
@@ -255,8 +253,11 @@
   });
 
   let rt = 0;
-  const ro = new ResizeObserver(() => { clearTimeout(rt); rt = setTimeout(() => { layout(); scrub.setAttribute('aria-valuemax', String(geo.cols.length - 1)); if (active === null) scrub.setAttribute('aria-valuenow', String(geo.cols.length - 1)); }, 60); });
-  ro.observe(box); ro.observe(caption);
+  // re-lay out only when the horizon's size really changes (hovering or scrolling must never move it)
+  let lastSize = '';
+  const ro = new ResizeObserver(() => { const r = box.getBoundingClientRect(); const size = `${Math.round(r.width)}x${Math.round(r.height)}`; if (size === lastSize) return; lastSize = size; clearTimeout(rt); rt = setTimeout(() => { layout(); scrub.setAttribute('aria-valuemax', String(geo.cols.length - 1)); if (active === null) scrub.setAttribute('aria-valuenow', String(geo.cols.length - 1)); }, 60); });
+  ro.observe(box);
+  document.fonts && document.fonts.ready.then(() => { lastSize = ''; layout(); });
   new IntersectionObserver(([e]) => { visible = e.isIntersecting; if (visible) restart(); }).observe(box);
   document.addEventListener('visibilitychange', () => { if (!document.hidden) restart(); });
 })();
