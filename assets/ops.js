@@ -60,7 +60,7 @@
     cv.width = Math.round(W * dpr); cv.height = Math.round(H * dpr);
     L = W / H > 1.1 ? LAYOUT.wide : LAYOUT.tall;
     P = {}; for (const k in L.n) P[k] = px(L.n[k]);
-    trips = [];
+    trips = []; story = null; nextStory = t + 2;
     // the improve loop: from alerts down, along the bottom, up the left edge and into a new commit
     const b = L.back;
     BACK = [P.alerts, [P.alerts[0], b[0][1] * H], [b[1][0] * W, b[1][1] * H], [b[2][0] * W, P.commit[1]], P.commit];
@@ -171,6 +171,7 @@
 
     // trips (requests, telemetry, the story) with a short trail
     c.globalCompositeOperation = 'lighter';
+    const finished = [];
     trips = trips.filter((tr) => {
       const h = at(tr, tr.d), glow = c.createRadialGradient(h[0], h[1], 0, h[0], h[1], tr.r * 6);
       glow.addColorStop(0, `rgba(${tr.color},.5)`); glow.addColorStop(1, `rgba(${tr.color},0)`);
@@ -180,10 +181,11 @@
         c.beginPath(); c.arc(p[0], p[1], tr.r * (1 - j * 0.13), 0, Math.PI * 2);
         c.fillStyle = `rgba(${tr.color},${(1 - j * 0.2) * (j ? 0.35 : 1)})`; c.fill();
       }
-      if (tr.d >= tr.len) { tr.done && tr.done(); return false; }
+      if (tr.d >= tr.len) { if (tr.done) finished.push(tr.done); return false; }
       return true;
     });
     c.globalCompositeOperation = 'source-over';
+    finished.forEach((f) => f()); // may start the next leg of the story
 
     // nodes
     const [bw, bh] = L.box;
