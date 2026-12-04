@@ -243,7 +243,7 @@ html:not(.js) .horizon figure{position:static}
   .how > .head{grid-column:1; grid-row:1}
   .how > .about{grid-column:1; grid-row:2}
   .how > .layers{grid-column:2; grid-row:1 / span 2}
-  .how > .valley,.how > .figs{grid-column:1 / -1}
+  .how > .valley{grid-column:1 / -1}
   .layers__sticky{position:sticky; top:max(4rem,calc(50vh - 15rem))}
 }
 
@@ -261,11 +261,6 @@ html:not(.js) .horizon figure{position:static}
 }
 
 /* Figures */
-.figs{display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); gap:1px; margin-top:2.5rem; border:1px solid var(--line); border-radius:16px; overflow:hidden; background:var(--line)}
-.figs > div{display:flex; flex-direction:column-reverse; justify-content:flex-end; gap:.4rem; padding:1.5rem 1.25rem; background:var(--bg)}
-.figs dd{font-size:clamp(2.25rem,5vw,3.5rem); font-weight:700; letter-spacing:-.045em; line-height:1}
-.figs dt{color:var(--ink-2); font-size:.9375rem}
-@media (min-width:860px){ .figs{grid-template-columns:repeat(4,minmax(0,1fr))} }
 
 /* Talks */
 .talks{margin-top:2.5rem; border-top:1px solid var(--line)}
@@ -396,12 +391,6 @@ html:not(.js) .horizon figure{position:static}
       <p>Trained in Silicon Valley at Salesforce and Oracle in San Francisco, and at Google in Palo Alto.</p>
       <p>An intensive programme for startup founders, taught by their top managers: building products around customers, end to end, from the first idea to raising money. The code I already knew; this was the founder side.</p>
     </div>
-    <dl class="figs">
-      <div><dt>public commits to MySpeedPuzzling, as of December 2026</dt><dd>2,839</dd></div>
-      <div><dt>from a code change to production, every change tested</dt><dd>2.5 min</dd></div>
-      <div><dt>a month to run an AI chatbot that answers about 100 conversations a day</dt><dd>$3</dd></div>
-      <div><dt>talks at conferences and meetups since 2017</dt><dd>26</dd></div>
-    </dl>
   </section>
 
   <section class="sec wrap" id="talks" aria-labelledby="h-talks">
