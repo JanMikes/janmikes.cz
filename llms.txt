@@ -1,17 +1,42 @@
 # Jan Mikeš
 
-> Jan Mikeš is a tech founder and software architect based in Ostrava, Czech Republic, building for the web for over twenty years. He builds products end to end, from the database migration to the pricing page, and is most useful on legacy code. He trained at Salesforce and Oracle in San Francisco and at Google in Palo Alto.
+> Jan Mikeš is a tech founder and software architect based in Ostrava, Czech Republic. He builds startups and the software behind them, and has been building for the web for over twenty years: 20+ years of PHP and hundreds of web apps. He connects business and tech, builds products end to end, and is most useful on legacy code. He trained in Silicon Valley in a founder programme at Salesforce and Oracle in San Francisco and at Google in Palo Alto.
 
 Key facts:
 - Based in Ostrava, Czech Republic. Speaks Czech and English.
-- Built MySpeedPuzzling (https://myspeedpuzzling.com), the largest speed puzzling community database in the world: bootstrapped, past 12,500 users, web, iOS and Android apps on one codebase, fully open source (https://github.com/MySpeedPuzzling/myspeedpuzzling.com). It deploys from push to production in about two and a half minutes.
-- Projects and Jan's role in each: founder of SorticAI (AI regulatory oversight and readiness assessments for law firms and boards), VMCorp (production AI agent systems and cloud architecture), Sendvery (DMARC and email authentication monitoring) and wboost (locked brand templates that designers hand over for clients to edit); architect of AUTiX (cloud business management software for companies and e-shops) and Fajnesklady (self-storage units with round-the-clock access; he designed and built the system and now maintains it); head of development at Fontai (IT project management and automation of client work). Jan is a tech founder, not looking for a full-time job: contracts and AI applications for clients run through VMCorp. His strength is connecting business and tech. 20+ years of PHP and the web, hundreds of web apps built, and 3-5 smaller projects a month built in public.
+- A founder, not looking for a full-time job: companies hire him on contract through VMCorp, his own company. His strength is speaking both business and tech.
+- Built MySpeedPuzzling (https://myspeedpuzzling.com), the largest speed puzzling community database in the world and his biggest project: bootstrapped on nights and weekends, past 12,500 users, web, iOS and Android apps on one codebase, open source from day one (https://github.com/MySpeedPuzzling/myspeedpuzzling.com).
+- Builds in public: 3-5 smaller websites and side projects a month, most of them open source on GitHub.
+- The Silicon Valley training was a programme for startup founders, taught by top managers of Salesforce, Oracle and Google: building products around customers, end to end, from the first idea to raising money.
+- Known in the Czech PHP, tech and AI community for work on technical debt, and lately for Claude Code.
 - Works with: PHP, Symfony, PostgreSQL, PHPStan, CI/CD, Docker, self-hosting on Hetzner, AI-assisted development with Claude Code, RAG.
 - Contact: j.mikes@me.com · https://github.com/janmikes · https://www.linkedin.com/in/jan-mikes/
+
+## Projects and Jan's role
+
+Eight projects running in parallel: five he founded, three he is hired to architect or lead.
+- MySpeedPuzzling (https://myspeedpuzzling.com), founder: the largest speed puzzling community database in the world. 12,500+ users, open source.
+- SorticAI (https://sorticai.com), founder: AI regulatory oversight and readiness assessments for law firms and boards.
+- VMCorp (https://vmcorp.cz), founder: his own company. Contracts, and AI applications built for clients.
+- wboost (https://wboost.cz), founder: locked brand templates that designers hand over for clients to edit.
+- Sendvery (https://sendvery.com), founder: DMARC and email authentication monitoring, so a company's email isn't spoofed or sent to spam.
+- Fontai (https://fontai.com), head of development: IT project management and automation of client work.
+- AUTiX (https://autix.eu), architect: cloud business management software for companies and e-shops.
+- Fajnesklady (https://fajnesklady.cz), architect: self-storage units with round-the-clock access. He designed and built the system, and now maintains it.
+
+## What companies hire Jan for
+
+- A technical lead: he designs how a product is built and leads the team that builds it, as architect or head of development on contract.
+- Software that got too old to change: paying down technical debt (upgrades, refactoring, automated checks, gradual migration) without a rewrite.
+- Slow, manual releases: CI/CD, containers and self-hosted infrastructure, so every change is tested and live in minutes, with AI agents doing engineering work under supervision.
+- A new product idea: built end to end, from the first database table to the pricing page, launched on the web and on phones.
 
 ## Talks
 
 26 talks since 2017, most of them given in Czech. Each has an English write-up, plus slides and a recording where they exist. Full list: [All talks](https://janmikes.cz/slides/)
+
+Latest talk (slides only, no write-up yet):
+- [Building Modern APIs in PHP (2026 Edition)](https://techmeetup-conference-2026.janmikes.cz/): TechMeetup Conference, 20 November 2026. Our stack, why I love it, and what it cost me. Every line of code comes from the open-source MySpeedPuzzling codebase.
 
 ### AI agents and AI-assisted development
 - [Running Claude Code for days on a clean context](https://janmikes.cz/slides/clean-context/): Tech Meetup #43, 9 September 2026. One autonomous Claude Code session for a week, the orchestrator pattern, eight rules for clean context.
