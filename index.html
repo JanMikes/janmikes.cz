@@ -880,13 +880,8 @@ html:not(.js) .year__legend{display:none}
   const tick = () => {
     raf = 0;
     if (still) { place(); return; }
-    const r = col.getBoundingClientRect(), vh = innerHeight, boxH = box.offsetHeight;
-    if (trMode) {
-      const b = box.getBoundingClientRect();
-      if (b.top + b.height * 0.5 < vh * 0.6) join(true); // the spread stack has been seen and reaches mid-screen: fold
-      else if (b.top > vh) join(false); // scrolled back above it: spread again, ready to replay
-      return;
-    }
+    if (trMode) return; // phones: the observers below do it, no work while scrolling
+    const r = col.getBoundingClientRect(), vh = innerHeight, boxH = box.offsetHeight; // phones: the observers below do it, no work while scrolling
     // desktop: the stack is sticky beside the text and joins as you scroll; reads first, then writes
     place();
     const start = vh * 0.85, span = Math.max(vh * 0.6, start + r.height - boxH - vh * 0.1);
@@ -902,7 +897,10 @@ html:not(.js) .year__legend{display:none}
     if (trMode) { if (joined === null) joined = false; measure(); }
     else if (was) { box.classList.remove('is-tr'); cur = -1; }
   };
-  const req = () => { if (on && !raf) raf = requestAnimationFrame(tick); };
+  const req = () => { if (on && !trMode && !raf) raf = requestAnimationFrame(tick); };
+  // phones: fold once half the stack is in the upper 60% of the screen; spread again once it is fully below the screen
+  new IntersectionObserver(([en]) => { if (trMode && en.isIntersecting) join(true); }, { rootMargin: '0px 0px -40% 0px', threshold: 0.5 }).observe(box);
+  new IntersectionObserver(([en]) => { if (trMode && !en.isIntersecting && en.boundingClientRect.top > 0) join(false); }).observe(box);
   new IntersectionObserver(([en]) => { on = en.isIntersecting; req(); }).observe(col);
   addEventListener('scroll', req, { passive: true });
   new ResizeObserver(() => { fit(); mode(); tick(); }).observe(box);
