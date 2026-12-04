@@ -272,6 +272,12 @@ html:not(.js) .year__legend{display:none}
 .ly .pin{position:absolute; width:1px; height:1px}
 .layers__labels{position:absolute; inset:0}
 .layers__labels .lab:not(.lab--product){opacity:var(--lo)}
+/* phones: when the stack scrolls into view the layers fold together as one eased CSS transition (runs on the GPU, no scroll scrubbing) */
+.is-tr .ly,.is-tr .layers__stack{transition:transform 1.8s cubic-bezier(.45,0,.15,1)}
+.is-tr .ly:nth-child(1){transition-delay:.12s} .is-tr .ly:nth-child(2){transition-delay:.08s} .is-tr .ly:nth-child(3){transition-delay:.04s}
+.is-tr .lab{transition:translate 1.8s cubic-bezier(.45,0,.15,1),opacity .7s ease .6s}
+.is-tr .lab > i{transition:scale 1.8s cubic-bezier(.45,0,.15,1)}
+.is-tr.layers__box::before{transition:opacity 1.8s ease}
 .layers__box::before{content:""; position:absolute; left:-5%; right:20%; top:30%; bottom:-5%; z-index:-1; opacity:calc(.25 + .75 * var(--e)); background:radial-gradient(closest-side,rgba(124,92,255,.42),rgba(34,211,238,.1) 55%,transparent); will-change:opacity; pointer-events:none}
 .lab--product b::before{content:""; display:inline-block; width:0; height:.5rem; margin-right:0; vertical-align:.1em; border-radius:50%; background:var(--cyan); opacity:0; transition:opacity .4s,width .3s,margin .3s}
 .is-live .lab--product b::before{width:.5rem; margin-right:.45rem; opacity:1}
@@ -847,33 +853,60 @@ html:not(.js) .year__legend{display:none}
       st.setProperty('--lws', (Math.max(0, lx - (r.left - b.left) - 14) / 200).toFixed(3));
     });
   };
+  // phones: the stack is not beside the text, so it folds together once, as a CSS transition
+  let trMode = false, joined = null, states = null;
+  const setVars = (e) => {
+    box.style.setProperty('--g', (16 + (spread() - 16) * (1 - e)).toFixed(1) + 'px');
+    box.style.setProperty('--e', e.toFixed(3));
+    box.classList.toggle('is-live', e > 0.92);
+    box.style.setProperty('--lo', Math.max(0, 1 - Math.max(0, e - 0.45) / 0.35).toFixed(2));
+  };
+  const labelState = () => labs.map((l) => ['--lx', '--ly', '--lws'].map((k) => l.style.getPropertyValue(k)));
+  const applyLabels = (st) => labs.forEach((l, n) => ['--lx', '--ly', '--lws'].forEach((k, i) => l.style.setProperty(k, st[n][i])));
+  // measure where the labels sit when spread and when joined, with transitions off
+  const measure = () => {
+    box.classList.remove('is-tr');
+    states = [0, 1].map((e) => { setVars(e); place(); return labelState(); });
+    const e = joined ? 1 : 0;
+    setVars(e); applyLabels(states[e]);
+    void box.offsetWidth;
+    box.classList.add('is-tr');
+  };
+  const join = (want) => {
+    if (want === joined) return;
+    joined = want;
+    setVars(want ? 1 : 0); applyLabels(states[want ? 1 : 0]);
+  };
   const tick = () => {
     raf = 0;
-    // all reads first (layout is still clean from the last frame), then all writes: no forced layout per frame
+    if (still) { place(); return; }
     const r = col.getBoundingClientRect(), vh = innerHeight, boxH = box.offsetHeight;
-    place();
-    if (!still) {
-      // beside the text (desktop) the stack is sticky; stacked on phones it joins while it crosses the screen
-      const sticky = r.height > boxH * 1.2;
-      const start = sticky ? vh * 0.85 : vh * 0.95;
-      const span = sticky ? Math.max(vh * 0.6, start + r.height - boxH - vh * 0.1) : vh * 1.05; // sticky: finish as the stack is about to scroll away
-      const target = ease(Math.min(1, Math.max(0, (start - r.top) / span)));
-      // glide towards the scroll position instead of snapping to it
-      const now = performance.now(), dt = last ? Math.min(0.05, (now - last) / 1000) : 1; last = now;
-      cur = cur < 0 ? target : cur + (target - cur) * Math.min(1, dt * 4); // trails the scroll a little, so it settles softly
-      if (Math.abs(target - cur) < 0.0005) { cur = target; last = 0; } else raf = requestAnimationFrame(tick);
-      const e = cur, G = spread();
-      box.style.setProperty('--g', (16 + (G - 16) * (1 - e)).toFixed(1) + 'px');
-      box.style.setProperty('--e', e.toFixed(3));
-      box.classList.toggle('is-live', e > 0.92);
-      box.style.setProperty('--lo', Math.max(0, 1 - Math.max(0, e - 0.45) / 0.35).toFixed(2));
+    if (trMode) {
+      const b = box.getBoundingClientRect();
+      if (b.top + b.height * 0.5 < vh * 0.6) join(true); // the spread stack has been seen and reaches mid-screen: fold
+      else if (b.top > vh) join(false); // scrolled back above it: spread again, ready to replay
+      return;
     }
+    // desktop: the stack is sticky beside the text and joins as you scroll; reads first, then writes
+    place();
+    const start = vh * 0.85, span = Math.max(vh * 0.6, start + r.height - boxH - vh * 0.1);
+    const target = ease(Math.min(1, Math.max(0, (start - r.top) / span)));
+    const now = performance.now(), dt = last ? Math.min(0.05, (now - last) / 1000) : 1; last = now;
+    cur = cur < 0 ? target : cur + (target - cur) * Math.min(1, dt * 4);
+    if (Math.abs(target - cur) < 0.0005) { cur = target; last = 0; } else raf = requestAnimationFrame(tick);
+    setVars(cur);
+  };
+  const mode = () => {
+    const was = trMode;
+    trMode = !still && col.getBoundingClientRect().height <= box.offsetHeight * 1.2;
+    if (trMode) { if (joined === null) joined = false; measure(); }
+    else if (was) { box.classList.remove('is-tr'); cur = -1; }
   };
   const req = () => { if (on && !raf) raf = requestAnimationFrame(tick); };
   new IntersectionObserver(([en]) => { on = en.isIntersecting; req(); }).observe(col);
   addEventListener('scroll', req, { passive: true });
-  new ResizeObserver(() => { fit(); tick(); }).observe(box);
-  fit(); tick();
+  new ResizeObserver(() => { fit(); mode(); tick(); }).observe(box);
+  fit(); mode(); tick();
 })();
 </script>
 <script src="/assets/horizon.js?v=4" defer></script>
