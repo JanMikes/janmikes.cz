@@ -910,7 +910,8 @@ main > .sec:first-child{padding-top:clamp(2rem,5vh,3.5rem)}
     const r = col.getBoundingClientRect(), vh = innerHeight, boxH = box.offsetHeight; // phones: the observers below do it, no work while scrolling
     // desktop: the stack is sticky beside the text and joins as you scroll; reads first, then writes
     place();
-    const start = vh * 0.85, span = Math.max(vh * 0.6, start + r.height - boxH - vh * 0.1);
+    // start once ~90% of the spread stack is on screen; land as it scrolls a third of the way out after the sticky part
+    const start = vh - boxH * 0.9, end = -(r.height - boxH) - boxH * 0.3, span = Math.max(vh * 0.5, start - end);
     const target = ease(Math.min(1, Math.max(0, (start - r.top) / span)));
     const now = performance.now(), dt = last ? Math.min(0.05, (now - last) / 1000) : 1; last = now;
     cur = cur < 0 ? target : cur + (target - cur) * Math.min(1, dt * 4);
