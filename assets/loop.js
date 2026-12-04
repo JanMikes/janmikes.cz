@@ -15,7 +15,7 @@
   box.classList.add('is-on');
 
   let W = 0, H = 0, dpr = 1, A = 0, cx = 0, cy = 0, t = 0, last = 0, raf = 0, on = false;
-  let parts = [], nextStory = 2, glow = { ship: 0, run: 0, mon: 0, ev: 0 };
+  let frameDt = 0, parts = [], nextStory = 2, glow = { ship: 0, run: 0, mon: 0, ev: 0 };
 
   // lemniscate of Bernoulli; s scales the lane inside the band
   const pt = (u, s = 1) => { const sn = Math.sin(u), cs = Math.cos(u), d = 1 + sn * sn; return [cx + (A * s * cs) / d, cy + (A * s * sn * cs) / d * 1.25]; };
@@ -50,7 +50,7 @@
   };
   const paintMinis = () => {
     drawSpark(mini.rt, mini.rtv); drawSpark(mini.er, mini.erv); drawSpark(mini.su, mini.suv);
-    const n = 3 + Math.round(5 * (0.5 + 0.5 * Math.sin(t * 0.25)));
+    const n = 3 + Math.round(5 * (0.5 + 0.5 * Math.sin(t * 0.12)));
     mini.srv.forEach((e, i) => e.classList.toggle('on', i < n));
     [...mini.fb.children].forEach((e, i) => e.classList.toggle('on', i < mini.fbn));
   };
@@ -74,7 +74,9 @@
     const r = box.getBoundingClientRect();
     W = r.width; H = r.height; dpr = Math.min(2, devicePixelRatio || 1);
     cv.width = Math.round(W * dpr); cv.height = Math.round(H * dpr);
-    A = W < 600 ? W * 0.46 : Math.min(W * 0.4, 480);
+    const sec = box.parentElement, cs = getComputedStyle(sec);
+    const col = sec.clientWidth - parseFloat(cs.paddingLeft) - parseFloat(cs.paddingRight), edge = Math.max(0, (W - col) / 2);
+    A = W < 600 ? W * 0.44 : Math.min(W * 0.37, 600);
     const gap = W < 600 ? 14 : 22, yoff = (A * 1.25) / 3, ch = Math.max(...Object.values(cards).map((e) => e.offsetHeight));
     const want = Math.round(2 * (yoff + gap + ch) + 16);
     if (Math.abs(H - want) > 2) { box.style.height = want + 'px'; H = want; cv.height = Math.round(H * dpr); }
@@ -82,7 +84,7 @@
     for (const k in cards) {
       const [x, y] = pt(ST[k]), e = cards[k], w = e.offsetWidth, h = e.offsetHeight;
       // narrow screens: two clean columns; wide: centred on the station
-      const left = W < 600 ? (x < cx ? 0 : W - w) : Math.max(0, Math.min(W - w, x - w / 2));
+      const left = W < 600 ? (x < cx ? edge : W - edge - w) : Math.max(edge, Math.min(W - edge - w, x - w / 2));
       e.style.left = left + 'px';
       e.style.top = (y < cy ? y - gap - h : y + gap) + 'px';
     }
@@ -93,13 +95,13 @@
   const pickColor = () => { let r = Math.random(); for (const [col, p] of KINDS) { if ((r -= p) < 0) return col; } return RGB.cy; };
   const seed = () => {
     parts = [];
-    const n = W < 600 ? 46 : 84;
-    for (let i = 0; i < n; i++) parts.push({ u: Math.random() * TAU, v: 0.32 + Math.random() * 0.28, s: 0.93 + Math.random() * 0.14, col: pickColor(), r: 0.9 + Math.random() * 1.1, len: 0.05 + Math.random() * 0.07 });
+    const n = W < 600 ? 40 : 76;
+    for (let i = 0; i < n; i++) parts.push({ u: Math.random() * TAU, v: 0.13 + Math.random() * 0.06, s: 0.93 + Math.random() * 0.14, col: pickColor(), r: 0.9 + Math.random() * 1.1, len: 0.05 + Math.random() * 0.07 });
   };
   // a story particle: born at Run as an error or a piece of feedback, becomes a fix at Evaluate, ships at Ship
   const tell = () => {
     const err = Math.random() < 0.5;
-    parts.push({ u: ST.run, v: 0.55, s: 1, col: err ? RGB.err : RGB.warn, r: 2.6, len: 0.16, story: err ? 'error' : 'feedback', stage: 0 });
+    parts.push({ u: ST.run, v: 0.3, s: 1, col: err ? RGB.err : RGB.warn, r: 2.6, len: 0.16, story: err ? 'error' : 'feedback', stage: 0 });
   };
   const passed = (a, b, mark) => { const n = (x) => ((x % TAU) + TAU) % TAU; const d = n(mark - a); return d > 0 && d <= n(b - a); };
 
@@ -116,6 +118,7 @@
     const lane = (s, w, a) => { c.beginPath(); for (let i = 0; i <= 720; i++) { const [x, y] = pt((i / 720) * TAU, s); i ? c.lineTo(x, y) : c.moveTo(x, y); } c.closePath(); c.globalAlpha = a; c.strokeStyle = grad; c.lineWidth = w; c.stroke(); c.globalAlpha = 1; };
     lane(1, 14, 0.05); lane(1, 6, 0.08); lane(0.94, 1, 0.18); lane(1.06, 1, 0.18); lane(1, 1.4, 0.5);
     // stations
+    const dt = Math.min(0.05, frameDt);
     for (const k in ST) {
       const [x, y] = pt(ST[k]), g = glow[k];
       const halo = c.createRadialGradient(x, y, 0, x, y, 26 + g * 20);
@@ -123,7 +126,7 @@
       c.fillStyle = halo; c.fillRect(x - 50, y - 50, 100, 100);
       c.beginPath(); c.arc(x, y, 4 + g * 2, 0, TAU); c.fillStyle = `rgba(${RGB.ink},.95)`; c.fill();
       c.beginPath(); c.arc(x, y, 9 + g * 6, 0, TAU); c.strokeStyle = `rgba(${RGB.ink},${0.25 + g * 0.4})`; c.lineWidth = 1; c.stroke();
-      glow[k] *= 0.95;
+      glow[k] *= Math.pow(0.25, dt);
     }
     // signals as comet streaks
     c.globalCompositeOperation = 'lighter';
@@ -142,20 +145,20 @@
 
   const frame = (now) => {
     raf = 0;
-    const dt = last ? Math.min(0.05, (now - last) / 1000) : 0; last = now; t += dt;
+    const dt = last ? Math.min(0.05, (now - last) / 1000) : 0; last = now; t += dt; frameDt = dt;
     parts = parts.filter((p) => {
       const was = p.u; p.u += p.v * dt;
       if (p.story) {
         if (p.stage === 0 && passed(was, p.u, ST.mon)) { p.stage = 1; if (p.story === 'error') event.error(); else pulse('mon', 'warn'); }
         else if (p.stage === 1 && passed(was, p.u, ST.ev)) { p.stage = 2; if (p.story === 'feedback') event.feedback(); p.col = RGB.ok; event.fixed(); }
-        else if (p.stage === 2 && passed(was, p.u, ST.ship)) { event.shipped(); nextStory = t + 2.5 + Math.random() * 2.5; return false; }
+        else if (p.stage === 2 && passed(was, p.u, ST.ship)) { event.shipped(); nextStory = t + 4 + Math.random() * 3; return false; }
       } else {
         for (const k in ST) if (passed(was, p.u, ST[k])) glow[k] = Math.max(glow[k], 0.25);
       }
       return true;
     });
     if (t > nextStory && !parts.some((p) => p.story)) tell();
-    if ((tickMinis += dt) > 0.45) { tickMinis = 0; stepMinis(); }
+    if ((tickMinis += dt) > 1.1) { tickMinis = 0; stepMinis(); }
     draw();
     if (on) raf = requestAnimationFrame(frame); else last = 0;
   };
