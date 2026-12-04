@@ -94,9 +94,24 @@ h1,h2,h3{text-wrap:balance}
 .hero h1 .nb{white-space:nowrap}
 .sub{margin:1.25rem auto 0; max-width:40rem; color:var(--ink-2); font-size:clamp(1.05rem,1.7vw,1.25rem); line-height:1.5}
 .cta{display:flex; flex-wrap:wrap; justify-content:center; gap:.75rem; margin-top:2rem}
-@media (max-width:759px){ .cta .btn{flex:1 1 9rem; max-width:14rem} .pill{font-size:.8125rem} .horizon{min-height:24rem} .ventures-row{gap:.3rem 1.1rem; font-size:.9375rem} }
+@media (max-width:759px){ .cta .btn{flex:1 1 9rem; max-width:14rem} .pill{font-size:.8125rem} .hero .horizon{min-height:9rem; margin-top:-.5rem} .hero .hero__art{height:19rem} .hero .hero__art .stage{bottom:-1.5rem} .hero .hero__art .w-c{width:11rem; margin-bottom:.5rem} .hero .hero__art .w-s{width:8rem; margin-inline:-2.5rem} .ventures-row{gap:.3rem 1.1rem; font-size:.9375rem} }
 
-.horizon{position:relative; flex:1; display:flex; flex-direction:column; justify-content:flex-end; min-height:clamp(24rem,50vh,36rem); margin-top:clamp(1rem,3vh,2rem)}
+.hero__grid{position:relative; z-index:2; flex:1; display:grid; gap:1.5rem; align-items:center; padding-top:clamp(1.5rem,5vh,3.5rem)}
+.hero__in{padding-top:0}
+.hero__art{position:relative; height:clamp(24rem,64vh,40rem)}
+.hero__art::before{content:""; position:absolute; left:50%; top:8%; width:80%; aspect-ratio:1; translate:-50% 0; z-index:-1; background:radial-gradient(closest-side,rgba(124,92,255,.28),rgba(34,211,238,.07) 60%,transparent)}
+.hero__me{position:absolute; left:50%; top:0; height:100%; width:auto; max-width:none; translate:-50% 0; filter:url(#brand-tone) contrast(1.08); opacity:.85; pointer-events:none; -webkit-mask-image:linear-gradient(to bottom,#000 55%,transparent 90%); mask-image:linear-gradient(to bottom,#000 55%,transparent 90%)}
+.hero__art .stage{position:absolute; left:0; right:0; bottom:-2.5rem; padding:0}
+.hero__art .w-c{width:clamp(12rem,19vw,17.5rem); margin-bottom:1.25rem}
+.hero__art .w-s{width:clamp(8.5rem,13vw,12rem); margin-bottom:0}
+@media (min-width:1000px){
+  .hero__grid{grid-template-columns:minmax(0,1.1fr) minmax(0,1fr); gap:2rem}
+  .hero__in{text-align:left}
+  .hero h1{font-size:clamp(2.8rem,4.6vw,4.4rem)}
+  .hero .sub{margin-inline:0}
+  .hero .cta{justify-content:flex-start}
+}
+.horizon{position:relative; z-index:1; display:flex; flex-direction:column; justify-content:flex-end; min-height:13rem; margin-top:-8rem}
 .horizon__scrub{position:absolute; inset:0}
 .horizon canvas{position:absolute; inset:0; width:100%; height:100%; display:block; -webkit-mask-image:linear-gradient(to bottom,#000 78%,transparent); mask-image:linear-gradient(to bottom,#000 78%,transparent)}
 .horizon__scrub:focus-visible{outline-offset:-2px; border-radius:16px}
@@ -188,7 +203,7 @@ html:not(.js) .horizon figure{position:static}
 /* About + habits */
 .how{position:relative; isolation:isolate}
 .how::before{content:""; position:absolute; z-index:-2; right:-10vw; top:-2rem; width:min(60vw,46rem); aspect-ratio:1; background:radial-gradient(closest-side,rgba(124,92,255,.22),rgba(34,211,238,.06) 60%,transparent)}
-.how__me{position:absolute; z-index:-1; right:max(-6vw,-4rem); top:0; width:min(44vw,34rem); height:auto; filter:url(#brand-tone) contrast(1.08); opacity:.7; pointer-events:none; -webkit-mask-image:linear-gradient(to bottom,#000 45%,transparent 92%),linear-gradient(to right,transparent 0,#000 30%); -webkit-mask-composite:source-in; mask-image:linear-gradient(to bottom,#000 45%,transparent 92%),linear-gradient(to right,transparent 0,#000 30%); mask-composite:intersect}
+.how__me{position:absolute; z-index:-1; right:max(-6vw,-4rem); top:0; width:min(44vw,34rem); height:auto; filter:url(#brand-tone) contrast(1.08); opacity:.5; pointer-events:none; -webkit-mask-image:linear-gradient(to bottom,#000 45%,transparent 92%),linear-gradient(to right,transparent 0,#000 30%); -webkit-mask-composite:source-in; mask-image:linear-gradient(to bottom,#000 45%,transparent 92%),linear-gradient(to right,transparent 0,#000 30%); mask-composite:intersect}
 .how .head,.about{position:relative; max-width:40rem}
 .about{margin-top:2.5rem}
 .habits{display:grid; gap:0; border-top:1px solid var(--line)}
@@ -247,15 +262,20 @@ html:not(.js) .horizon figure{position:static}
     <a class="mark" href="/">Jan Mikeš</a>
     <nav aria-label="Sections"><a href="#work-with-me">Work with me</a><a href="#projects">Projects</a><a href="#talks">Talks</a><a href="#contact">Contact</a></nav>
   </div>
-  <div class="wrap hero__in">
+  <div class="wrap hero__grid">
+  <div class="hero__in">
     <a class="pill pill--news" href="https://techmeetup-conference-2026.janmikes.cz/" data-until="2026-11-27" hidden>New talk: <b>Building Modern APIs in PHP</b></a>
     <h1>I build startups and <span class="nb">the software</span> behind&nbsp;them.</h1>
     <p class="sub">Tech founder and software architect. 20+ years of building apps, hundreds of them shipped, trained in Silicon Valley at Salesforce, Oracle and Google.</p>
     <p class="cta"><a class="btn btn--white" href="#contact">Get in touch</a><a class="btn btn--ghost" href="#projects">See projects</a></p>
   </div>
+  <div class="hero__art">
+    <img class="hero__me" src="/assets/jan-mikes-cut.webp" width="880" height="1100" alt="Jan Mikeš" fetchpriority="high">
+    <ul class="stage" aria-label="Products I built"><li class="win w-s l"><a href="https://sorticai.com"><span class="win__bar" aria-hidden="true"><i></i><i></i><i></i><span>sorticai.com</span></span><img src="/assets/products/sorticai.webp" alt="SorticAI website" width="800" height="500" decoding="async"></a></li><li class="win w-c"><a href="https://myspeedpuzzling.com"><span class="win__bar" aria-hidden="true"><i></i><i></i><i></i><span>myspeedpuzzling.com</span></span><img src="/assets/products/myspeedpuzzling.webp" alt="MySpeedPuzzling website" width="800" height="500" decoding="async"></a></li><li class="win w-s r"><a href="https://sendvery.com"><span class="win__bar" aria-hidden="true"><i></i><i></i><i></i><span>sendvery.com</span></span><img src="/assets/products/sendvery.webp" alt="Sendvery website" width="800" height="500" decoding="async"></a></li></ul>
+  </div>
+  </div>
   <div class="horizon">
     <div class="horizon__scrub"><canvas aria-hidden="true"></canvas></div>
-    <ul class="stage" aria-label="Products I built"><li class="win w-o l"><a href="https://vmcorp.cz"><span class="win__bar" aria-hidden="true"><i></i><i></i><i></i><span>vmcorp.cz</span></span><img src="/assets/products/vmcorp.webp" alt="VMCorp website" width="800" height="500" decoding="async"></a></li><li class="win w-s l"><a href="https://sorticai.com"><span class="win__bar" aria-hidden="true"><i></i><i></i><i></i><span>sorticai.com</span></span><img src="/assets/products/sorticai.webp" alt="SorticAI website" width="800" height="500" decoding="async"></a></li><li class="win w-c"><a href="https://myspeedpuzzling.com"><span class="win__bar" aria-hidden="true"><i></i><i></i><i></i><span>myspeedpuzzling.com</span></span><img src="/assets/products/myspeedpuzzling.webp" alt="MySpeedPuzzling website" width="800" height="500" decoding="async"></a></li><li class="win w-s r"><a href="https://sendvery.com"><span class="win__bar" aria-hidden="true"><i></i><i></i><i></i><span>sendvery.com</span></span><img src="/assets/products/sendvery.webp" alt="Sendvery website" width="800" height="500" decoding="async"></a></li><li class="win w-o r"><a href="https://wboost.cz"><span class="win__bar" aria-hidden="true"><i></i><i></i><i></i><span>wboost.cz</span></span><img src="/assets/products/wboost.webp" alt="wboost website" width="800" height="500" decoding="async"></a></li></ul>
     <figure>
       <!-- activity:start -->
           <figcaption class="year__head"><span class="year__what">Built in public: <b>6,999</b> contributions on <a href="https://github.com/janmikes">GitHub</a> this year.</span><span class="year__readout" data-summary="6,999 contributions · active on 325 of 365 days">6,999 contributions · active on 325 of 365 days</span></figcaption>
