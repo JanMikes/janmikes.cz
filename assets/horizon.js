@@ -48,14 +48,17 @@
     const what = caption.querySelector('.year__what');
     const half = Math.min(W / 2, (what ? textWidth(what) : W * 0.5) / 2 + 24);
     const drop = R - Math.sqrt(R * R - half * half);
-    const base = Math.max(H * 0.3, capTop - 18 - drop);
+    // the products stand on the rim: it meets the bottom of the centre window
+    const centre = box.querySelector('.w-c a');
+    const stand = centre ? centre.getBoundingClientRect().bottom - r.top - 6 : Infinity;
+    const base = Math.max(H * 0.3, Math.min(stand, capTop - 18 - drop));
     const peak = Math.min(base - 16, 420);
     // Narrow screens: one column per week keeps the lines crisp.
     const bins = W < 640 ? weekly() : days.map((x, i) => ({ c: x.c, from: i, to: i }));
     // say "week" when a line is a week
     const unit = W < 640 ? 'week' : 'day';
     const lead = caption.querySelector('.year__what');
-    if (lead && lead.firstChild && lead.firstChild.nodeType === 3) lead.firstChild.nodeValue = lead.firstChild.nodeValue.replace(/one (day|week)/, `one ${unit}`);
+    if (lead && lead.lastChild && lead.lastChild.nodeType === 3) lead.lastChild.nodeValue = lead.lastChild.nodeValue.replace(/per (day|week)/, `per ${unit}`);
     hint.textContent = matchMedia('(hover: hover)').matches ? `Point at a line to see the ${unit}` : `Drag across to see a ${unit}`;
     const sorted = bins.map(b => b.c).sort((a, b) => a - b);
     const bmax = Math.max(1, sorted[Math.floor(sorted.length * 0.97)]); // one outlier day must not flatten the rest
@@ -73,7 +76,7 @@
     geo = { base, R, cols, w: Math.max(1, (span / bins.length) * (bins.length > 100 ? 0.5 : 0.42)) };
     paintLayer();
     frame(performance.now());
-    placeTip(active ?? busiest);
+    if (active !== null) placeTip(active);
   };
 
   const weekly = () => {
@@ -136,7 +139,7 @@
     if (!geo) return;
     if (!t0) t0 = now;
     if (!still) rise = Math.min(1, (now - t0) / 1600);
-    if (!tipReady && rise >= 1) { tipReady = true; placeTip(active ?? busiest); }
+    if (!tipReady && rise >= 1) tipReady = true;
     const c = ctx, { cols, w } = geo;
     c.setTransform(1, 0, 0, 1, 0, 0);
     c.clearRect(0, 0, canvas.width, canvas.height);
@@ -220,7 +223,7 @@
     readout.textContent = readout.dataset.summary;
     if (geo) scrub.setAttribute('aria-valuenow', String(geo.cols.length - 1));
     scrub.setAttribute('aria-valuetext', readout.dataset.summary);
-    placeTip(busiest);
+    tip.classList.remove('is-on');
     if (still) frame(performance.now());
   };
   const hit = (e) => {
