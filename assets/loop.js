@@ -19,16 +19,19 @@
   const heard = box.querySelector('.lv__heard'), shipped = box.querySelector('.lv__shipped');
   const $ = (el, s) => el.querySelector(s);
 
-  // illustrative examples of the loop, not real incidents
+  // real changes from MySpeedPuzzling's public history (github.com/MySpeedPuzzling/myspeedpuzzling.com)
   const STORIES = [
-    ['Error', 'err', 'Checkout times out', 'Checkout fixed'],
-    ['Feedback', 'warn', '“Can I export my results?”', 'Export to CSV added'],
-    ['Slow page', 'vi', 'Search takes 3 seconds', 'Search made faster'],
-    ['Drop-off', 'cy', 'People quit at sign-up', 'Shorter sign-up'],
-    ['Feedback', 'warn', '“Please add dark mode”', 'Dark mode is live'],
-    ['Cost', 'vi', 'Server bill keeps growing', 'Hosting costs cut'],
+    ['Feedback', 'warn', 'Puzzlers ask to filter puzzles by brand', 'Searchable brand filter, with logos'],
+    ['Error', 'err', 'Replying “gone” to a swap request fails', 'Swap replies fixed'],
+    ['Slow page', 'vi', 'Result pages wait on the database', 'Their queries 4–6× faster'],
+    ['Error', 'err', 'iPhone app: blank home after sign-out', 'Fixed in the next app build'],
+    ['Slow builds', 'cy', 'App builds are slow and flaky', 'Faster, more reliable builds'],
   ];
-  let si = 0, release = 41;
+  let si = 0, prevShip = STORIES[STORIES.length - 1], mode = 'scrub';
+  // the example's path: offsets of each station from Collect, in travel order
+  const KEYS = ['collect', 'monitor', 'alert', 'evaluate', 'improve', 'ship'];
+  const OFF = [0, Math.PI / 2, (3 * Math.PI) / 4, Math.PI, (3 * Math.PI) / 2, (7 * Math.PI) / 4], END = OFF[5];
+  const STEPS = ['Collected', 'Spotted on the dashboards', 'Alert sent', 'Worth fixing now'];
 
   box.classList.add('is-on');
   let W = 0, H = 0, dpr = 1, A = 0, K = 1.25, V = false, cx = 0, cy = 0, t = 0, last = 0, raf = 0, on = false, fdt = 0;
@@ -51,7 +54,7 @@
   const step = (el, text, tone) => { $(el, '.lv__step').textContent = text; if (tone) el.dataset.tone = tone; };
   const hot = (k) => { glow[k] = 1; const e = labs[k]; e.classList.remove('is-hot'); void e.offsetWidth; e.classList.add('is-hot'); };
   const showShipped = (st, building) => {
-    $(shipped, '.lv__ver').textContent = `Release ${release}`;
+    $(shipped, '.lv__ver').textContent = 'MySpeedPuzzling';
     $(shipped, '.lv__msg').textContent = st[3];
     step(shipped, building ? 'Building and testing' : 'Live for every user', building ? 'cy' : 'ok');
     shipped.classList.toggle('is-live', !building);
@@ -115,11 +118,25 @@
   };
   const bez = ([a, b, e], d) => { const m = 1 - d; return [m * m * a[0] + 2 * m * d * b[0] + d * d * e[0], m * m * a[1] + 2 * m * d * b[1] + d * d * e[1]]; };
 
+  // show the example at station k (idempotent, works forwards and backwards for the scroll)
+  const showStage = (sx, k) => {
+    if (k === sx.stage) return;
+    if (k > sx.stage) for (let i = Math.max(0, sx.stage + 1); i <= k; i++) hot(KEYS[i]);
+    sx.stage = k;
+    sx.col = k >= 3 ? RGB.ok : RGB[sx.st[1]];
+    if (k <= 4) setHeard(sx.st, STEPS[Math.min(k, 3)]); else heard.classList.remove('is-on');
+    if (k >= 4) showShipped(sx.st, k === 4); else showShipped(prevShip, false);
+  };
+  const stageAt = (rel) => { let k = 0; for (let i = 0; i < 6; i++) if (rel >= OFF[i] - 1e-6) k = i; return k; };
   const tell = () => {
-    const st = STORIES[si++ % STORIES.length];
-    story = { u: ST.collect, v: 0.3, st, stage: 0, col: RGB[st[1]] };
-    setHeard(st, 'Collected');
-    hot('collect');
+    story = { rel: 0, u: ST.collect, st: STORIES[si++ % STORIES.length], stage: -1, col: RGB.ink };
+    showStage(story, 0);
+  };
+  const finish = () => { showStage(story, 5); prevShip = story.st; story = null; nextStory = t + 3.5 + Math.random() * 2.5; };
+  // the first lap follows the scroll: from the loop entering the screen to it sitting in the middle
+  const scrollP = () => {
+    const r = box.getBoundingClientRect(), vh = innerHeight, start = vh * 0.85, end = vh * 0.4 - r.height / 2;
+    return Math.max(0, Math.min(1, (start - r.top) / Math.max(300, start - end)));
   };
   const passed = (a, b, mark) => { const n = (x) => ((x % TAU) + TAU) % TAU; const d = n(mark - a); return d > 0 && d <= n(b - a); };
 
@@ -190,17 +207,16 @@
     }
     inflow = inflow.filter((p) => { p.d += p.v * dt; if (p.d >= 1) { glow.collect = Math.max(glow.collect, 0.35); return false; } return true; });
     if (Math.random() < dt * (V ? 2.2 : 3.2)) spawnIn();
-    if (story) {
-      const s = story, was = s.u; s.u += s.v * dt;
-      if (s.stage === 0 && passed(was, s.u, ST.monitor)) { s.stage = 1; hot('monitor'); step(heard, 'Spotted on the dashboards'); }
-      else if (s.stage === 1 && passed(was, s.u, ST.alert)) { s.stage = 2; hot('alert'); step(heard, 'Alert sent'); }
-      else if (s.stage === 2 && passed(was, s.u, ST.evaluate)) { s.stage = 3; hot('evaluate'); step(heard, 'Worth fixing now'); s.col = RGB.ok; }
-      else if (s.stage === 3 && passed(was, s.u, ST.improve)) { s.stage = 4; hot('improve'); release++; showShipped(s.st, true); }
-      else if (s.stage === 4 && passed(was, s.u, ST.ship)) {
-        hot('ship'); showShipped(s.st, false); heard.classList.remove('is-on');
-        story = null; nextStory = t + 3.5 + Math.random() * 2.5;
-      }
+    if (mode === 'scrub') {
+      if (!story) tell();
+      const target = scrollP() * END;
+      story.rel += (target - story.rel) * Math.min(1, dt * 5);
+      if (target >= END && story.rel > END - 0.03) { finish(); mode = 'auto'; }
+    } else if (story) {
+      story.rel += 0.3 * dt;
+      if (story.rel >= END) finish();
     } else if (t > nextStory) tell();
+    if (story) { story.u = ST.collect + story.rel; showStage(story, stageAt(story.rel)); }
   };
 
   const frame = (now) => {
@@ -212,8 +228,8 @@
   };
 
   const render = () => { layout(); seed(); if (still) { for (let i = 0; i < 24; i++) spawnIn(); inflow.forEach((p) => { p.d = Math.random(); }); } draw(); };
-  showShipped(STORIES[STORIES.length - 1], false);
-  if (still) setHeard(STORIES[0], 'Worth fixing now');
+  showShipped(prevShip, false);
+  if (still) setHeard(STORIES[0], 'Worth fixing now'); else { tell(); }
   new ResizeObserver(render).observe(box);
   if (!still) new IntersectionObserver(([e]) => { on = e.isIntersecting; if (on && !raf) raf = requestAnimationFrame(frame); }).observe(box);
   document.fonts && document.fonts.ready.then(render);

@@ -234,6 +234,9 @@ html:not(.js) .horizon figure{position:static}
 .lv__shipped[data-tone="cy"] .lv__step{color:#7ee6f6}
 .lv__shipped .lv__msg{transition:opacity .6s}
 .loopviz.is-v .lv__msg{font-size:.875rem}
+.lv__note{display:none; margin:1.25rem auto 0; max-width:none; color:var(--ink-3); font-size:.875rem; text-align:center}
+.js .lv__note{display:block}
+.lv__note a{color:var(--ink-2)}
 .loopviz.is-v .lv__step,.loopviz.is-v .lv__ver{font-size:.75rem}
 @media (min-width:860px){
   .lv__st{grid-template-columns:repeat(3,minmax(0,1fr))}
@@ -449,6 +452,7 @@ html:not(.js) .horizon figure{position:static}
       <p class="lv__heard" aria-hidden="true"><span class="lv__tag"></span><span class="lv__msg"></span><span class="lv__step"></span></p>
       <p class="lv__shipped" aria-hidden="true"><span class="lv__ver"></span><span class="lv__msg"></span><span class="lv__step"></span></p>
     </div>
+    <p class="lv__note">The examples are real changes from <a href="https://github.com/MySpeedPuzzling/myspeedpuzzling.com">MySpeedPuzzling</a>, which is open source.</p>
   </section>
   <section class="sec wrap" id="talks" aria-labelledby="h-talks">
     <div class="head"><h2 id="h-talks">Talks</h2><p>A known voice in the Czech PHP, tech and AI community, best known for work on technical debt, and lately for Claude Code. 26 talks since 2017, each with an English write-up.</p></div>
@@ -856,6 +860,6 @@ html:not(.js) .horizon figure{position:static}
 })();
 </script>
 <script src="/assets/horizon.js?v=2" defer></script>
-<script src="/assets/loop.js?v=4" defer></script>
+<script src="/assets/loop.js?v=5" defer></script>
 </body>
 </html>
