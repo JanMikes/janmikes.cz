@@ -6,6 +6,7 @@
 <title>Symfony, DDD and CQRS without event sourcing · Jan Mikeš</title>
 <meta name="description" content="How I structure Symfony apps with DDD and CQRS: clear layers, a command bus, a Doctrine ORM write model, a plain SQL read model, and CI checks to keep it.">
 <link rel="canonical" href="https://janmikes.cz/slides/php-app-architecture-cqrs/">
+<meta name="robots" content="index, follow, max-image-preview:large, max-snippet:-1">
 <meta name="color-scheme" content="light dark">
 <meta name="theme-color" content="#ffffff" media="(prefers-color-scheme: light)">
 <meta name="theme-color" content="#0f1012" media="(prefers-color-scheme: dark)">
@@ -19,6 +20,7 @@
 <meta property="og:image" content="https://janmikes.cz/assets/talks/php-app-architecture-cqrs.jpg">
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="675">
+<meta property="og:image:alt" content="Title slide of “PHP app architecture: Symfony + DDD + CQRS, no event sourcing needed”">
 <meta property="og:locale" content="en_GB">
 <meta property="article:published_time" content="2022-09-08">
 <meta property="article:modified_time" content="2026-11-01">
@@ -27,8 +29,10 @@
 <meta name="twitter:title" content="Symfony, DDD and CQRS without event sourcing">
 <meta name="twitter:description" content="Clear layers, a command bus, a Doctrine write model and a plain SQL read model. CQRS in Symfony without event sourcing.">
 <meta name="twitter:image" content="https://janmikes.cz/assets/talks/php-app-architecture-cqrs.jpg">
+<meta name="twitter:image:alt" content="Title slide of “PHP app architecture: Symfony + DDD + CQRS, no event sourcing needed”">
 
 <link rel="icon" href="/favicon.svg" type="image/svg+xml">
+<link rel="icon" href="/favicon.ico" sizes="32x32">
 <link rel="apple-touch-icon" href="/apple-touch-icon.png">
 <link rel="preload" href="/assets/fonts/hanken-grotesk-latin.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="preload" href="/assets/fonts/jetbrains-mono-latin.woff2" as="font" type="font/woff2" crossorigin>
@@ -42,6 +46,7 @@
     <a class="crumb" href="/slides/">← <span class="name">Jan Mike<span class="hacek">š</span></span> · talks</a>
   </nav>
 
+  <main id="main">
   <article class="article title">
     <p class="meta"><time datetime="2022-09-08">8 September 2022</time> · Péhápkaři · Pardubice · given in Czech</p>
     <h1>PHP app architecture: Symfony + DDD + CQRS, no event sourcing needed</h1>
@@ -319,6 +324,7 @@
       <a href="/slides/">All talks</a>
     </p>
   </article>
+  </main>
 
 </div>
 
@@ -406,7 +412,10 @@
         "url": "https://janmikes.cz/"
       },
       "publisher": {
-        "@id": "https://janmikes.cz/#person"
+        "@type": "Person",
+        "@id": "https://janmikes.cz/#person",
+        "name": "Jan Mikeš",
+        "url": "https://janmikes.cz/"
       },
       "isPartOf": {
         "@type": "CollectionPage",

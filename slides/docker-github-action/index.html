@@ -6,6 +6,7 @@
 <title>GitHub Action in a Docker container: a quick start · Jan Mikeš</title>
 <meta name="description" content="How a Docker container GitHub Action works and how to build one in three steps: a small PHP tool, a Dockerfile and action.yml, then use it in a workflow.">
 <link rel="canonical" href="https://janmikes.cz/slides/docker-github-action/">
+<meta name="robots" content="index, follow, max-image-preview:large, max-snippet:-1">
 <meta name="color-scheme" content="light dark">
 <meta name="theme-color" content="#ffffff" media="(prefers-color-scheme: light)">
 <meta name="theme-color" content="#0f1012" media="(prefers-color-scheme: dark)">
@@ -19,6 +20,7 @@
 <meta property="og:image" content="https://janmikes.cz/assets/talks/docker-github-action.jpg">
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="675">
+<meta property="og:image:alt" content="Title slide of “Your own GitHub Action: a quick start”">
 <meta property="og:locale" content="en_GB">
 <meta property="article:published_time" content="2020-11-28">
 <meta property="article:modified_time" content="2026-11-01">
@@ -27,8 +29,10 @@
 <meta name="twitter:title" content="GitHub Action in a Docker container: a quick start">
 <meta name="twitter:description" content="Build a Docker container GitHub Action in three steps: a tool, a Dockerfile and action.yml.">
 <meta name="twitter:image" content="https://janmikes.cz/assets/talks/docker-github-action.jpg">
+<meta name="twitter:image:alt" content="Title slide of “Your own GitHub Action: a quick start”">
 
 <link rel="icon" href="/favicon.svg" type="image/svg+xml">
+<link rel="icon" href="/favicon.ico" sizes="32x32">
 <link rel="apple-touch-icon" href="/apple-touch-icon.png">
 <link rel="preload" href="/assets/fonts/hanken-grotesk-latin.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="preload" href="/assets/fonts/jetbrains-mono-latin.woff2" as="font" type="font/woff2" crossorigin>
@@ -42,6 +46,7 @@
     <a class="crumb" href="/slides/">← <span class="name">Jan Mike<span class="hacek">š</span></span> · talks</a>
   </nav>
 
+  <main id="main">
   <article class="article title">
     <p class="meta"><time datetime="2020-11-28">28 November 2020</time> · #posobota s02e05 · online · given in Czech</p>
     <h1>Your own GitHub Action: a quick start</h1>
@@ -210,6 +215,7 @@
       <a href="/slides/">All talks</a>
     </p>
   </article>
+  </main>
 
 </div>
 
@@ -295,7 +301,10 @@
         "url": "https://janmikes.cz/"
       },
       "publisher": {
-        "@id": "https://janmikes.cz/#person"
+        "@type": "Person",
+        "@id": "https://janmikes.cz/#person",
+        "name": "Jan Mikeš",
+        "url": "https://janmikes.cz/"
       },
       "isPartOf": {
         "@type": "CollectionPage",

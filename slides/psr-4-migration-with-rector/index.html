@@ -6,6 +6,7 @@
 <title>PSR-4 migration of a legacy PHP project with Rector · Jan Mikeš</title>
 <meta name="description" content="How we moved a large legacy PHP codebase from Nette RobotLoader to Composer PSR-4 autoloading with scripts and Rector, without blocking 100 commits a day.">
 <link rel="canonical" href="https://janmikes.cz/slides/psr-4-migration-with-rector/">
+<meta name="robots" content="index, follow, max-image-preview:large, max-snippet:-1">
 <meta name="color-scheme" content="light dark">
 <meta name="theme-color" content="#ffffff" media="(prefers-color-scheme: light)">
 <meta name="theme-color" content="#0f1012" media="(prefers-color-scheme: dark)">
@@ -19,6 +20,7 @@
 <meta property="og:image" content="https://janmikes.cz/assets/talks/psr-4-migration-with-rector.jpg">
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="675">
+<meta property="og:image:alt" content="Title slide of “Migrating a legacy PHP project to PSR-4 with scripts and Rector”">
 <meta property="og:locale" content="en_GB">
 <meta property="article:published_time" content="2019-05-18">
 <meta property="article:modified_time" content="2026-11-01">
@@ -27,8 +29,10 @@
 <meta name="twitter:title" content="PSR-4 migration of a legacy PHP project with Rector">
 <meta name="twitter:description" content="From Nette RobotLoader to Composer classmap to PSR-4: the plan, the scripts, the Rector config and the edge cases.">
 <meta name="twitter:image" content="https://janmikes.cz/assets/talks/psr-4-migration-with-rector.jpg">
+<meta name="twitter:image:alt" content="Title slide of “Migrating a legacy PHP project to PSR-4 with scripts and Rector”">
 
 <link rel="icon" href="/favicon.svg" type="image/svg+xml">
+<link rel="icon" href="/favicon.ico" sizes="32x32">
 <link rel="apple-touch-icon" href="/apple-touch-icon.png">
 <link rel="preload" href="/assets/fonts/hanken-grotesk-latin.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="preload" href="/assets/fonts/jetbrains-mono-latin.woff2" as="font" type="font/woff2" crossorigin>
@@ -42,6 +46,7 @@
     <a class="crumb" href="/slides/">← <span class="name">Jan Mike<span class="hacek">š</span></span> · talks</a>
   </nav>
 
+  <main id="main">
   <article class="article title">
     <p class="meta"><time datetime="2019-05-18">18 May 2019</time> · Jobs Dev 2019 · Prague · given in Czech</p>
     <h1>Migrating a legacy PHP project to PSR-4 with scripts and Rector</h1>
@@ -234,6 +239,7 @@
       <a href="/slides/">All talks</a>
     </p>
   </article>
+  </main>
 
 </div>
 
@@ -322,7 +328,10 @@
         "url": "https://janmikes.cz/"
       },
       "publisher": {
-        "@id": "https://janmikes.cz/#person"
+        "@type": "Person",
+        "@id": "https://janmikes.cz/#person",
+        "name": "Jan Mikeš",
+        "url": "https://janmikes.cz/"
       },
       "isPartOf": {
         "@type": "CollectionPage",
