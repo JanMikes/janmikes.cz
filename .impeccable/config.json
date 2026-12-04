@@ -19,6 +19,11 @@
         ],
         "createdAt": "2026-12-04T10:59:27.324Z",
         "reason": "agent decided: every flagged row/runner has padding-block 1-1.25rem (e.g. .table > div, .holds li, .runner); rendered detect at 390x844 and 1440x900 reports no cramped-padding, so the static scanner misses the padding"
+      },
+      {
+        "rule": "design-system-font",
+        "value": "sfmono-regular",
+        "createdAt": "2026-12-04T19:05:54.814Z"
       }
     ]
   }

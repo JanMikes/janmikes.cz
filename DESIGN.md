@@ -202,7 +202,7 @@ A night palette: one dark ground, a ramp of cool near-white inks, and a single t
 ### Named Rules
 **The Tighter-As-Larger Rule.** Tracking goes from 0 at body size to -0.02em for titles, -0.04em for headlines and -0.045 to -0.05em for display. Never positive tracking, never uppercase labels.
 
-**The One Family Rule.** Hanken Grotesk only for all interface text. No monospace in UI chrome, even for numbers: tabular figures do that job. Code samples shown as content (pre-highlighted blocks on talk pages) are the one exception.
+**The One Family Rule.** Hanken Grotesk only for all interface text. No monospace in UI chrome, even for numbers: tabular figures do that job. Code shown as content is the one exception: pre-highlighted blocks on talk pages, and the code, log and terminal panels inside the home page illustrations (the "How I work" layers and the after-launch data flow).
 
 ## Layout
 
