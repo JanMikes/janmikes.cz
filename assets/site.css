@@ -31,7 +31,7 @@
   --gutter:clamp(1.25rem,5vw,3rem);
   --measure:42rem;
   /* syntax highlighting, tuned for the dark code panel */
-  --hl-kw:#c4b5ff; --hl-str:#9be3a8; --hl-num:#7ee6f6; --hl-fn:#f5d58a; --hl-var:#f0a8d8; --hl-type:#7ee6f6; --hl-com:#6c7290; --hl-add:rgba(52,211,153,.14); --hl-del:rgba(244,123,107,.16);
+  --hl-kw:#c4b5ff; --hl-str:#9be3a8; --hl-num:#7ee6f6; --hl-fn:#f5d58a; --hl-var:#f0a8d8; --hl-type:#7ee6f6; --hl-com:#8d93b2; --hl-add:rgba(52,211,153,.14); --hl-del:rgba(244,123,107,.16);
 }
 
 *,*::before,*::after{box-sizing:border-box}
