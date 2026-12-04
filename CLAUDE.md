@@ -6,7 +6,7 @@ Static site, no build step. GitHub Pages deploys `master`; commit and push strai
 
 - Copy an existing talk page as the template (meta line with venue/date, JSON-LD `@graph`, "Related talks" block).
 - Slides go to `assets/talks/<slug>/NN.webp`, thumbnails to `assets/talks/<slug>.webp` (640×360) and `.jpg` (1200×675).
-- Also update `slides/index.html`, `sitemap.xml` (`lastmod` = today) and `llms.txt`.
+- Also update `slides/index.html`, `sitemap.xml` (`lastmod` = today), `llms.txt` and the talk count in the hero ("Or browse my N talks" in `index.html`).
 - Never publish secrets or customer data from slides: pixelate them.
 - Cloudflare caches `assets/site.css`: when you change it, bump `?v=N` on every page.
 - The same goes for the home page scripts (`assets/horizon.js`, `assets/loop.js`): bump their `?v=N` in `index.html` when you change them.
