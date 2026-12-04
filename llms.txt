@@ -33,7 +33,7 @@ Eight projects running in parallel: five he founded, three he is hired to archit
 
 ## Talks
 
-26 talks since 2017, most of them given in Czech. Each has an English write-up, plus slides and a recording where they exist. Full list: [All talks](https://janmikes.cz/slides/)
+26 talk write-ups since 2017 (most of the talks were given in Czech), each in English with slides and a recording where they exist, plus the latest talk as slides only. Full list: [All talks](https://janmikes.cz/slides/)
 
 Latest talk (slides only, no write-up yet):
 - [Building Modern APIs in PHP (2026 Edition)](https://techmeetup-conference-2026.janmikes.cz/): TechMeetup Conference, 20 November 2026. Our stack, why I love it, and what it cost me. Every line of code comes from the open-source MySpeedPuzzling codebase.
