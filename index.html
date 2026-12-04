@@ -940,7 +940,7 @@ main > .sec:first-child{padding-top:clamp(2rem,5vh,3.5rem)}
     const bb = box.getBoundingClientRect();
     const pins1 = layers.flatMap((l) => [...l.querySelectorAll('.pin')].map((p) => p.getBoundingClientRect()));
     const top1 = Math.min(...pins1.map((q) => q.top)), bot1 = Math.max(...pins1.map((q) => q.bottom));
-    const up = Math.max(0, Math.round(top1 - bb.top - 28)), give = up + Math.max(0, Math.round(bb.bottom - bot1 - 16));
+    const up = Math.max(0, Math.round((top1 - bb.top - 28) * 0.4)), give = up + Math.max(0, Math.round(bb.bottom - bot1 - 16));
     setVars(0); box.classList.add('is-live');
     applyLabels(states[0]); box.style.setProperty('--lo', '1');
     const tl = new ViewTimeline({ subject: box });
@@ -959,7 +959,7 @@ main > .sec:first-child{padding-top:clamp(2rem,5vh,3.5rem)}
     go(box, [{ opacity: 0.25 }, { opacity: 1 }], { pseudoElement: '::before' });
     [box.querySelector('.layers__scene'), box.querySelector('.layers__labels')].forEach((el) => go(el, [{ translate: '0 0' }, { translate: `0 ${-up}px` }]));
     go(box, [{ translate: '0 0' }, { translate: `0 ${-up}px` }], { pseudoElement: '::before' });
-    go(box, [{ marginBottom: '0px' }, { marginBottom: `${-give}px` }]);
+    go(box, [{ marginBottom: '0px' }, { marginBottom: `${-give}px` }], { easing: 'linear', rangeEnd: 'exit 100%' }); // spread over a long stretch, so the text below only drifts gently
     document.documentElement.style.overflowAnchor = 'none'; // the page gets shorter while scrolling: don't let the browser compensate
   };
   const join = (want) => {
