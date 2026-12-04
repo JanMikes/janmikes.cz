@@ -47,7 +47,7 @@
     // the products stand on the rim: it meets the bottom of the centre window
     const centre = box.querySelector('.w-c a');
     const stand = centre ? centre.getBoundingClientRect().bottom - r.top - 6 : Infinity;
-    const base = Math.max(H * 0.3, Math.min(stand, capTop - 30 - drop));
+    const base = Math.max(H * 0.3, Math.min(stand, capTop - 50 - drop));
     const peak = Math.min(base - 16, 420);
     // Narrow screens: one column per week keeps the lines crisp.
     const bins = W < 640 ? weekly() : days.map((x, i) => ({ c: x.c, from: i, to: i }));
@@ -103,15 +103,15 @@
     c.save();
     c.beginPath(); c.arc(cx, cy, R, 0, Math.PI * 2); c.clip();
     const body = c.createLinearGradient(0, base, 0, H);
-    body.addColorStop(0, '#121a3d'); body.addColorStop(0.6, '#0a0e24'); body.addColorStop(1, '#05060f');
+    body.addColorStop(0, '#141d46'); body.addColorStop(0.85, '#0b1030'); body.addColorStop(1, '#05060f');
     c.fillStyle = body; c.fillRect(0, base - 2, W, H);
     c.strokeStyle = 'rgba(120,140,255,.16)'; c.lineWidth = 1;
     for (let k = 1; k < 7; k++) { c.beginPath(); c.arc(cx, cy, R - k * k * 7, Math.PI * 1.1, Math.PI * 1.9); c.stroke(); }
     for (let k = -12; k <= 12; k++) { const a = -Math.PI / 2 + k * 0.035; c.beginPath(); c.moveTo(cx + Math.cos(a) * R, cy + Math.sin(a) * R); c.lineTo(cx + Math.cos(a) * (R * 0.6), cy + Math.sin(a) * (R * 0.6)); c.stroke(); }
     // light just under the rim, so the surface reads as a lit planet
-    const glow = c.createLinearGradient(0, base, 0, base + 280);
+    const glow = c.createLinearGradient(0, base, 0, base + 440);
     glow.addColorStop(0, 'rgba(34,211,238,.26)'); glow.addColorStop(0.4, 'rgba(124,92,255,.14)'); glow.addColorStop(1, 'rgba(124,92,255,0)');
-    c.fillStyle = glow; c.fillRect(0, base - 2, W, 300);
+    c.fillStyle = glow; c.fillRect(0, base - 2, W, 460);
     c.restore();
     // rim light
     c.lineWidth = 2;
