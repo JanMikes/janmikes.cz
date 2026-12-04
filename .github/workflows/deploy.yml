@@ -38,6 +38,8 @@ jobs:
         run: |
           mkdir _site
           cp -r index.html slides assets favicon.svg favicon.ico apple-touch-icon.png robots.txt llms.txt sitemap.xml CNAME _site/
+          # Markdown (README, CLAUDE.md, PRODUCT.md, notes) is repo-only, never served.
+          find _site -name '*.md' -delete
 
       - name: Stamp sitemap dates
         # Home changes daily (activity band); every other page is dated by its file's last commit.

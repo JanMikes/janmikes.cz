@@ -1,0 +1,50 @@
+# Product
+
+<!-- impeccable:product-schema 1 -->
+
+## Platform
+
+web
+
+## Users
+- **Primary:** business contacts who click the link in Jan's email signature: founders, investors, potential clients and partners. Many are not technical. They have about 30 seconds and want to know who Jan is and whether he is credible.
+- **Secondary:** developers, meetup organisers and people from the tech community looking for Jan's talks, slides and write-ups (`/slides/`).
+
+## Product Purpose
+A personal site for Jan Mikeš, a tech founder and software architect in Ostrava who has built for the web for over twenty years. It works if a visitor trusts him after a short look and knows how to reach him (email, phone, LinkedIn, GitHub). It also keeps an archive of his talks with an English write-up for each.
+
+## Positioning
+A builder who ships products end to end, from the database migration to the pricing page, and is most useful on legacy code. It is backed by verifiable work: products he built and runs (MySpeedPuzzling is open source, past 12,500 users), a live GitHub activity band, and 26 talks since 2017.
+
+## Operating Context
+- The main way in is the link in Jan's email signature. Visitors often arrive on a phone.
+- The talks section is reached from search, from AI answer engines (`llms.txt`) and from links shared after meetups.
+- Jan reviews changes on the live production site after pushing to `master`.
+
+## Capabilities and Constraints
+- Hand-written static HTML with no framework and no build step. Deployed to GitHub Pages by GitHub Actions on every push to `master` and once a day, behind Cloudflare.
+- No tracking, no cookies and no third-party requests. Fonts are self-hosted.
+- JavaScript is optional enhancement only (`assets/glass.js`, `assets/year.js`). The page must work without it.
+- The daily deploy regenerates the activity band between `<!-- activity:start/end -->` markers. Keep those markers.
+- Cloudflare caches `assets/site.css`, so bump `?v=N` on every page when it changes.
+- Code blocks in talk pages are pre-highlighted with Pygments (`tools/highlight.py`), with no JS.
+- Mobile-first is required.
+
+## Brand Commitments
+- Name: Jan Mikeš. Domain janmikes.cz. Favicon: a "J" with an accent háček.
+- Voice: plain wording that a non-technical founder or investor understands, with no walls of jargon, even when the visuals are technical.
+- The portrait photo is personal and may not be reused elsewhere.
+
+## Evidence on Hand
+- Products: MySpeedPuzzling (myspeedpuzzling.com, open source), SorticAI, VMCorp, AUTiX, Sendvery, wboost, Fajnesklady. It is not confirmed whether all of them may be called companies Jan founded, so don't claim that.
+- 26 talks with write-ups, slides and thumbnails (`slides/`, `assets/talks/`).
+- Training at Salesforce and Oracle in San Francisco and at Google in Palo Alto.
+- GitHub activity data (`tools/activity.py`). Some figures shown on the home page are hard-coded and can go stale.
+- No testimonials, client logos or case-study numbers exist. Never invent them.
+
+## Product Principles
+1. Earn trust within about 30 seconds: who he is, what he builds and how to reach him.
+2. Prove with real, checkable work (products, code, talks, activity) instead of claims.
+3. A technical look with plain words: impressive to engineers, readable for everyone.
+4. Fast, private and dependency-free: no trackers and no third parties. It works without JS.
+5. Mobile first, because the email-signature click often happens on a phone.
