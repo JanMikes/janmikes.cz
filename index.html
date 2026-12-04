@@ -14,7 +14,7 @@
 <meta property="og:type" content="profile">
 <meta property="og:site_name" content="janmikes.cz">
 <meta property="og:title" content="Jan Mikeš · Tech founder &amp; software architect">
-<meta property="og:description" content="Tech founder and software architect from Ostrava. Over 20 years building products end to end: legacy code, fast delivery, self-hosted infrastructure and AI agents.">
+<meta property="og:description" content="Tech founder and software architect from Ostrava. I build startups and the software behind them, and take on the hard problems others won&rsquo;t.">
 <meta property="og:url" content="https://janmikes.cz/">
 <meta property="og:image" content="https://janmikes.cz/assets/og.jpg">
 <meta property="og:image:type" content="image/jpeg">
@@ -26,7 +26,7 @@
 <meta property="profile:last_name" content="Mikeš">
 <meta name="twitter:card" content="summary_large_image">
 <meta name="twitter:title" content="Jan Mikeš · Tech founder &amp; software architect">
-<meta name="twitter:description" content="Tech founder and software architect from Ostrava. Over 20 years building products end to end: legacy code, fast delivery, self-hosted infrastructure and AI agents.">
+<meta name="twitter:description" content="Tech founder and software architect from Ostrava. I build startups and the software behind them, and take on the hard problems others won&rsquo;t.">
 <meta name="twitter:image" content="https://janmikes.cz/assets/og.jpg">
 <meta name="twitter:image:alt" content="Jan Mikeš, tech founder and software architect">
 
@@ -104,6 +104,7 @@ h1,h2,h3{text-wrap:balance}
 .hero__art .stage{position:absolute; left:0; right:0; bottom:-2.5rem; padding:0}
 .hero__art .w-c{width:clamp(12rem,19vw,17.5rem); margin-bottom:1.25rem}
 .hero__art .w-s{width:clamp(8.5rem,13vw,12rem); margin-bottom:0}
+@media (min-width:760px) and (max-width:999px){ .hero__art{height:clamp(20rem,42vh,26rem)} .hero__me{top:-1rem} }
 @media (min-width:1000px){
   .hero__grid{grid-template-columns:minmax(0,1.1fr) minmax(0,1fr); gap:2rem}
   .hero__in{text-align:left}
@@ -177,7 +178,7 @@ html:not(.js) .horizon figure{position:static}
 .after{display:flex; flex-wrap:wrap; gap:1rem 1.5rem; align-items:center; margin-top:1.75rem; color:var(--ink-2)}
 
 /* Ventures */
-.list{margin-top:2.5rem; border-top:1px solid var(--line)}
+.list{margin-top:2.5rem}
 .list > div{display:grid; grid-template-columns:minmax(0,1fr) auto; gap:.35rem 1rem; align-items:start; padding:1.25rem 1.25rem; border-bottom:1px solid var(--line)}
 .v-name{font-size:1.25rem; line-height:1.6rem; font-weight:700; letter-spacing:-.02em}
 .v-name a{text-decoration:none}
@@ -195,7 +196,7 @@ html:not(.js) .horizon figure{position:static}
   .v-site{text-align:right}
 }
 
-.list > .feat{margin-block:.5rem; padding-block:1.5rem; border:1px solid rgba(124,92,255,.4); border-radius:16px; background:linear-gradient(180deg,rgba(124,92,255,.12),rgba(34,211,238,.03))}
+.list > .feat{margin-block:0 .5rem; padding-block:1.5rem; border:1px solid rgba(124,92,255,.4); border-radius:16px; background:linear-gradient(180deg,rgba(124,92,255,.12),rgba(34,211,238,.03))}
 .feat .v-name{font-size:1.25rem}
 .also{margin-top:1.5rem; color:var(--ink-2)}
 .loop .head{max-width:40rem}
@@ -205,13 +206,15 @@ html:not(.js) .horizon figure{position:static}
 .lv__st li{border-top:1px solid var(--line-2); padding-top:.75rem}
 .lv__st b{display:block; font-size:1.0625rem; font-weight:700; line-height:1.25; letter-spacing:-.02em}
 .lv__st span{display:block; margin-top:.3rem; color:var(--ink-2); font-size:.875rem; line-height:1.5}
-.loopviz.is-on{width:100vw; margin:1rem 0 0 calc(50% - 50vw)}
+.loopviz.is-on{width:100vw; margin:2.5rem 0 0 calc(50% - 50vw)}
 .loopviz.is-on canvas{display:block; position:absolute; inset:0; width:100%; height:100%}
 .loopviz.is-on .lv__st{display:block}
 .loopviz.is-on .lv__st li{position:absolute; width:11rem; border:0; padding:0; transition:opacity .8s}
 .loopviz.is-on .lv__st b{transition:color .8s}
 .loopviz.is-on .lv__st li.is-hot b{animation:lv-hot 2.4s ease-out}
 @keyframes lv-hot{0%,30%{color:#7ee6f6}100%{color:var(--ink)}}
+@keyframes lv-hot-vi{0%,30%{color:#b3a6ff}100%{color:var(--ink)}}
+.loopviz.is-on :is([data-st=collect],[data-st=monitor],[data-st=alert],[data-st=evaluate]).is-hot b{animation-name:lv-hot-vi}
 .lv__st [data-pos="t"]{transform:translate(-50%,calc(-100% - 1rem)); text-align:center}
 .lv__st [data-pos="b"]{transform:translate(-50%,1rem); text-align:center}
 .lv__st [data-pos="l"]{transform:translate(calc(-100% - 1.1rem),-50%); text-align:right}
@@ -222,16 +225,13 @@ html:not(.js) .horizon figure{position:static}
 .lv__heard{opacity:0; transition:opacity .8s}
 .lv__heard.is-on{opacity:1}
 .lv__tag{display:inline-block; padding:.1rem .55rem; border-radius:999px; font-size:.75rem; font-weight:600; color:#cdd1e0; background:rgba(255,255,255,.08); transition:color .6s,background-color .6s}
-[data-tone="err"] .lv__tag{color:#fca5a5; background:rgba(248,113,113,.14)}
-[data-tone="warn"] .lv__tag{color:#fcd34d; background:rgba(251,191,36,.13)}
-[data-tone="vi"] .lv__tag{color:#b3a6ff; background:rgba(124,92,255,.18)}
-[data-tone="cy"] .lv__tag{color:#7ee6f6; background:rgba(34,211,238,.13)}
+.lv__heard .lv__tag{color:#b3a6ff; background:rgba(124,92,255,.18)}
 .lv__msg{display:block; margin-top:.5rem; font-size:clamp(.9375rem,1.5vw,1.3rem); font-weight:700; line-height:1.3; letter-spacing:-.02em; text-wrap:balance}
 .lv__step{display:block; margin-top:.35rem; color:var(--ink-3); font-size:.8125rem}
 .lv__ver{display:block; color:var(--ink-2); font-size:.8125rem; font-weight:600}
 .lv__shipped .lv__step{transition:color .6s}
-.lv__shipped[data-tone="ok"] .lv__step{color:#86efac}
-.lv__shipped[data-tone="cy"] .lv__step{color:#7ee6f6}
+.lv__shipped[data-tone="ok"] .lv__step{color:#7ee6f6}
+.lv__shipped[data-tone="cy"] .lv__step{color:var(--ink-2)}
 .lv__shipped .lv__msg{transition:opacity .6s}
 .loopviz.is-v .lv__msg{font-size:.875rem}
 .lv__note{display:none; margin:1.25rem auto 0; max-width:none; color:var(--ink-3); font-size:.875rem; text-align:center}
@@ -249,7 +249,6 @@ html:not(.js) .horizon figure{position:static}
 .valley p + p{color:var(--ink-2); max-width:var(--measure)}
 /* About + habits */
 .how{position:relative; isolation:isolate}
-.how::before{content:""; position:absolute; z-index:-2; right:-10vw; top:-2rem; width:min(60vw,46rem); aspect-ratio:1; background:radial-gradient(closest-side,rgba(124,92,255,.22),rgba(34,211,238,.06) 60%,transparent)}
 .layers{display:none}
 .js .layers{display:block; pointer-events:none}
 .layers__box{--k:.45; --g:150px; --lo:1; --e:0; position:relative; width:100%; max-width:36rem; height:calc(760px * var(--k)); margin-inline:auto}
@@ -266,7 +265,7 @@ html:not(.js) .horizon figure{position:static}
 .layers__labels{position:absolute; inset:0}
 .layers__labels .lab:not(.lab--product){opacity:var(--lo)}
 .layers__box::before{content:""; position:absolute; left:-5%; right:20%; top:30%; bottom:-5%; z-index:-1; opacity:calc(.25 + .75 * var(--e)); background:radial-gradient(closest-side,rgba(124,92,255,.45),rgba(34,211,238,.12) 55%,transparent); filter:blur(8px); pointer-events:none}
-.lab--product b::before{content:""; display:inline-block; width:0; height:.5rem; margin-right:0; vertical-align:.1em; border-radius:50%; background:#4ade80; opacity:0; transition:opacity .4s,width .3s,margin .3s}
+.lab--product b::before{content:""; display:inline-block; width:0; height:.5rem; margin-right:0; vertical-align:.1em; border-radius:50%; background:var(--cyan); opacity:0; transition:opacity .4s,width .3s,margin .3s}
 .is-live .lab--product b::before{width:.5rem; margin-right:.45rem; opacity:1}
 .lab{position:absolute; left:var(--lx,100%); top:var(--ly,0); display:flex; align-items:center; translate:0 -50%; white-space:nowrap; color:var(--violet-ink); font:600 1rem/1.15 var(--sans)}
 .lab > i{position:absolute; right:calc(100% + .5rem); top:50%; width:var(--lw,0); border-top:1px dashed currentColor; opacity:.55}
@@ -287,7 +286,8 @@ html:not(.js) .horizon figure{position:static}
   .how > .head{grid-column:1; grid-row:1}
   .how > .about{grid-column:1; grid-row:2}
   .how > .layers{grid-column:2; grid-row:1 / span 2}
-  .how > .valley{grid-column:1 / -1}
+  .how > .valley{grid-column:1 / -1; grid-template-columns:minmax(0,1.15fr) minmax(0,1fr); column-gap:clamp(2rem,4vw,4rem); align-items:end}
+  .how > .valley p{max-width:none}
   .layers__sticky{position:sticky; top:max(4rem,calc(50vh - 15rem))}
 }
 
@@ -301,7 +301,6 @@ html:not(.js) .horizon figure{position:static}
 .trained b{color:var(--ink-2); font-weight:600}
 @media (max-width:859px){
   .layers{margin-top:2.5rem}
-  .how::before{right:auto; left:50%; translate:-50% 0; width:min(110vw,34rem)}
 }
 
 /* Figures */
@@ -348,7 +347,7 @@ html:not(.js) .horizon figure{position:static}
   <div class="hero__in">
     <a class="pill pill--news" href="https://techmeetup-conference-2026.janmikes.cz/" data-until="2026-11-27" hidden>New talk: <b>Building Modern APIs in PHP</b></a>
     <h1>I build startups and <span class="nb">the software</span> behind&nbsp;them.</h1>
-    <p class="sub">Tech founder and software architect. 20+ years of building apps, hundreds of them shipped, trained in Silicon Valley at Salesforce, Oracle and Google.</p>
+    <p class="sub">Tech founder and software architect. 20+ years and hundreds of web apps built, plus a Silicon Valley founder programme at Salesforce, Oracle and Google.</p>
     <p class="cta"><a class="btn btn--white" href="#contact">Get in touch</a><a class="btn btn--ghost" href="#projects">See projects</a></p>
   </div>
   <div class="hero__art">
@@ -369,12 +368,12 @@ html:not(.js) .horizon figure{position:static}
 
 <main id="main">
   <section class="sec wrap" id="work-with-me" aria-labelledby="h-work">
-    <div class="head"><h2 id="h-work">Got a problem nobody wants to&nbsp;touch?</h2><p>That&rsquo;s the work I&nbsp;like. I&nbsp;take on the problems others can&rsquo;t solve or don&rsquo;t want to, and I&nbsp;skip the routine ones. I&rsquo;m a founder, not looking for a job; companies hire me on contract through VMCorp, my own company.</p></div>
+    <div class="head"><h2 id="h-work">Got a problem nobody wants to&nbsp;touch?</h2><p>That&rsquo;s the work I&nbsp;like: the hard problems others can&rsquo;t solve or don&rsquo;t want to take on. I&nbsp;speak both business and tech, so you can explain the problem in plain words. I&rsquo;m a founder, not looking for a job; companies hire me on contract through VMCorp, my own company.</p></div>
     <div class="panels">
-      <div class="panel"><h3>Architecture and technical leadership</h3><p>I design how a product is built and lead the team that builds it, as your architect or head of development on contract.</p><small>Architecture, technical decisions, team leadership</small></div>
-      <div class="panel"><h3>Rescue a legacy codebase</h3><p>Your product works but every change is slow and risky. I pay down the technical debt and make it safe to change again, without a rewrite.</p><small>Upgrades, refactoring, automated checks, gradual migration</small></div>
-      <div class="panel"><h3>Automate delivery and infrastructure</h3><p>Every change is tested and live in minutes, on infrastructure you own, with AI agents doing real engineering work under supervision.</p><small>CI/CD, containers, self-hosted infrastructure, Claude Code</small></div>
-      <div class="panel"><h3>Build a product or an AI application</h3><p>End to end, from the first database table to the pricing page, launched and running in production, on the web and on phones.</p><small>Backend, AI applications, apps, hosting, launch</small></div>
+      <div class="panel"><h3>You need a technical lead</h3><p>I design how a product is built and lead the team that builds it, as your architect or head of development on contract.</p><small>Architecture, technical decisions, team leadership</small></div>
+      <div class="panel"><h3>Your software got too old to change</h3><p>Your product works but every change is slow and risky. I pay down the technical debt and make it safe to change again, without a rewrite.</p><small>Upgrades, refactoring, automated checks, gradual migration</small></div>
+      <div class="panel"><h3>Releases are slow and manual</h3><p>Every change is tested and live in minutes, on infrastructure you own, with AI agents doing real engineering work under supervision.</p><small>CI/CD, containers, self-hosted infrastructure, Claude Code</small></div>
+      <div class="panel"><h3>You have an idea to build</h3><p>End to end, from the first database table to the pricing page, launched and running in production, on the web and on phones.</p><small>Backend, AI applications, apps, hosting, launch</small></div>
     </div>
     <p class="after"><a class="btn btn--white" href="mailto:j.mikes@me.com?subject=Project">Email me the problem</a><span>Tell me what&rsquo;s stuck. In English or Czech.</span></p>
   </section>
@@ -396,7 +395,7 @@ html:not(.js) .horizon figure{position:static}
 
   <section class="sec wrap how" aria-labelledby="h-how">
     <svg width="0" height="0" style="position:absolute" aria-hidden="true" focusable="false"><filter id="brand-tone" color-interpolation-filters="sRGB"><feColorMatrix type="saturate" values="0"/><feComponentTransfer><feFuncR type="table" tableValues="0.02 0.20 0.74"/><feFuncG type="table" tableValues="0.024 0.23 0.88"/><feFuncB type="table" tableValues="0.06 0.48 0.98"/></feComponentTransfer></filter></svg>
-    <div class="head"><h2 id="h-how">How I work</h2><p>Whether the project is mine or yours.</p></div>
+    <div class="head"><h2 id="h-how">How I work</h2><p>Every product goes the same way, mine or a client&rsquo;s: find a real need, check that people want it, ship a small tested first version, then grow it with real users.</p></div>
     <div class="layers" role="img" aria-label="How a startup is built: an idea, validation with real users, a tested first version, and the live product, MySpeedPuzzling">
       <div class="layers__sticky"><div class="layers__box"><div class="layers__scene"><div class="layers__stack">
         <div class="ly ly--idea" style="--i:0"><i class="pin" style="left:0;top:0"></i><i class="pin" style="right:0;top:0"></i><i class="pin" style="left:0;bottom:0"></i><i class="pin" style="right:0;bottom:0"></i><div class="ly__face">
@@ -438,12 +437,12 @@ html:not(.js) .horizon figure{position:static}
   </section>
 
   <section class="sec wrap loop" aria-labelledby="h-loop">
-    <div class="head"><h2 id="h-loop">Launch is where the real work&nbsp;starts.</h2><p>A live product is never finished. I collect feedback and data, watch for problems, decide what matters and ship the next improvement, then go round again. Running and automating that loop is my second superpower.</p></div>
+    <div class="head"><h2 id="h-loop">Launch is where the real work&nbsp;starts.</h2><p>A live product is never finished. I collect feedback and data, watch for problems, decide what matters and ship the next improvement, then go round again. Running and automating that loop is my second superpower, after speaking both business and&nbsp;tech.</p></div>
     <div class="loopviz">
       <canvas aria-hidden="true"></canvas>
       <ol class="lv__st">
-        <li data-st="ship"><b>Ship</b><span>CI/CD, automated tests, safe rollbacks, scaling.</span></li>
-        <li data-st="collect"><b>Collect</b><span>User feedback, analytics, logs and traces.</span></li>
+        <li data-st="ship"><b>Ship</b><span>Checked automatically, live in minutes, easy to undo.</span></li>
+        <li data-st="collect"><b>Collect</b><span>What users say, what they do, what breaks.</span></li>
         <li data-st="monitor"><b>Monitor</b><span>Errors, speed, uptime, revenue.</span></li>
         <li data-st="alert"><b>Alert</b><span>Problems reach me before users report them.</span></li>
         <li data-st="evaluate"><b>Evaluate</b><span>Decide what matters, with data, not guesses.</span></li>
@@ -459,7 +458,7 @@ html:not(.js) .horizon figure{position:static}
     <div class="talks">
       <a href="https://techmeetup-conference-2026.janmikes.cz/"><img src="/assets/talks/techmeetup-conference-2026.webp" alt="" loading="lazy" decoding="async" width="640" height="360"><time datetime="2026-11-20">Nov 2026</time><b>Building Modern APIs in PHP (2026 Edition)</b><span>TechMeetup Conference</span></a>
       <a href="/slides/clean-context/"><img src="/assets/talks/techmeetup-43-1.webp" alt="" loading="lazy" decoding="async" width="640" height="360"><time datetime="2026-09-09">Sep 2026</time><b>Clean context: running Claude Code for days</b><span>Tech Meetup #43</span></a>
-      <a href="/slides/devs-will-have-nothing-to-eat/"><img src="/assets/talks/techmeetup-43-2.webp" alt="" loading="lazy" decoding="async" width="640" height="360"><time datetime="2026-09-09">Sep 2026</time><b lang="cs">A vývojáři nebudou mít co žrát</b><span>Tech Meetup #43 · in Czech</span></a>
+      <a href="/slides/devs-will-have-nothing-to-eat/"><img src="/assets/talks/techmeetup-43-2.webp" alt="" loading="lazy" decoding="async" width="640" height="360"><time datetime="2026-09-09">Sep 2026</time><b lang="cs">A vývojáři nebudou mít co žrát</b><span>&ldquo;And developers will have nothing to eat&rdquo; · Tech Meetup #43 · in Czech</span></a>
     </div>
     <p class="talks-foot"><span>Available for meetups and conferences, in English or Czech. <a href="#contact">Invite me to speak</a>.</span><a class="btn btn--ghost" href="/slides/">See all 26 talks</a></p>
   </section>
@@ -814,7 +813,7 @@ html:not(.js) .horizon figure{position:static}
   const still = matchMedia('(prefers-reduced-motion: reduce)').matches;
   const layers = [...box.querySelectorAll('.ly')];
   const labs = [...box.querySelectorAll('.lab')];
-  const G = 150, LW = 150, ease = (t) => t * t * (3 - 2 * t);
+  const G = 150, LW = 170, ease = (t) => t * t * (3 - 2 * t);
   let on = false, raf = 0;
   // fit the stack so the label column always has room beside it
   const fit = () => {
@@ -825,7 +824,7 @@ html:not(.js) .horizon figure{position:static}
   const place = () => {
     const b = box.getBoundingClientRect();
     const corners = layers.map((l) => [...l.querySelectorAll('.pin')].map((p) => p.getBoundingClientRect()).reduce((a, r) => (r.left > a.left ? r : a)));
-    const lx = Math.max(...corners.map((r) => r.left)) - b.left + 22;
+    const lx = Math.max(...corners.map((r) => r.left)) - b.left + 44;
     // keep labels at least one label apart while the layers close in (product first, top down)
     const ys = corners.map((r) => r.top - b.top);
     for (let n = ys.length - 2; n >= 0; n--) ys[n] = Math.max(ys[n], ys[n + 1] + 40);
@@ -842,13 +841,13 @@ html:not(.js) .horizon figure{position:static}
       const r = col.getBoundingClientRect(), vh = innerHeight;
       // beside the text (desktop) the stack is sticky; stacked on phones it joins while it crosses the screen
       const sticky = r.height > box.offsetHeight * 1.2;
-      const start = sticky ? vh * 0.6 : vh * 0.7;
-      const span = sticky ? r.height - box.offsetHeight + vh * 0.6 : vh * 0.8;
+      const start = sticky ? vh * 0.5 : vh * 0.7;
+      const span = sticky ? Math.max(vh * 0.5, start + r.height - box.offsetHeight - vh * 0.1) : vh * 0.8; // sticky: finish as the stack is about to scroll away
       const e = ease(Math.min(1, Math.max(0, (start - r.top) / span)));
       box.style.setProperty('--g', (16 + (G - 16) * (1 - e)).toFixed(1) + 'px');
       box.style.setProperty('--e', e.toFixed(3));
       box.classList.toggle('is-live', e > 0.92);
-      box.style.setProperty('--lo', Math.max(0, 1 - Math.max(0, e - 0.15) / 0.3).toFixed(2));
+      box.style.setProperty('--lo', Math.max(0, 1 - Math.max(0, e - 0.45) / 0.35).toFixed(2));
     }
     place();
   };
@@ -860,6 +859,6 @@ html:not(.js) .horizon figure{position:static}
 })();
 </script>
 <script src="/assets/horizon.js?v=2" defer></script>
-<script src="/assets/loop.js?v=5" defer></script>
+<script src="/assets/loop.js?v=6" defer></script>
 </body>
 </html>

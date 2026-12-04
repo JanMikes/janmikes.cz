@@ -20,19 +20,22 @@
   const $ = (el, s) => el.querySelector(s);
 
   // real changes from MySpeedPuzzling's public history (github.com/MySpeedPuzzling/myspeedpuzzling.com)
+  // [tag, heard, shipped, the steps on the way], all real
+  const FB = ['Sent in by puzzlers', 'Asked for again and again', 'Flagged to me', 'Worth building now'];
+  const ERR = ['Caught in the error log', 'Seen on the dashboards', 'Alert sent', 'Worth fixing now'];
+  const SLOW = ['Measured on every visit', 'Seen on the dashboards', 'Flagged to me', 'Worth fixing now'];
   const STORIES = [
-    ['Feedback', 'warn', 'Puzzlers ask to filter puzzles by brand', 'Searchable brand filter, with logos'],
-    ['Error', 'err', 'Replying “gone” to a swap request fails', 'Swap replies fixed'],
-    ['Slow page', 'vi', 'Result pages wait on the database', 'Their queries 4–6× faster'],
-    ['Error', 'err', 'iPhone app: blank home after sign-out', 'Fixed in the next app build'],
-    ['Slow builds', 'cy', 'App builds are slow and flaky', 'Faster, more reliable builds'],
+    ['Feedback', 'Puzzlers ask to filter puzzles by brand', 'Searchable brand filter, with logos', FB],
+    ['Error', 'Error when answering a puzzle swap request', 'Swap replies work again', ERR],
+    ['Slow page', 'Slow database queries on result pages', 'Those queries now 4–6× faster', SLOW],
+    ['Error', 'iPhone app: blank screen after signing out', 'Fixed in the next app update', ERR],
+    ['Slow builds', 'New app versions take too long to build', 'App updates build faster and more reliably', SLOW],
   ];
   let si = 0, prevShip = STORIES[STORIES.length - 1], mode = 'scrub';
   // the example's path: offsets of each station from Collect, in travel order
   const KEYS = ['collect', 'monitor', 'alert', 'evaluate', 'improve', 'ship'];
   const OFF = [0, Math.PI / 2, (3 * Math.PI) / 4, Math.PI, (3 * Math.PI) / 2, (7 * Math.PI) / 4], END = OFF[5];
-  const STEPS = ['Collected', 'Spotted on the dashboards', 'Alert sent', 'Worth fixing now'];
-
+  
   box.classList.add('is-on');
   let W = 0, H = 0, dpr = 1, A = 0, K = 1.25, V = false, cx = 0, cy = 0, t = 0, last = 0, raf = 0, on = false, fdt = 0;
   let parts = [], inflow = [], streams = [], story = null, nextStory = 2.5;
@@ -46,8 +49,8 @@
 
   // ---------- readouts inside the lobes
   const setHeard = (st, stepText) => {
-    $(heard, '.lv__tag').textContent = st[0]; heard.dataset.tone = st[1];
-    $(heard, '.lv__msg').textContent = st[2];
+    $(heard, '.lv__tag').textContent = st[0];
+    $(heard, '.lv__msg').textContent = st[1];
     $(heard, '.lv__step').textContent = stepText;
     heard.classList.add('is-on');
   };
@@ -55,7 +58,7 @@
   const hot = (k) => { glow[k] = 1; const e = labs[k]; e.classList.remove('is-hot'); void e.offsetWidth; e.classList.add('is-hot'); };
   const showShipped = (st, building) => {
     $(shipped, '.lv__ver').textContent = 'MySpeedPuzzling';
-    $(shipped, '.lv__msg').textContent = st[3];
+    $(shipped, '.lv__msg').textContent = st[2];
     step(shipped, building ? 'Building and testing' : 'Live for every user', building ? 'cy' : 'ok');
     shipped.classList.toggle('is-live', !building);
   };
@@ -66,7 +69,7 @@
     W = r.width; dpr = Math.min(2, devicePixelRatio || 1);
     const sec = box.parentElement, cs = getComputedStyle(sec);
     const col = sec.clientWidth - parseFloat(cs.paddingLeft) - parseFloat(cs.paddingRight), edge = Math.max(16, (W - col) / 2);
-    V = W < 720; K = V ? 1.05 : 1.25;
+    V = W < 900; K = V ? 1.05 : 1.25;
     box.classList.toggle('is-v', V);
     const off = 16;
     const lh = (ks) => Math.max(...ks.map((k) => labs[k].offsetHeight));
@@ -104,14 +107,14 @@
   };
 
   // ---------- particles
-  const KINDS = [[RGB.cy, 0.4], [RGB.vi, 0.26], [RGB.ink, 0.22], [RGB.warn, 0.08], [RGB.ok, 0.04]];
+  const KINDS = [[RGB.cy, 0.45], [RGB.vi, 0.33], [RGB.ink, 0.22]];
   const pickColor = () => { let r = Math.random(); for (const [col, p] of KINDS) { if ((r -= p) < 0) return col; } return RGB.cy; };
   const seed = () => {
     parts = []; inflow = [];
     const n = V ? 38 : 70;
     for (let i = 0; i < n; i++) parts.push({ u: Math.random() * TAU, v: 0.12 + Math.random() * 0.06, s: 0.94 + Math.random() * 0.12, col: pickColor(), r: 0.8 + Math.random() * 1, len: 0.05 + Math.random() * 0.06 });
   };
-  const IN = [[RGB.ink, 0.4], [RGB.vi, 0.3], [RGB.warn, 0.2], [RGB.err, 0.1]];
+  const IN = [[RGB.ink, 0.5], [RGB.vi, 0.5]];
   const spawnIn = () => {
     let r = Math.random(), col = RGB.ink; for (const [cc, p] of IN) { if ((r -= p) < 0) { col = cc; break; } }
     inflow.push({ s: streams[Math.floor(Math.random() * streams.length)], d: 0, v: 0.16 + Math.random() * 0.1, col });
@@ -123,8 +126,8 @@
     if (k === sx.stage) return;
     if (k > sx.stage) for (let i = Math.max(0, sx.stage + 1); i <= k; i++) hot(KEYS[i]);
     sx.stage = k;
-    sx.col = k >= 3 ? RGB.ok : RGB[sx.st[1]];
-    if (k <= 4) setHeard(sx.st, STEPS[Math.min(k, 3)]); else heard.classList.remove('is-on');
+    sx.col = k >= 3 ? RGB.cy : RGB.vi;
+    if (k <= 4) setHeard(sx.st, sx.st[3][Math.min(k, 3)]); else heard.classList.remove('is-on');
     if (k >= 4) showShipped(sx.st, k === 4); else showShipped(prevShip, false);
   };
   const stageAt = (rel) => { let k = 0; for (let i = 0; i < 6; i++) if (rel >= OFF[i] - 1e-6) k = i; return k; };
@@ -229,7 +232,7 @@
 
   const render = () => { layout(); seed(); if (still) { for (let i = 0; i < 24; i++) spawnIn(); inflow.forEach((p) => { p.d = Math.random(); }); } draw(); };
   showShipped(prevShip, false);
-  if (still) setHeard(STORIES[0], 'Worth fixing now'); else { tell(); }
+  if (still) setHeard(STORIES[0], STORIES[0][3][3]); else { tell(); }
   new ResizeObserver(render).observe(box);
   if (!still) new IntersectionObserver(([e]) => { on = e.isIntersecting; if (on && !raf) raf = requestAnimationFrame(frame); }).observe(box);
   document.fonts && document.fonts.ready.then(render);
