@@ -23,8 +23,8 @@ OWN-WORLD: Deep navy-black ground (#05060f), near-white ink, cool grey secondary
 
 STORY: The visitor sees the roles and the headline, then the horizon of real activity, then the eight ventures by name. They read three plain ways to work with Jan, see his role in each venture, the figures and the talks, then email or call.
 
-FIRST VIEWPORT: Centred. A small roles pill (a talk announcement pill instead, for a week after a talk), the headline "I build products end to end.", the subline, and two buttons, "Email Jan" (white, primary) and "See ventures" (outlined). The lower half is the canvas horizon: a curved planet edge with 365 luminous columns, one per day, heights from the real data, rising on load with a slow light sweep. The caption shows the generated total. The venture names in one row beneath.
+FIRST VIEWPORT: Centred. A talk announcement pill only for a week after a talk; the headline "I build products end to end.", the subline opening with the roles, and two buttons, "Email Jan" (white, primary) and "See ventures" (outlined). The lower half is the canvas horizon: a curved planet edge with 365 luminous columns, one per day, heights from the real data, rising on load with a slow light sweep. The caption shows the generated total. The venture names in one row beneath.
 
-FORM: The category standard (standing exit), chosen by Jan after two rejected rounds; craft bar Linear, Vercel, Stripe, Raycast; seed:0dc6526c34ce1e37.
+FORM: The category standard (standing exit), chosen by Jan after two rejected rounds; craft bar Linear, Vercel, Stripe, Raycast; picked by Jan from three mock-ups (no seeded roll for this round).
 
 FINISH: unreviewed and undocumented is unfinished; this build ends with the finish review, the verdict, DESIGN.md, and every shipping raster carrying its provenance

@@ -7,7 +7,8 @@
   const svg = box && box.querySelector('.pulse');
   const readout = box && box.querySelector('.year__readout');
   const caption = box && box.querySelector('figure');
-  if (!canvas || !svg || !readout || !canvas.getContext) return;
+  const scrub = box && box.querySelector('.horizon__scrub');
+  if (!canvas || !svg || !readout || !scrub || !canvas.getContext) return;
 
   const days = [...svg.querySelectorAll('rect')].map(r => ({ d: r.dataset.d, c: Number(r.dataset.c) || 0 }));
   if (!days.length) return;
@@ -83,9 +84,13 @@
     const body = c.createLinearGradient(0, base, 0, H);
     body.addColorStop(0, '#101634'); body.addColorStop(0.25, '#080b1d'); body.addColorStop(1, '#05060f');
     c.fillStyle = body; c.fillRect(0, base - 2, W, H);
-    c.strokeStyle = 'rgba(120,140,255,.09)'; c.lineWidth = 1;
+    c.strokeStyle = 'rgba(120,140,255,.16)'; c.lineWidth = 1;
     for (let k = 1; k < 7; k++) { c.beginPath(); c.arc(cx, cy, R - k * k * 7, Math.PI * 1.1, Math.PI * 1.9); c.stroke(); }
     for (let k = -12; k <= 12; k++) { const a = -Math.PI / 2 + k * 0.035; c.beginPath(); c.moveTo(cx + Math.cos(a) * R, cy + Math.sin(a) * R); c.lineTo(cx + Math.cos(a) * (R * 0.6), cy + Math.sin(a) * (R * 0.6)); c.stroke(); }
+    // light just under the rim, so the surface reads as a lit planet
+    const glow = c.createLinearGradient(0, base, 0, base + 140);
+    glow.addColorStop(0, 'rgba(34,211,238,.26)'); glow.addColorStop(0.35, 'rgba(124,92,255,.12)'); glow.addColorStop(1, 'rgba(124,92,255,0)');
+    c.fillStyle = glow; c.fillRect(0, base - 2, W, 160);
     c.restore();
     // rim light
     c.lineWidth = 2;
@@ -94,6 +99,9 @@
     c.strokeStyle = rim; c.shadowColor = 'rgba(34,211,238,.9)'; c.shadowBlur = 18;
     c.beginPath(); c.arc(cx, cy, R, Math.PI * 1.05, Math.PI * 1.95); c.stroke();
     c.shadowBlur = 0;
+    c.globalAlpha = 0.25; c.lineWidth = 10;
+    c.beginPath(); c.arc(cx, cy, R, Math.PI * 1.05, Math.PI * 1.95); c.stroke();
+    c.globalAlpha = 1;
   };
 
   const ease = t => 1 - Math.pow(1 - t, 4);
@@ -128,8 +136,11 @@
       // bloom: a wide faint pass under the core line (cheaper than shadowBlur every frame)
       c.globalAlpha = 0.16; c.lineWidth = w * 4.5;
       c.beginPath(); c.moveTo(col.x, col.y); c.lineTo(x2, y2); c.stroke();
-      c.globalAlpha = 1; c.lineWidth = w;
+      c.globalAlpha = 1; c.lineWidth = on ? w * 2.5 : w;
       c.beginPath(); c.moveTo(col.x, col.y); c.lineTo(x2, y2); c.stroke();
+      // a bright point where the column meets the rim
+      c.fillStyle = on ? '#fff' : `rgba(200,250,255,${0.35 + near * 0.5})`;
+      c.beginPath(); c.arc(col.x, col.y, on ? 3 : w * 0.7, 0, 6.283); c.fill();
     }
     c.globalCompositeOperation = 'source-over';
     if ((!still && visible && !document.hidden)) raf = requestAnimationFrame(frame);
@@ -152,14 +163,15 @@
     i = Math.max(0, Math.min(geo.cols.length - 1, i));
     active = i;
     readout.textContent = describe(geo.cols[i]);
-    box.setAttribute('aria-valuenow', String(i));
-    box.setAttribute('aria-valuetext', readout.textContent);
+    scrub.setAttribute('aria-valuenow', String(i));
+    scrub.setAttribute('aria-valuetext', readout.textContent);
     if (still || !visible) frame(performance.now());
   };
   const reset = () => {
     active = null;
     readout.textContent = readout.dataset.summary;
-    box.setAttribute('aria-valuetext', readout.dataset.summary);
+    if (geo) scrub.setAttribute('aria-valuenow', String(geo.cols.length - 1));
+    scrub.setAttribute('aria-valuetext', readout.dataset.summary);
     if (still) frame(performance.now());
   };
   const hit = (e) => {
@@ -170,15 +182,16 @@
     select(Math.floor((x - pad) / (W - pad * 2) * geo.cols.length));
   };
 
-  box.tabIndex = 0;
-  box.setAttribute('role', 'slider');
-  box.setAttribute('aria-label', 'GitHub activity, last 365 days');
-  box.setAttribute('aria-valuemin', '0');
+  scrub.tabIndex = 0;
+  scrub.setAttribute('role', 'slider');
+  scrub.setAttribute('aria-label', 'GitHub activity, last 365 days');
+  scrub.setAttribute('aria-valuemin', '0');
+  scrub.setAttribute('aria-valuetext', readout.dataset.summary);
   canvas.addEventListener('pointermove', hit);
   canvas.addEventListener('pointerdown', hit);
-  canvas.addEventListener('pointerleave', () => { if (document.activeElement !== box) reset(); });
-  box.addEventListener('blur', reset);
-  box.addEventListener('keydown', (e) => {
+  canvas.addEventListener('pointerleave', () => { if (document.activeElement !== scrub) reset(); });
+  scrub.addEventListener('blur', reset);
+  scrub.addEventListener('keydown', (e) => {
     if (!geo) return;
     const n = geo.cols.length - 1;
     const step = { ArrowLeft: -1, ArrowRight: 1, ArrowDown: -1, ArrowUp: 1, PageDown: -7, PageUp: 7 }[e.key];
@@ -193,7 +206,7 @@
   });
 
   let rt = 0;
-  new ResizeObserver(() => { clearTimeout(rt); rt = setTimeout(() => { layout(); box.setAttribute('aria-valuemax', String(geo.cols.length - 1)); }, 60); }).observe(box);
+  new ResizeObserver(() => { clearTimeout(rt); rt = setTimeout(() => { layout(); scrub.setAttribute('aria-valuemax', String(geo.cols.length - 1)); if (active === null) scrub.setAttribute('aria-valuenow', String(geo.cols.length - 1)); }, 60); }).observe(box);
   new IntersectionObserver(([e]) => { visible = e.isIntersecting; if (visible) restart(); }).observe(box);
   document.addEventListener('visibilitychange', () => { if (!document.hidden) restart(); });
 })();

@@ -41,6 +41,8 @@ A builder who ships products end to end, from the database migration to the pric
   - Founder: MySpeedPuzzling (myspeedpuzzling.com, open source), SorticAI, VMCorp, Sendvery, wboost.
   - Architect: AUTiX.
   - Head of development: Fajnesklady (built from scratch on contract, still maintains it) and Fontai.
+- Positioning in Jan's words (2026-12-04): a tech founder, not looking for a full-time job; contracts run through VMCorp, his own company. His superpower is connecting business and tech, speaking both languages. 20+ years of PHP and web, hundreds of web apps built. Builds 3-5 smaller sites/projects a month in public.
+- Flex ranking (Jan's own): personally, the Silicon Valley training (Salesforce, Oracle, Google; trained by their top managers and developers); MySpeedPuzzling is the biggest project; GitHub/build-in-public is the flex for developers; known in the Czech PHP/tech/AI community for technical debt, now Claude Code. Sendvery and Fajnesklady are not flexes; Fajnesklady is "architected, now maintaining". Currently hired: Fontai (head of development), AUTiX (architect).
 - Jan works on several projects in parallel, in different roles. Don't brand the site around any single product, MySpeedPuzzling included.
 - 26 talks with write-ups, slides and thumbnails (`slides/`, `assets/talks/`).
 - Training at Salesforce and Oracle in San Francisco and at Google in Palo Alto.
