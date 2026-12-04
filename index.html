@@ -934,7 +934,11 @@ main > .sec:first-child{padding-top:clamp(2rem,5vh,3.5rem)}
     box.classList.remove('is-tr');
     states = [0, 1].map((e) => { setVars(e); place(); return labelState(); });
     const G = spread(), cs = (e) => getComputedStyle(stack).transform;
-    setVars(0); const st0 = cs(); setVars(1); const st1 = cs(); setVars(0); box.classList.add('is-live');
+    setVars(0); const st0 = cs(); setVars(1); const st1 = cs();
+    // the folded stack is small: slide it down to the bottom of the box while it folds, so no empty band is left below it
+    const bb = box.getBoundingClientRect(), low = Math.max(...layers.map((l) => l.getBoundingClientRect().bottom));
+    const dy = Math.max(0, Math.round(bb.bottom - low - 8));
+    setVars(0); box.classList.add('is-live');
     applyLabels(states[0]); box.style.setProperty('--lo', '1');
     const tl = new ViewTimeline({ subject: box });
     // start only once the whole spread stack is on screen and has moved up a little; land near the top
@@ -950,6 +954,7 @@ main > .sec:first-child{padding-top:clamp(2rem,5vh,3.5rem)}
       if (!l.classList.contains('lab--product')) go(l, [{ opacity: 1, offset: 0 }, { opacity: 1, offset: 0.45 }, { opacity: 0, offset: 0.8 }, { opacity: 0, offset: 1 }]);
     });
     go(box, [{ opacity: 0.25 }, { opacity: 1 }], { pseudoElement: '::before' });
+    [box.querySelector('.layers__scene'), box.querySelector('.layers__labels')].forEach((el) => go(el, [{ translate: '0 0' }, { translate: `0 ${dy}px` }]));
   };
   const join = (want) => {
     if (want === joined) return;
