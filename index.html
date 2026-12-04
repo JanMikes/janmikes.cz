@@ -825,7 +825,7 @@ html:not(.js) .year__legend{display:none}
   if (!box) return;
   const col = box.closest('.layers');
   const still = matchMedia('(prefers-reduced-motion: reduce)').matches;
-  const layers = [...box.querySelectorAll('.ly')];
+  const layers = [...box.querySelectorAll('.ly')], stack = box.querySelector('.layers__stack');
   const labs = [...box.querySelectorAll('.lab')];
   const LW = 170, ease = (t) => t * t * t * (t * (6 * t - 15) + 10); // smootherstep: soft start, soft landing
   let on = false, raf = 0, cur = -1, last = 0;
@@ -872,6 +872,29 @@ html:not(.js) .year__legend{display:none}
     void box.offsetWidth;
     box.classList.add('is-tr');
   };
+  // phones with scroll-driven animations: the browser runs the fold from the scroll position itself, on the GPU
+  const SD = 'ViewTimeline' in window;
+  let anims = [];
+  const buildScroll = () => {
+    anims.forEach((a) => a.cancel()); anims = [];
+    box.classList.remove('is-tr');
+    states = [0, 1].map((e) => { setVars(e); place(); return labelState(); });
+    const G = spread(), cs = (e) => getComputedStyle(stack).transform;
+    setVars(0); const st0 = cs(); setVars(1); const st1 = cs(); setVars(0); box.classList.add('is-live');
+    applyLabels(states[0]); box.style.setProperty('--lo', '1');
+    const tl = new ViewTimeline({ subject: box });
+    const opt = { timeline: tl, fill: 'both', easing: 'cubic-bezier(.45,0,.2,1)', rangeStart: 'cover 5%', rangeEnd: 'cover 62%' };
+    const go = (el, kf, o) => anims.push(el.animate(kf, { ...opt, ...o }));
+    layers.forEach((l, i) => go(l, [{ transform: `translateZ(${(i - 1.5) * G + i}px)` }, { transform: `translateZ(${(i - 1.5) * 16 + i}px)` }]));
+    go(stack, [{ transform: st0 }, { transform: st1 }]);
+    labs.forEach((l, n) => {
+      const [a, b] = [0, 1].map((k) => ({ translate: `${states[k][n][0]} calc(${states[k][n][1]} - 50%)` }));
+      go(l, [a, b]);
+      go(l.querySelector('i'), [{ scale: `${states[0][n][2]} 1` }, { scale: `${states[1][n][2]} 1` }]);
+      if (!l.classList.contains('lab--product')) go(l, [{ opacity: 1, offset: 0 }, { opacity: 1, offset: 0.45 }, { opacity: 0, offset: 0.8 }, { opacity: 0, offset: 1 }]);
+    });
+    go(box, [{ opacity: 0.25 }, { opacity: 1 }], { pseudoElement: '::before' });
+  };
   const join = (want) => {
     if (want === joined) return;
     joined = want;
@@ -894,13 +917,17 @@ html:not(.js) .year__legend{display:none}
   const mode = () => {
     const was = trMode;
     trMode = !still && col.getBoundingClientRect().height <= box.offsetHeight * 1.2;
-    if (trMode) { if (joined === null) joined = false; measure(); }
-    else if (was) { box.classList.remove('is-tr'); cur = -1; }
+    if (trMode && SD) buildScroll();
+    else if (trMode) { if (joined === null) joined = false; measure(); }
+    if (!trMode && was) { anims.forEach((a) => a.cancel()); anims = []; box.classList.remove('is-tr'); cur = -1; }
   };
   const req = () => { if (on && !trMode && !raf) raf = requestAnimationFrame(tick); };
   // phones: fold once half the stack is in the upper 60% of the screen; spread again once it is fully below the screen
-  new IntersectionObserver(([en]) => { if (trMode && en.isIntersecting) join(true); }, { rootMargin: '0px 0px -40% 0px', threshold: 0.5 }).observe(box);
-  new IntersectionObserver(([en]) => { if (trMode && !en.isIntersecting && en.boundingClientRect.top > 0) join(false); }).observe(box);
+  new IntersectionObserver(([en]) => {
+    if (!trMode || SD) return;
+    if (en.intersectionRatio >= 0.5) join(true);
+    else if (en.boundingClientRect.top > innerHeight * 0.3) join(false); // back below the line: spread, ready to replay
+  }, { rootMargin: '0px 0px -40% 0px', threshold: [0, 0.5] }).observe(box);
   new IntersectionObserver(([en]) => { on = en.isIntersecting; req(); }).observe(col);
   addEventListener('scroll', req, { passive: true });
   new ResizeObserver(() => { fit(); mode(); tick(); }).observe(box);
