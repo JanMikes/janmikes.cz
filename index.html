@@ -883,7 +883,9 @@ html:not(.js) .year__legend{display:none}
     setVars(0); const st0 = cs(); setVars(1); const st1 = cs(); setVars(0); box.classList.add('is-live');
     applyLabels(states[0]); box.style.setProperty('--lo', '1');
     const tl = new ViewTimeline({ subject: box });
-    const opt = { timeline: tl, fill: 'both', easing: 'cubic-bezier(.45,0,.2,1)', rangeStart: 'cover 5%', rangeEnd: 'cover 62%' };
+    // start only once the whole spread stack is on screen and has moved up a little; land near the top
+    const range = () => box.offsetHeight < innerHeight * 0.8 ? { rangeStart: 'contain 10%', rangeEnd: 'contain 100%' } : { rangeStart: 'cover 25%', rangeEnd: 'cover 65%' };
+    const opt = { timeline: tl, fill: 'both', easing: 'cubic-bezier(.4,0,.25,1)', ...range() };
     const go = (el, kf, o) => anims.push(el.animate(kf, { ...opt, ...o }));
     layers.forEach((l, i) => go(l, [{ transform: `translateZ(${(i - 1.5) * G + i}px)` }, { transform: `translateZ(${(i - 1.5) * 16 + i}px)` }]));
     go(stack, [{ transform: st0 }, { transform: st1 }]);
